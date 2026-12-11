@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect width="1200" height="360" fill="#ffffff"/>
+
+  <text x="24" y="44" font-size="20" font-weight="700" fill="#0f172a">devpipeline-skills · 中文全栈研发流水线</text>
+  <text x="1176" y="44" font-size="12" fill="#64748b" text-anchor="end">17 个 Skill · 5 个阶段 · MIT</text>
+  <line x1="24" y1="58" x2="1176" y2="58" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- 01 需求分析 -->
+  <g>
+    <rect x="24" y="76" width="211" height="236" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+    <rect x="24" y="76" width="211" height="52" rx="12" fill="#4f46e5"/>
+    <rect x="24" y="112" width="211" height="16" fill="#4f46e5"/>
+    <text x="40" y="97" font-size="10" fill="#c7d2fe">01</text>
+    <text x="40" y="117" font-size="15" font-weight="700" fill="#ffffff">需求分析</text>
+    <rect x="36" y="140" width="187" height="32" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="46" y="161" font-size="11" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#1e293b">interview-clarify</text>
+    <text x="213" y="161" font-size="10.5" fill="#64748b" text-anchor="end">需求澄清</text>
+    <rect x="36" y="180" width="187" height="32" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="46" y="201" font-size="11" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#1e293b">spec-write</text>
+    <text x="213" y="201" font-size="10.5" fill="#64748b" text-anchor="end">规格说明</text>
+    <rect x="36" y="220" width="187" height="32" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="46" y="241" font-size="11" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#1e293b">task-breakdown</text>
+    <text x="213" y="241" font-size="10.5" fill="#64748b" text-anchor="end">任务拆解</text>
+    <text x="36" y="288" font-size="10.5" fill="#94a3b8">先问清再动手</text>
+  </g>
+  <path d="M239 190 L251 190" stroke="#94a3b8" stroke-width="1.6" fill="none"/>
+  <path d="M251 190 L245 186.5 L245 193.5 Z" fill="#94a3b8"/>
+
+  <!-- 02 代码编码 -->
+  <g>
+    <rect x="259" y="76" width="211" height="236" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+    <rect x="259" y="76" width="211" height="52" rx="12" fill="#2563eb"/>
+    <rect x="259" y="112" width="211" height="16" fill="#2563eb"/>
+    <text x="275" y="97" font-size="10" fill="#bfdbfe">02</text>
+    <text x="275" y="117" font-size="15" font-weight="700" fill="#ffffff">代码编码</text>
+    <rect x="271" y="140" width="187" height="32" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="281" y="161" font-size="11" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#1e293b">doc-first</text>
+    <text x="448" y="161" font-size="10.5" fill="#64748b" text-anchor="end">文档先行</text>
+    <rect x="271" y="180" width="187" height="32" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="281" y="201" font-size="11" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#1e293b">incremental-build</text>
+    <text x="448" y="201" font-size="10.5" fill="#64748b" text-anchor="end">增量切片</text>
+    <rect x="271" y="220" width="187" height="32" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="281" y="241" font-size="11" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#1e293b">api-contract</text>
+    <text x="448" y="241" font-size="10.5" fill="#64748b" text-anchor="end">接口契约</text>
+    <rect x="271" y="260" width="187" height="32" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="281" y="281" font-size="11" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#1e293b">code-review</text>
+    <text x="448" y="281" font-size="10.5" fill="#64748b" text-anchor="end">代码评审</text>
+  </g>
+  <path d="M474 190 L486 190" stroke="#94a3b8" stroke-width="1.6" fill="none"/>
+  <path d="M486 190 L480 186.5 L480 193.5 Z" fill="#94a3b8"/>
+
+  <!-- 03 功能测试 -->
+  <g>
+    <rect x="494" y="76" width="211" height="236" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+    <rect x="494" y="76" width="211" height="52" rx="12" fill="#0d9488"/>
+    <rect x="494" y="112" width="211" height="16" fill="#0d9488"/>
+    <text x="510" y="97" font-size="10" fill="#99f6e4">03</text>
+    <text x="510" y="117" font-size="15" font-weight="700" fill="#ffffff">功能测试</text>
+    <rect x="506" y="140" width="187" height="32" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="516" y="161" font-size="11" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#1e293b">tdd</text>
+    <text x="683" y="161" font-size="10.5" fill="#64748b" text-anchor="end">测试驱动</text>
+    <rect x="506" y="180" width="187" height="32" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="516" y="201" font-size="11" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#1e293b">functional-verify</text>
+    <text x="683" y="201" font-size="10.5" fill="#64748b" text-anchor="end">功能验收</text>
+    <rect x="506" y="220" width="187" height="32" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="516" y="241" font-size="11" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#1e293b">security-check</text>
+    <text x="683" y="241" font-size="10.5" fill="#64748b" text-anchor="end">安全检查</text>
+    <text x="506" y="288" font-size="10.5" fill="#94a3b8">先红后绿再重构</text>
+  </g>
+  <path d="M709 190 L721 190" stroke="#94a3b8" stroke-width="1.6" fill="none"/>
+  <path d="M721 190 L715 186.5 L715 193.5 Z" fill="#94a3b8"/>
+
+  <!-- 04 运维部署 -->
+  <g>
+    <rect x="729" y="76" width="211" height="236" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+    <rect x="729" y="76" width="211" height="52" rx="12" fill="#d97706"/>
+    <rect x="729" y="112" width="211" height="16" fill="#d97706"/>
+    <text x="745" y="97" font-size="10" fill="#fde68a">04</text>
+    <text x="745" y="117" font-size="15" font-weight="700" fill="#ffffff">运维部署</text>
+    <rect x="741" y="140" width="187" height="32" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="751" y="161" font-size="11" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#1e293b">ci-cd</text>
+    <text x="918" y="161" font-size="10.5" fill="#64748b" text-anchor="end">持续集成</text>
+    <rect x="741" y="180" width="187" height="32" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="751" y="201" font-size="11" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#1e293b">container-deploy</text>
+    <text x="918" y="201" font-size="10.5" fill="#64748b" text-anchor="end">容器部署</text>
+    <rect x="741" y="220" width="187" height="32" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="751" y="241" font-size="11" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#1e293b">observability</text>
+    <text x="918" y="241" font-size="10.5" fill="#64748b" text-anchor="end">可观测</text>
+    <rect x="741" y="260" width="187" height="32" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="751" y="281" font-size="11" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#1e293b">git-workflow</text>
+    <text x="918" y="281" font-size="10.5" fill="#64748b" text-anchor="end">版本控制</text>
+  </g>
+  <path d="M944 190 L956 190" stroke="#94a3b8" stroke-width="1.6" fill="none"/>
+  <path d="M956 190 L950 186.5 L950 193.5 Z" fill="#94a3b8"/>
+
+  <!-- 05 问题排查 -->
+  <g>
+    <rect x="964" y="76" width="211" height="236" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+    <rect x="964" y="76" width="211" height="52" rx="12" fill="#e11d48"/>
+    <rect x="964" y="112" width="211" height="16" fill="#e11d48"/>
+    <text x="980" y="97" font-size="10" fill="#fecdd3">05</text>
+    <text x="980" y="117" font-size="15" font-weight="700" fill="#ffffff">问题排查</text>
+    <rect x="976" y="140" width="187" height="32" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="986" y="161" font-size="11" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#1e293b">systematic-debug</text>
+    <text x="1153" y="161" font-size="10.5" fill="#64748b" text-anchor="end">根因排查</text>
+    <rect x="976" y="180" width="187" height="32" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="986" y="201" font-size="11" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#1e293b">devops-troubleshoot</text>
+    <text x="1153" y="201" font-size="10.5" fill="#64748b" text-anchor="end">基础设施</text>
+    <rect x="976" y="220" width="187" height="32" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="986" y="241" font-size="11" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#1e293b">error-recovery</text>
+    <text x="1153" y="241" font-size="10.5" fill="#64748b" text-anchor="end">错误兜底</text>
+    <text x="986" y="288" font-size="10.5" fill="#94a3b8">先止血再根治</text>
+  </g>
+
+  <line x1="24" y1="326" x2="1176" y2="326" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="600" y="346" font-size="11.5" fill="#64748b" text-anchor="middle">用自然语言说出场景即可触发对应 Skill · 可只安装单个阶段 · 所有规则写在 SKILL.md 里</text>
+</svg>
