@@ -60,6 +60,8 @@ prompt-engineering  developer-tools
 
 **正文已写好：[article.md](article.md)**，约 2500 字，按下面的结构成文，可直接复制到编辑器。
 
+短版（500 字 / 群发 / 微博 / 小红书）见 [short-post.md](short-post.md)，共 4 个版本，按平台取用。
+
 发布时注意两点：
 - 首图用 `assets/pipeline.png`（掘金不支持 SVG，用 PNG 版）；
 - 文中的代码片段用编辑器代码块重新包一次，不要整段当正文粘贴。

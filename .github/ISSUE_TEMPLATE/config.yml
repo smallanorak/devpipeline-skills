@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 先看使用指南
+    url: https://github.com/smallanorak/devpipeline-skills/blob/main/docs/guide.md
+    about: 安装、各阶段用法、按团队习惯改造与常见问题
+  - name: 想看长文说明
+    url: https://github.com/smallanorak/devpipeline-skills/blob/main/docs/article.md
+    about: 为什么做这套 Skill、三条核心纪律、实测验证过程

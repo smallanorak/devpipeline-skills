@@ -19,3 +19,5 @@
 - examples/spring-boot-k8s 可运行示例：订单导出功能，含规格（8 条验收标准）、任务清单（11 条）、12 个测试用例、Dockerfile、K8s 清单与 CI 配置
 - scripts/push-all.sh 与 push-all.ps1：一条命令同时推送 GitHub 与 Gitee；使用指南补充双平台同步说明
 - docs/article.md 发布长文：可直接发到掘金 / 知乎 / 公众号，含痛点、方案、三条核心纪律与实测验证
+- docs/short-post.md 短文版：500 字故事型、技术群版、微博版、小红书版四种
+- .github/ISSUE_TEMPLATE：新增场景 Skill 与规则反馈两种模板，降低贡献门槛
