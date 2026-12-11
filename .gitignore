@@ -1,0 +1,13 @@
+# 临时与系统文件
+.DS_Store
+*.tmp
+*.log
+
+# 编辑器
+.vscode/
+.idea/
+
+# 依赖与构建产物（本包无构建，预留）
+node_modules/
+dist/
+build/
