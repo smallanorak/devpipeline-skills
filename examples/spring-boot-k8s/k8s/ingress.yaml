@@ -1,0 +1,21 @@
+# 可选：需要从集群外访问时再启用
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: order-demo
+  namespace: default
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: "10m"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: order-demo.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: order-demo
+                port:
+                  number: 80

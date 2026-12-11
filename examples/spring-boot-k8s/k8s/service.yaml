@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: order-demo
+  namespace: default
+  labels:
+    app: order-demo
+spec:
+  type: ClusterIP
+  selector:
+    app: order-demo
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      protocol: TCP

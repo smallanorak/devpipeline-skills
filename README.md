@@ -48,6 +48,19 @@
 | 运维部署 | `skills/04-deploy` | `ci-cd` 持续集成交付、`container-deploy` 容器化与部署、`observability` 可观测性监控、`git-workflow` 版本控制规范 |
 | 问题排查 | `skills/05-troubleshooting` | `systematic-debug` 系统化根因排查、`devops-troubleshoot` 基础设施故障排查、`error-recovery` 错误恢复兜底 |
 
+## 可运行示例
+
+[`examples/spring-boot-k8s/`](examples/spring-boot-k8s/) 是一个能跑起来的最小项目（Java 17 + Spring Boot 3.2.5 + K8s），用「订单导出 CSV」这个具体需求把五个阶段各走了一遍：
+
+```bash
+cd examples/spring-boot-k8s
+mvn test          # 12 个用例，全部通过
+mvn spring-boot:run
+curl -OJ "http://localhost:8080/api/orders/export.csv?status=PAID"
+```
+
+里面有规格文档（8 条验收标准）、任务清单（11 条）、可追溯的测试、Dockerfile、四份 K8s 清单和一份 CI 配置——想看这套 Skill 落到真实代码长什么样，看这个目录最直接。
+
 ## 安装
 
 ### 方式一：复制到本地 Skills 目录
@@ -110,6 +123,8 @@ devpipeline-skills/
 │   ├── pipeline.svg      # 五阶段流水线示意图（README 使用）
 │   ├── pipeline.png      # 同图 PNG 版，供不支持 SVG 的平台（掘金/知乎等）使用
 │   └── badges/           # 本地徽章 SVG（GitHub / Gitee 均可显示）
+├── examples/
+│   └── spring-boot-k8s/  # 可运行示例：订单导出，五阶段产物齐全
 ├── README.md
 ├── CHANGELOG.md
 └── LICENSE
