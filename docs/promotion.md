@@ -58,6 +58,12 @@ prompt-engineering  developer-tools
 
 ## 四、长文（掘金 / 知乎 / 公众号）
 
+**正文已写好：[article.md](article.md)**，约 2500 字，按下面的结构成文，可直接复制到编辑器。
+
+发布时注意两点：
+- 首图用 `assets/pipeline.png`（掘金不支持 SVG，用 PNG 版）；
+- 文中的代码片段用编辑器代码块重新包一次，不要整段当正文粘贴。
+
 **标题备选**
 
 1. 我给 AI 编码助手写了一套「研发纪律」：17 个 Skill 覆盖需求到排障
