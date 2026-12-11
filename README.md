@@ -107,7 +107,8 @@ devpipeline-skills/
 │   ├── guide.md          # 使用指南：安装、各阶段用法、改造与 FAQ
 │   └── promotion.md      # 运营推广话术：About、Release、各平台文案
 ├── assets/
-│   ├── pipeline.svg      # 五阶段流水线示意图
+│   ├── pipeline.svg      # 五阶段流水线示意图（README 使用）
+│   ├── pipeline.png      # 同图 PNG 版，供不支持 SVG 的平台（掘金/知乎等）使用
 │   └── badges/           # 本地徽章 SVG（GitHub / Gitee 均可显示）
 ├── README.md
 ├── CHANGELOG.md
