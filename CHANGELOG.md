@@ -12,3 +12,5 @@
 - 运维部署阶段：ci-cd、container-deploy、observability、git-workflow
 - 问题排查阶段：systematic-debug、devops-troubleshoot、error-recovery
 - README、安装脚本、MIT 协议
+- docs/guide.md 使用指南：安装方式、各阶段调用示例、按团队习惯改造、FAQ
+- docs/promotion.md 运营推广话术：仓库 About 与 Topics、Release 文案、长文与短文案、发布节奏

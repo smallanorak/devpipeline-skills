@@ -6,6 +6,13 @@
 
 > 面向中文开发者，尤其适合 Java 后端 / 微服务 / K8s 容器化场景；规则与工程实践通用，不限语言。
 
+```
+需求澄清 → 规格说明 → 任务拆解 → 增量编码 → TDD → 验收 → 安全检查 → CI/CD → 容器部署 → 监控 → 系统化排障
+   └──────── 01-requirement ────────┘└─ 02-coding ─┘└ 03-testing ┘└──── 04-deploy ────┘└─ 05-troubleshooting ─┘
+```
+
+文档入口：[使用指南](docs/guide.md) ｜ [运营与推广话术](docs/promotion.md) ｜ [更新日志](CHANGELOG.md)
+
 ---
 
 ## 这套包解决什么问题
@@ -77,6 +84,9 @@ devpipeline-skills/
 │   └── 05-troubleshooting/
 ├── scripts/
 │   └── install.sh
+├── docs/
+│   ├── guide.md          # 使用指南：安装、各阶段用法、改造与 FAQ
+│   └── promotion.md      # 运营推广话术：About、Release、各平台文案
 ├── README.md
 ├── CHANGELOG.md
 └── LICENSE

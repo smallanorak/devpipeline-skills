@@ -1,0 +1,88 @@
+# 使用指南
+
+本文件说明 devpipeline-skills 的完整用法：装到哪里、在哪个阶段用哪个 Skill、怎么按团队习惯改造、以及常见问题。
+
+## 1. 它是什么
+
+一套按研发流水线组织的 Agent Skill 集合。每个 Skill 是一个文件夹，里面只有一个 `SKILL.md`，用「何时触发 / 流程 / 禁止事项」三段式描述某个工程动作该怎么做。Agent（Claude Code、Cursor、其他支持 SKILL.md 的客户端）在工作时按任务自动匹配对应规则，把「随手发挥」约束成「按纪律执行」。
+
+## 2. 安装
+
+### 复制方式（最通用）
+
+```bash
+git clone https://github.com/<用户>/devpipeline-skills.git
+cd devpipeline-skills
+mkdir -p ~/.claude/skills
+cp -r skills/*/*/ ~/.claude/skills/
+```
+
+Windows PowerShell：
+
+```powershell
+git clone https://github.com/<用户>/devpipeline-skills.git
+cd devpipeline-skills
+$target = "$env:USERPROFILE\.claude\skills"
+New-Item -ItemType Directory -Force -Path $target | Out-Null
+Get-ChildItem skills -Directory | ForEach-Object {
+  Get-ChildItem $_.FullName -Directory | ForEach-Object {
+    Copy-Item $_.FullName -Destination $target -Recurse -Force
+  }
+}
+```
+
+### 脚本方式
+
+```bash
+bash scripts/install.sh              # 默认装到 ~/.claude/skills
+bash scripts/install.sh /path/to/dir # 自定义目录
+```
+
+### 只装一个阶段
+
+只需要测试规范，就只复制 `skills/03-testing/` 下的三个目录，互不依赖。
+
+## 3. 各阶段怎么用
+
+| 阶段 | 先用 | 再用 | 收尾 |
+| --- | --- | --- | --- |
+| 需求分析 | `interview-clarify` | `spec-write` | `task-breakdown` |
+| 代码编码 | `doc-first` | `incremental-build`、`api-contract` | `code-review` |
+| 功能测试 | `tdd` | `functional-verify` | `security-check` |
+| 运维部署 | `ci-cd` | `container-deploy`、`observability` | `git-workflow` |
+| 问题排查 | `systematic-debug` | `devops-troubleshoot` | `error-recovery` |
+
+### 典型对话怎么开口
+
+- 「这个需求我还没想清楚，你先问我」→ 触发 `interview-clarify`。
+- 「按这个规格拆任务」→ 触发 `task-breakdown`。
+- 「开始实现第一个任务」→ 触发 `incremental-build` + `tdd`。
+- 「提交前帮我评审一下」→ 触发 `code-review`。
+- 「上线前过一遍安全检查」→ 触发 `security-check`。
+- 「Pod 一直重启，帮我看看」→ 触发 `devops-troubleshoot`。
+- 「这个 bug 改三次还没好」→ 触发 `systematic-debug` 的复盘分支。
+
+## 4. 目录约定
+
+Skill 运行时会往项目里写这些位置（可在 Skill 里改）：
+
+- `docs/specs/<feature>.md` 规格说明书
+- `docs/tasks/<feature>.md` 任务清单
+- `docs/api/` 接口说明
+
+## 5. 按团队习惯改造
+
+- **改触发条件**：只改 `description`，写清「什么时候用」和「不要用于什么」，这是 Agent 匹配的唯一依据。
+- **改纪律强度**：把「禁止」段加严（例如强制提交前跑全量测试），或删掉不适用的条目。
+- **拆细节**：主 `SKILL.md` 保持在 100 行以内，长清单拆到同目录 `references/xxx.md`，正文里写「详见 references/xxx.md」。
+- **加新阶段**：新建 `skills/06-xxx/<skill-name>/SKILL.md`，在 README 阶段总览表登记。
+
+## 6. 常见问题
+
+**装了但 Agent 没用？** 检查是否重启了会话；检查 `description` 里的触发词是否覆盖你的表达方式。
+
+**会不会强制每次都走全流程？** 不会。Skill 是按需触发的，轻量改动通常只命中其中一两个。
+
+**和项目自带的 CLAUDE.md 冲突？** 项目级规则优先，Skill 提供的是通用方法论，冲突时以项目约定为准。
+
+**能不能用于非 Claude 的 Agent？** 只要客户端支持 `SKILL.md` 约定（frontmatter + 正文）即可；不支持时可以把正文当提示词模板直接粘贴。
