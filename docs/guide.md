@@ -86,3 +86,26 @@ Skill 运行时会往项目里写这些位置（可在 Skill 里改）：
 **和项目自带的 CLAUDE.md 冲突？** 项目级规则优先，Skill 提供的是通用方法论，冲突时以项目约定为准。
 
 **能不能用于非 Claude 的 Agent？** 只要客户端支持 `SKILL.md` 约定（frontmatter + 正文）即可；不支持时可以把正文当提示词模板直接粘贴。
+
+## 7. 双平台同步（GitHub + Gitee）
+
+推荐配置两个 remote，用一条命令推两边，避免版本漂移：
+
+```bash
+git remote add origin https://github.com/<你>/devpipeline-skills.git
+git remote add gitee  https://gitee.com/<你>/devpipeline-skills.git
+
+# 之后每次改完只需一条
+bash scripts/push-all.sh "feat: 说明"
+# Windows
+pwsh scripts/push-all.ps1 "feat: 说明"
+```
+
+脚本会检查工作区、自动提交、依次推送两个远端，并打印最终 HEAD。
+
+Gitee 侧还有两件只能在网页做的事（API 不开放）：
+
+1. **仓库标签**：Gitee 的标签决定项目能否被标签搜索到。位置在仓库页右上角「管理」→「仓库设置」，填 AI、DevOps、研发效能、Java、Claude 等标签。
+2. **镜像/同步**：Gitee 没有稳定的双向镜像，长期维护建议以双推脚本为准；若想单向自动同步，可以改用 GitHub Actions + Gitee Mirror 的方式推送。
+
+仓库可见性、描述、Issue 开关这些都能用 API 改，已经配好了。
