@@ -1,15 +1,20 @@
 # devpipeline-skills
 
+<p>
+  <img src="assets/badges/license-mit.svg" alt="License: MIT">
+  <img src="assets/badges/skills-17.svg" alt="17 Skills">
+  <img src="assets/badges/stages-5.svg" alt="5 Stages">
+  <img src="assets/badges/lang-zh.svg" alt="中文">
+  <img src="assets/badges/prs-welcome.svg" alt="PRs Welcome">
+</p>
+
 中文全栈研发流水线 Skill 包：覆盖**需求分析 → 代码编码 → 功能测试 → 运维部署 → 问题排查**五个阶段的一套 Claude Code / Agent 可直接加载的标准 Skill 集合。
 
 每个 Skill 是一个独立文件夹，内含标准 `SKILL.md`（frontmatter + 触发时机 + 流程 + 禁止事项），可直接复制到 `~/.claude/skills/`，也可通过安装脚本批量安装。
 
 > 面向中文开发者，尤其适合 Java 后端 / 微服务 / K8s 容器化场景；规则与工程实践通用，不限语言。
 
-```
-需求澄清 → 规格说明 → 任务拆解 → 增量编码 → TDD → 验收 → 安全检查 → CI/CD → 容器部署 → 监控 → 系统化排障
-   └──────── 01-requirement ────────┘└─ 02-coding ─┘└ 03-testing ┘└──── 04-deploy ────┘└─ 05-troubleshooting ─┘
-```
+![五阶段研发流水线](assets/pipeline.svg)
 
 文档入口：[使用指南](docs/guide.md) ｜ [运营与推广话术](docs/promotion.md) ｜ [更新日志](CHANGELOG.md)
 
@@ -18,6 +23,20 @@
 ## 这套包解决什么问题
 
 多数 Agent 在"能写代码"和"按工程纪律完整交付"之间有落差：需求没问清就写、一次大改难回滚、写完不测就交、上线不管监控、排障靠猜。本包把一条成熟研发流水线拆成 17 个可被 Agent 按需触发的 Skill，让模型在每个阶段按固定纪律工作，而不是临场发挥。
+
+同一个需求（"给订单加个导出"），装与不装 Skill 的差别：
+
+| 环节 | 没装 Skill | 装了这套 Skill |
+| --- | --- | --- |
+| 需求 | 直接开工，不问为谁导出、导哪些字段、多大并发 | `interview-clarify` 先问清动机与成功标准，`spec-write` 出可验收标准（如"5 万行以内 P95 ≤ 3s"） |
+| 动手 | 一次改 8–12 个文件，改完一起试，出错难定位 | `task-breakdown` 拆成 10–30 分钟切片，`incremental-build` 一次只动一片 |
+| 实现 | 凭记忆套旧版 API，跑不通再翻文档 | `doc-first` 先核对官方文档与版本差异，再写代码 |
+| 测试 | 手点两下"看着没问题"，没有断言 | `tdd` 先写失败测试再实现，`functional-verify` 逐条对验收标准，异常与边界都要过 |
+| 交付声明 | "已完成"，其实没跑过、没测过 | 拿不出运行证据的不算完成，`code-review` 五维评审 + P0 阻断 |
+| 上线 | 直接改生产，出问题再翻日志 | `ci-cd` 质量门禁、`container-deploy` 探针与资源限制、`observability` 先接通告警 |
+| 排障 | 猜着改，改三五次也不知道哪次生效 | `systematic-debug` 一次只改一个变量，失败三次强制回到假设层复盘 |
+
+差别不在代码写得多漂亮，而在于**每一步都留下可验证的痕迹**。
 
 ## 阶段总览
 
@@ -87,6 +106,9 @@ devpipeline-skills/
 ├── docs/
 │   ├── guide.md          # 使用指南：安装、各阶段用法、改造与 FAQ
 │   └── promotion.md      # 运营推广话术：About、Release、各平台文案
+├── assets/
+│   ├── pipeline.svg      # 五阶段流水线示意图
+│   └── badges/           # 本地徽章 SVG（GitHub / Gitee 均可显示）
 ├── README.md
 ├── CHANGELOG.md
 └── LICENSE

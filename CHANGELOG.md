@@ -14,3 +14,5 @@
 - README、安装脚本、MIT 协议
 - docs/guide.md 使用指南：安装方式、各阶段调用示例、按团队习惯改造、FAQ
 - docs/promotion.md 运营推广话术：仓库 About 与 Topics、Release 文案、长文与短文案、发布节奏
+- assets/pipeline.svg 五阶段流水线示意图，assets/badges/ 本地徽章 SVG（不依赖第三方图片服务，GitHub 与 Gitee 均可正常显示）
+- README 增加「没装 Skill vs 装了 Skill」对比表，逐环节说明行为差异
