@@ -48,7 +48,7 @@ prompt-engineering  developer-tools
 - 问题排查：systematic-debug / devops-troubleshoot / error-recovery
 
 安装：
-  cp -r skills/*/*/ ~/.claude/skills/
+  bash scripts/install.sh
 或
   bash scripts/install.sh
 

@@ -8,13 +8,23 @@
 
 ## 2. 安装
 
-### 复制方式（最通用）
+### 插件方式（Claude Code）
+
+```
+/plugin marketplace add smallanorak/devpipeline-skills
+/plugin install devpipeline-skills@devpipeline-skills
+```
+
+升级走 `/plugin update`，不需要手动管理目录。
+
+### 脚本方式（最通用）
 
 ```bash
 git clone https://github.com/<用户>/devpipeline-skills.git
 cd devpipeline-skills
-mkdir -p ~/.claude/skills
-cp -r skills/*/*/ ~/.claude/skills/
+bash scripts/install.sh                     # 全部 → ~/.claude/skills
+bash scripts/install.sh /path/to/dir        # 自定义目录
+bash scripts/install.sh /path/to/dir testing # 只装某个阶段
 ```
 
 Windows PowerShell：
@@ -22,25 +32,13 @@ Windows PowerShell：
 ```powershell
 git clone https://github.com/<用户>/devpipeline-skills.git
 cd devpipeline-skills
-$target = "$env:USERPROFILE\.claude\skills"
-New-Item -ItemType Directory -Force -Path $target | Out-Null
-Get-ChildItem skills -Directory | ForEach-Object {
-  Get-ChildItem $_.FullName -Directory | ForEach-Object {
-    Copy-Item $_.FullName -Destination $target -Recurse -Force
-  }
-}
-```
-
-### 脚本方式
-
-```bash
-bash scripts/install.sh              # 默认装到 ~/.claude/skills
-bash scripts/install.sh /path/to/dir # 自定义目录
+pwsh scripts/install.ps1
+pwsh scripts/install.ps1 -Target D:\my-skills -Stage deploy
 ```
 
 ### 只装一个阶段
 
-只需要测试规范，就只复制 `skills/03-testing/` 下的三个目录，互不依赖。
+只需要测试规范，就 `bash scripts/install.sh ~/.claude/skills testing`，只装测试阶段三个 Skill。
 
 ## 3. 各阶段怎么用
 
@@ -75,7 +73,7 @@ Skill 运行时会往项目里写这些位置（可在 Skill 里改）：
 - **改触发条件**：只改 `description`，写清「什么时候用」和「不要用于什么」，这是 Agent 匹配的唯一依据。
 - **改纪律强度**：把「禁止」段加严（例如强制提交前跑全量测试），或删掉不适用的条目。
 - **拆细节**：主 `SKILL.md` 保持在 100 行以内，长清单拆到同目录 `references/xxx.md`，正文里写「详见 references/xxx.md」。
-- **加新阶段**：新建 `skills/06-xxx/<skill-name>/SKILL.md`，在 README 阶段总览表登记。
+- **加新阶段**：在 `skills/<skill-name>/SKILL.md` 的 `metadata.stage` 里用新阶段名，并在 README 阶段总览表登记。
 
 ## 6. 常见问题
 

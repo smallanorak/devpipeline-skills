@@ -1,23 +1,44 @@
 # Changelog
 
-本项目遵循语义化版本与 Conventional Commits。
+本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 与语义化版本，提交信息遵循 Conventional Commits。
+
+## [Unreleased]
+
+## [0.3.0] - 2026-12-13
+
+### 变更（破坏性）
+
+- `skills/` 目录摊平为 `skills/<name>/SKILL.md` 一层，原来 `skills/<阶段>/<name>/` 的嵌套结构不再被 Claude Code 发现；阶段信息移入 frontmatter 的 `metadata.stage`。若你之前手动复制过，请重新执行安装脚本。
+- README 阶段总览表改按 `metadata.stage` 索引。
+
+### 新增
+
+- `.claude-plugin/marketplace.json` 与 `plugin.json`：支持 `/plugin marketplace add smallanorak/devpipeline-skills` 一条命令安装。
+- `scripts/validate-skills.py`：校验目录命名、字段白名单、description 长度与边界说明、正文行数。
+- `scripts/check-manifests.py`：校验插件清单必填字段与版本一致性。
+- `.github/workflows/ci.yml`：每次 push/PR 跑规范校验，并执行示例项目的 `mvn test`。
+- `scripts/install.ps1`：Windows 安装脚本；`install.sh` 支持按阶段安装、修复计数失效。
+- `CONTRIBUTING.md`、`.github/PULL_REQUEST_TEMPLATE.md`、`CODE_OF_CONDUCT.md`、`SECURITY.md`、`.editorconfig`。
+
+### 修正
+
+- 17 个 Skill 的 frontmatter 补齐 `license`、`compatibility`、`metadata.stage`、`metadata.version`，description 统一补「不适用于」边界，符合仓库自己声明的写法约定。
+
+## [0.2.0] - 2026-12-12
+
+### 新增
+
+- `examples/spring-boot-k8s` 可运行示例：订单导出，规格 8 条验收标准、任务 11 条、12 个测试用例、Dockerfile、K8s 清单、CI 配置。
+- 修复示例中的真实缺陷：`OrderStatus.of` 大小写不敏感，并补回归测试。
+- GitHub Release v0.2.0 说明。
 
 ## [0.1.0] - 2026-12-11
 
 ### 新增
 
-- 需求分析阶段：interview-clarify、spec-write、task-breakdown
-- 代码编码阶段：incremental-build、doc-first、api-contract、code-review
-- 功能测试阶段：tdd、functional-verify、security-check
-- 运维部署阶段：ci-cd、container-deploy、observability、git-workflow
-- 问题排查阶段：systematic-debug、devops-troubleshoot、error-recovery
-- README、安装脚本、MIT 协议
-- docs/guide.md 使用指南：安装方式、各阶段调用示例、按团队习惯改造、FAQ
-- docs/promotion.md 运营推广话术：仓库 About 与 Topics、Release 文案、长文与短文案、发布节奏
-- assets/pipeline.svg 五阶段流水线示意图，assets/badges/ 本地徽章 SVG（不依赖第三方图片服务，GitHub 与 Gitee 均可正常显示）
-- README 增加「没装 Skill vs 装了 Skill」对比表，逐环节说明行为差异
-- examples/spring-boot-k8s 可运行示例：订单导出功能，含规格（8 条验收标准）、任务清单（11 条）、12 个测试用例、Dockerfile、K8s 清单与 CI 配置
-- scripts/push-all.sh 与 push-all.ps1：一条命令同时推送 GitHub 与 Gitee；使用指南补充双平台同步说明
-- docs/article.md 发布长文：可直接发到掘金 / 知乎 / 公众号，含痛点、方案、三条核心纪律与实测验证
-- docs/short-post.md 短文版：500 字故事型、技术群版、微博版、小红书版四种
-- .github/ISSUE_TEMPLATE：新增场景 Skill 与规则反馈两种模板，降低贡献门槛
+- 17 个 Skill，覆盖需求分析、代码编码、功能测试、运维部署、问题排查五个阶段。
+- `README.md`（含徽章、五阶段示意图、装/不装对比表）、`LICENSE`（MIT）、安装脚本。
+- `docs/guide.md` 使用指南；`docs/promotion.md` 运营话术；`docs/article.md` 发布长文；`docs/short-post.md` 短文四版。
+- `assets/pipeline.svg` 与 `pipeline.png`、`assets/badges/` 本地徽章（不依赖第三方图片服务，GitHub 与 Gitee 均可显示）。
+- `.github/ISSUE_TEMPLATE/`：新增 Skill 与规则反馈模板。
+- `scripts/push-all.sh` / `push-all.ps1`：同时推送 GitHub 与 Gitee。

@@ -81,7 +81,7 @@ Prompt 解决不了这件事。Prompt 是一次性指令，写在聊天框里，
 
 **渐进式披露。** 主文件只放规则和判断标准，长清单拆到 `references/`。Agent 平时只读主文件（几十行），需要细节时再展开。全塞进一个 prompt，光 token 就吃掉半个上下文。
 
-**可组合、可裁剪。** 只需要测试规范，就把 `skills/03-testing/` 三个目录拷走，其余不装。团队觉得某条太严，改 `SKILL.md` 里那一段就行，不用改代码。
+**可组合、可裁剪。** 只需要测试规范，就把 `tdd`、`functional-verify`、`security-check` 三个目录拷走，其余不装。团队觉得某条太严，改 `SKILL.md` 里那一段就行，不用改代码。
 
 **可被自动选中。** 不用每次手动贴。你用自然语言说「这个需求我还没想清楚，你先问我」，`interview-clarify` 的触发条件命中，它自己就上来了。
 
@@ -115,7 +115,7 @@ curl "http://localhost:8080/api/orders/export.csv?status=paid"
 ```bash
 git clone https://github.com/smallanorak/devpipeline-skills.git
 cd devpipeline-skills
-cp -r skills/*/*/ ~/.claude/skills/
+bash scripts/install.sh
 ```
 
 Windows PowerShell：

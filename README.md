@@ -1,6 +1,7 @@
 # devpipeline-skills
 
 <p>
+  <a href="https://github.com/smallanorak/devpipeline-skills/actions/workflows/ci.yml"><img src="https://github.com/smallanorak/devpipeline-skills/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="assets/badges/license-mit.svg" alt="License: MIT">
   <img src="assets/badges/skills-17.svg" alt="17 Skills">
   <img src="assets/badges/stages-5.svg" alt="5 Stages">
@@ -42,11 +43,11 @@
 
 | 阶段 | 目录 | Skill |
 | --- | --- | --- |
-| 需求分析 | `skills/01-requirement` | `interview-clarify` 需求澄清访谈、`spec-write` 规格说明书、`task-breakdown` 任务拆解 |
-| 代码编码 | `skills/02-coding` | `incremental-build` 增量切片实现、`doc-first` 文档先行核对、`api-contract` 接口契约设计、`code-review` 代码评审 |
-| 功能测试 | `skills/03-testing` | `tdd` 测试驱动开发、`functional-verify` 功能验收验证、`security-check` 发布前安全检查 |
-| 运维部署 | `skills/04-deploy` | `ci-cd` 持续集成交付、`container-deploy` 容器化与部署、`observability` 可观测性监控、`git-workflow` 版本控制规范 |
-| 问题排查 | `skills/05-troubleshooting` | `systematic-debug` 系统化根因排查、`devops-troubleshoot` 基础设施故障排查、`error-recovery` 错误恢复兜底 |
+| 需求分析 | `metadata.stage: requirement` | `interview-clarify` 需求澄清访谈、`spec-write` 规格说明书、`task-breakdown` 任务拆解 |
+| 代码编码 | `metadata.stage: coding` | `incremental-build` 增量切片实现、`doc-first` 文档先行核对、`api-contract` 接口契约设计、`code-review` 代码评审 |
+| 功能测试 | `metadata.stage: testing` | `tdd` 测试驱动开发、`functional-verify` 功能验收验证、`security-check` 发布前安全检查 |
+| 运维部署 | `metadata.stage: deploy` | `ci-cd` 持续集成交付、`container-deploy` 容器化与部署、`observability` 可观测性监控、`git-workflow` 版本控制规范 |
+| 问题排查 | `metadata.stage: troubleshooting` | `systematic-debug` 系统化根因排查、`devops-troubleshoot` 基础设施故障排查、`error-recovery` 错误恢复兜底 |
 
 ## 可运行示例
 
@@ -63,30 +64,44 @@ curl -OJ "http://localhost:8080/api/orders/export.csv?status=PAID"
 
 ## 安装
 
-### 方式一：复制到本地 Skills 目录
+### 方式一：作为插件安装（Claude Code，推荐）
 
-```bash
-# 克隆仓库
-git clone https://github.com/<你的用户名>/devpipeline-skills.git
-cd devpipeline-skills
-
-# 把全部 Skill 复制到 Claude Code 的 skills 目录
-mkdir -p ~/.claude/skills
-cp -r skills/*/*/ ~/.claude/skills/
 ```
+/plugin marketplace add smallanorak/devpipeline-skills
+/plugin install devpipeline-skills@devpipeline-skills
+```
+
+装完即可用，升级走 `/plugin update`，不用管文件放在哪。
 
 ### 方式二：运行安装脚本
 
 ```bash
-bash scripts/install.sh            # 安装到 ~/.claude/skills
-bash scripts/install.sh ~/my-skills # 安装到自定义目录
+git clone https://github.com/smallanorak/devpipeline-skills.git
+cd devpipeline-skills
+bash scripts/install.sh                     # 全部 → ~/.claude/skills
+bash scripts/install.sh ~/my-skills         # 自定义目录
+bash scripts/install.sh ~/my-skills testing # 只装某个阶段
 ```
 
-### 方式三：单独挑选
+Windows（PowerShell）：
 
-只需要某个阶段时，把对应 `<skill-name>/` 整个文件夹复制到 `~/.claude/skills/` 即可，每个 Skill 相互独立。
+```powershell
+pwsh scripts/install.ps1
+pwsh scripts/install.ps1 -Target D:\my-skills -Stage deploy
+```
 
-安装后在 Claude Code 中重启会话，Agent 会根据当前任务自动匹配对应 Skill 的规则。
+### 方式三：手动复制
+
+```bash
+mkdir -p ~/.claude/skills
+cp -r skills/*/ ~/.claude/skills/
+```
+
+### 方式四：单独挑选
+
+只要某个 Skill，把它整个文件夹（如 `skills/tdd/`）复制到 `~/.claude/skills/` 即可，17 个相互独立。
+
+安装后重启会话，Agent 会根据当前任务自动匹配对应 Skill。目录名必须与 frontmatter 的 `name` 一致，且 `SKILL.md` 只能位于 `skills/<name>/` 这一层——嵌套目录不会被发现。
 
 ## 快速上手
 
@@ -100,40 +115,71 @@ bash scripts/install.sh ~/my-skills # 安装到自定义目录
 
 ## Skill 写法约定
 
-- 每个 Skill 目录含一个 `SKILL.md`，顶部 YAML frontmatter 必填 `name`（小写连字符）和 `description`（含"何时触发"与"不要用于"）。
-- 正文分：何时触发、流程/原则、禁止事项，保持简短，详细清单可放 `references/`。
-- 遵循渐进式披露：主文件给规则，细节按需引用。
+遵循 [Agent Skills 规范](https://code.claude.com/docs/en/skills)：frontmatter 只允许 `name`、`description`、`license`、`allowed-tools`、`compatibility`、`metadata` 六个字段。
+
+```yaml
+---
+name: tdd                       # 与目录名一致，小写字母/数字/连字符
+description: 做什么。当……时使用。不适用于……。   # ≤1024 字符，必须写清触发时机与边界
+license: MIT
+compatibility: Claude Code / Claude.ai / 通用 Agent Skills（SKILL.md）规范
+metadata:
+  stage: testing                # requirement | coding | testing | deploy | troubleshooting
+  version: 0.3.0
+---
+```
+
+正文四段：何时触发 → 流程/原则 → 禁止 → 验证。保持简短（≤500 行），细节放 `references/`。
+
+两处改动都要跑校验：
+
+```bash
+python scripts/validate-skills.py   # 目录名、字段白名单、description 长度与边界说明
+python scripts/check-manifests.py   # 插件清单字段与版本一致性
+```
+
+CI 会执行同样两项，外加 `examples/spring-boot-k8s` 的 `mvn test`。
 
 ## 目录结构
 
 ```
 devpipeline-skills/
-├── skills/
-│   ├── 01-requirement/
-│   ├── 02-coding/
-│   ├── 03-testing/
-│   ├── 04-deploy/
-│   └── 05-troubleshooting/
+├── .claude-plugin/
+│   ├── marketplace.json  # /plugin marketplace add 入口
+│   └── plugin.json       # 插件清单
+├── .github/
+│   ├── workflows/ci.yml  # 校验 Skill + 跑示例测试
+│   └── ISSUE_TEMPLATE/   # 新 Skill / 规则反馈模板
+├── skills/               # 17 个 Skill，一层平铺（不能嵌套）
+│   ├── interview-clarify/
+│   ├── spec-write/
+│   └── ...
 ├── scripts/
-│   └── install.sh
+│   ├── install.sh / install.ps1   # 批量安装，支持按阶段
+│   ├── validate-skills.py         # 规范校验（CI 共用）
+│   ├── check-manifests.py         # 插件清单校验
+│   └── push-all.sh / .ps1         # 双平台推送
 ├── docs/
 │   ├── guide.md          # 使用指南：安装、各阶段用法、改造与 FAQ
-│   ├── article.md        # 发布长文：可直接发到掘金 / 知乎 / 公众号
-│   └── promotion.md      # 运营推广话术：About、Release、各平台文案
+│   ├── article.md        # 发布长文
+│   ├── short-post.md     # 短文版（4 个平台版本）
+│   └── promotion.md      # 运营推广话术
 ├── assets/
 │   ├── pipeline.svg      # 五阶段流水线示意图（README 使用）
-│   ├── pipeline.png      # 同图 PNG 版，供不支持 SVG 的平台（掘金/知乎等）使用
+│   ├── pipeline.png      # 同图 PNG 版，供不支持 SVG 的平台使用
 │   └── badges/           # 本地徽章 SVG（GitHub / Gitee 均可显示）
 ├── examples/
 │   └── spring-boot-k8s/  # 可运行示例：订单导出，五阶段产物齐全
 ├── README.md
+├── CONTRIBUTING.md
 ├── CHANGELOG.md
+├── SECURITY.md
 └── LICENSE
 ```
 
 ## 贡献
 
-欢迎补充新场景 Skill、修正规则、补 `references/` 清单。新增 Skill 请遵守上面的写法约定，并在本 README 的阶段总览表里登记。提 issue 讨论方向，提 PR 贡献内容。
+欢迎补充新场景 Skill、修正规则、补 `references/` 清单。规范与流程见 [CONTRIBUTING.md](CONTRIBUTING.md)：先提 issue 说明真实场景，再提 PR；提交前跑两个校验脚本。
 
 ## 开源协议
 
