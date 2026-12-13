@@ -11,7 +11,7 @@
 
 中文全栈研发流水线 Skill 包：覆盖**需求分析 → 代码编码 → 功能测试 → 运维部署 → 问题排查**五个阶段的一套 Claude Code / Agent 可直接加载的标准 Skill 集合。
 
-每个 Skill 是一个独立文件夹，内含标准 `SKILL.md`（frontmatter + 触发时机 + 流程 + 禁止事项），可直接复制到 `~/.claude/skills/`，也可通过安装脚本批量安装。
+每个 Skill 是一个独立文件夹，内含符合 Agent Skills 规范的标准 `SKILL.md`（frontmatter + 何时触发 + 流程 + 禁止 + 验证）。装上就生效：插件一键装、安装脚本批量装、或直接复制到 `~/.claude/skills/`。
 
 > 面向中文开发者，尤其适合 Java 后端 / 微服务 / K8s 容器化场景；规则与工程实践通用，不限语言。
 
@@ -41,7 +41,7 @@
 
 ## 阶段总览
 
-| 阶段 | 目录 | Skill |
+| 阶段 | 阶段标记 | Skill |
 | --- | --- | --- |
 | 需求分析 | `metadata.stage: requirement` | `interview-clarify` 需求澄清访谈、`spec-write` 规格说明书、`task-breakdown` 任务拆解 |
 | 代码编码 | `metadata.stage: coding` | `incremental-build` 增量切片实现、`doc-first` 文档先行核对、`api-contract` 接口契约设计、`code-review` 代码评审 |
