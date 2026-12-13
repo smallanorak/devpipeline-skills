@@ -19,6 +19,16 @@ Each skill is a folder with one `SKILL.md` following the [Agent Skills spec](htt
 
 ![pipeline](assets/pipeline.svg)
 
+## Contents
+
+- [The problem](#the-problem)
+- [The 17 skills](#the-17-skills)
+- [Runnable example](#runnable-example)
+- [Install](#install)
+- [How this differs from other skill repos](#how-this-differs-from-other-skill-repos)
+- [Contributing](#contributing)
+- [License](#license)
+
 ---
 
 ## The problem
@@ -88,6 +98,15 @@ pwsh scripts/install.ps1 -Target D:\my-skills -Stage deploy
 **Other clients** (Codex, Cursor, Gemini CLI, Copilot): copy [`AGENTS.md`](AGENTS.md) into your repo root. It is generated from `skills/` by `scripts/build-agents-md.py`; regenerate after editing a skill.
 
 **Manual:** copy any `skills/<name>/` folder into `~/.claude/skills/`. The folder name must match the frontmatter `name`, and `SKILL.md` must sit directly under `skills/<name>/` — nested directories are not discovered.
+
+## How this differs from other skill repos
+
+| Kind | What it solves | Relation to this repo |
+| --- | --- | --- |
+| Official document skills (PDF, spreadsheets, slides) | Teaching the agent a file format | Complementary. This repo is about *how a task gets done*, not *how a PDF is parsed* |
+| Awesome lists | Indexing other people's skills | Complementary. This repo is installable content, not an index |
+| Prompt-template repos | One-shot instructions that improve a single response | Different. Prompts are never loaded automatically, are not versioned, and are not checked by CI |
+| Single-purpose skills (TDD only, review only) | One step done better | This repo is the composition, with explicit hand-offs between stages |
 
 ## Contributing
 
