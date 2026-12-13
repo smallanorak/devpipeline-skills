@@ -5,7 +5,7 @@ license: MIT
 compatibility: Claude Code / Claude.ai / 通用 Agent Skills（SKILL.md）规范
 metadata:
   stage: requirement
-  version: 0.3.0
+  version: 0.4.0
 ---
 
 # 规格说明书撰写（spec-write）

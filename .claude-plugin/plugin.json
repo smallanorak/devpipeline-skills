@@ -2,7 +2,7 @@
   "name": "devpipeline-skills",
   "displayName": "研发流水线 Skill 包",
   "description": "中文全栈研发流水线：17 个 Skill 覆盖需求分析、代码编码、功能测试、运维部署、问题排查五个阶段，复制到任意 Agent 的 skills 目录即可生效。",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "author": {
     "name": "smallanorak",
     "url": "https://github.com/smallanorak"

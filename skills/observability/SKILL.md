@@ -5,7 +5,7 @@ license: MIT
 compatibility: Claude Code / Claude.ai / 通用 Agent Skills（SKILL.md）规范
 metadata:
   stage: deploy
-  version: 0.3.0
+  version: 0.4.0
 ---
 
 # 可观测性（observability）
@@ -37,3 +37,7 @@ metadata:
 - 上线只看"启动成功"，不看错误率。
 - 日志里打印敏感信息。
 - 告警无人接收或只告警不处置。
+
+## 详细清单
+
+四个黄金信号、SLI/SLO 写法、告警四级分档与上线前三样：[references/slo-alerting.md](references/slo-alerting.md)。

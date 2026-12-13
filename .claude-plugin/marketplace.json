@@ -1,7 +1,7 @@
 {
   "name": "devpipeline-skills",
   "description": "中文全栈研发流水线 Skill 包：17 个 Skill 覆盖需求分析、编码、测试、部署、排障",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "owner": {
     "name": "smallanorak",
     "url": "https://github.com/smallanorak"
@@ -11,7 +11,7 @@
       "name": "devpipeline-skills",
       "source": "./",
       "description": "中文全栈研发流水线：17 个 Skill 覆盖需求分析、代码编码、功能测试、运维部署、问题排查五个阶段",
-      "version": "0.3.0"
+      "version": "0.4.0"
     }
   ]
 }

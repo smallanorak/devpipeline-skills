@@ -9,6 +9,8 @@
   <img src="assets/badges/prs-welcome.svg" alt="PRs Welcome">
 </p>
 
+中文 ｜ [English](README.en.md)
+
 中文全栈研发流水线 Skill 包：覆盖**需求分析 → 代码编码 → 功能测试 → 运维部署 → 问题排查**五个阶段的一套 Claude Code / Agent 可直接加载的标准 Skill 集合。
 
 每个 Skill 是一个独立文件夹，内含符合 Agent Skills 规范的标准 `SKILL.md`（frontmatter + 何时触发 + 流程 + 禁止 + 验证）。装上就生效：插件一键装、安装脚本批量装、或直接复制到 `~/.claude/skills/`。
@@ -101,6 +103,14 @@ cp -r skills/*/ ~/.claude/skills/
 
 只要某个 Skill，把它整个文件夹（如 `skills/tdd/`）复制到 `~/.claude/skills/` 即可，17 个相互独立。
 
+### 其他客户端（Codex / Cursor / Gemini CLI / Copilot）
+
+这类工具读仓库根的 `AGENTS.md`，不读 skills 目录。把 [`AGENTS.md`](AGENTS.md) 复制到你的项目根即可；它是用脚本从 `skills/` 生成的，改完 Skill 重新生成一次：
+
+```bash
+python scripts/build-agents-md.py
+```
+
 安装后重启会话，Agent 会根据当前任务自动匹配对应 Skill。目录名必须与 frontmatter 的 `name` 一致，且 `SKILL.md` 只能位于 `skills/<name>/` 这一层——嵌套目录不会被发现。
 
 ## 快速上手
@@ -153,11 +163,18 @@ devpipeline-skills/
 ├── skills/               # 17 个 Skill，一层平铺（不能嵌套）
 │   ├── interview-clarify/
 │   ├── spec-write/
+│   ├── code-review/
+│   │   └── references/checklist.md        # P0/P1/P2 评审清单
+│   ├── security-check/
+│   │   └── references/owasp-spring.md     # OWASP Top 10 × Spring
+│   ├── observability/
+│   │   └── references/slo-alerting.md     # SLI/SLO 与告警分级
 │   └── ...
 ├── scripts/
 │   ├── install.sh / install.ps1   # 批量安装，支持按阶段
 │   ├── validate-skills.py         # 规范校验（CI 共用）
 │   ├── check-manifests.py         # 插件清单校验
+│   ├── build-agents-md.py         # 由 skills/ 生成 AGENTS.md
 │   └── push-all.sh / .ps1         # 双平台推送
 ├── docs/
 │   ├── guide.md          # 使用指南：安装、各阶段用法、改造与 FAQ
@@ -170,7 +187,9 @@ devpipeline-skills/
 │   └── badges/           # 本地徽章 SVG（GitHub / Gitee 均可显示）
 ├── examples/
 │   └── spring-boot-k8s/  # 可运行示例：订单导出，五阶段产物齐全
+├── AGENTS.md             # 生成物：给不认 skills 目录的客户端
 ├── README.md
+├── README.en.md
 ├── CONTRIBUTING.md
 ├── CHANGELOG.md
 ├── SECURITY.md

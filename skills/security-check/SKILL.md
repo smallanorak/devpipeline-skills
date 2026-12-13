@@ -5,7 +5,7 @@ license: MIT
 compatibility: Claude Code / Claude.ai / 通用 Agent Skills（SKILL.md）规范
 metadata:
   stage: testing
-  version: 0.3.0
+  version: 0.4.0
 ---
 
 # 发布前安全检查（security-check）
@@ -35,3 +35,7 @@ metadata:
 - 把安全检查留到"上线后再说"。
 - 用前端隐藏按钮代替后端鉴权。
 - 为了调试把密钥写进配置文件提交。
+
+## 详细清单
+
+OWASP Top 10 对应到 Spring / K8s 的逐项检查动作与验证方法：[references/owasp-spring.md](references/owasp-spring.md)。
