@@ -1,0 +1,98 @@
+# devpipeline-skills
+
+<p>
+  <a href="https://github.com/smallanorak/devpipeline-skills/actions/workflows/ci.yml"><img src="https://github.com/smallanorak/devpipeline-skills/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <img src="assets/badges/license-mit.svg" alt="License: MIT">
+  <img src="assets/badges/skills-17.svg" alt="17 Skills">
+  <img src="assets/badges/stages-5.svg" alt="5 Stages">
+  <img src="assets/badges/lang-zh.svg" alt="Content: Chinese">
+  <img src="assets/badges/prs-welcome.svg" alt="PRs Welcome">
+</p>
+
+[中文](README.md) ｜ **English**
+
+A set of agent skills that enforce a full software delivery pipeline: **requirements → coding → testing → deployment → troubleshooting**.
+
+Each skill is a folder with one `SKILL.md` following the [Agent Skills spec](https://code.claude.com/docs/en/skills). Drop them into `~/.claude/skills/`, install as a plugin, or generate a single `AGENTS.md` for tools that don't read skill directories.
+
+> The skill bodies are written in Chinese (the audience is Chinese-speaking developers). The rules themselves are language- and stack-agnostic; examples lean Java / Spring Boot / Kubernetes.
+
+![pipeline](assets/pipeline.svg)
+
+---
+
+## The problem
+
+Agents are good at writing code and bad at *finishing* work: they start before requirements are clear, change twelve files at once, claim "done" without running anything, and debug by guessing.
+
+Same request — "add CSV export for orders" — with and without these skills:
+
+| Step | Without skills | With skills |
+| --- | --- | --- |
+| Requirements | Starts coding immediately, never asks who exports what | `interview-clarify` asks one question at a time; `spec-write` produces testable acceptance criteria |
+| Editing | 8–12 files in one shot, impossible to isolate a failure | `task-breakdown` slices to 10–30 min units; `incremental-build` one slice at a time |
+| Implementation | Writes from memory, hits runtime errors, then reads docs | `doc-first` checks official docs and version differences first |
+| Testing | Manual clicking, "looks fine", no assertions | `tdd` red-green-refactor; `functional-verify` walks every acceptance criterion |
+| Delivery | Says "done" without proof | No run evidence = not done; `code-review` gates on P0 findings |
+| Release | Edits prod, reads logs later | `ci-cd` quality gates, `container-deploy` probes and limits, `observability` alerts before traffic |
+| Debugging | Guesses, patches 5 times without knowing what worked | `systematic-debug`: one variable per change, forced review after 3 failed attempts |
+
+## The 17 skills
+
+| Stage | Skills |
+| --- | --- |
+| Requirement | `interview-clarify`, `spec-write`, `task-breakdown` |
+| Coding | `incremental-build`, `doc-first`, `api-contract`, `code-review` |
+| Testing | `tdd`, `functional-verify`, `security-check` |
+| Deploy | `ci-cd`, `container-deploy`, `observability`, `git-workflow` |
+| Troubleshooting | `systematic-debug`, `devops-troubleshoot`, `error-recovery` |
+
+Three skills ship with reference material (`references/`): a P0/P1/P2 review checklist, an OWASP Top 10 mapping for Spring, and an SLI/SLO + alerting guide.
+
+## Runnable example
+
+[`examples/spring-boot-k8s/`](examples/spring-boot-k8s/) walks the whole pipeline on one feature: Java 17 + Spring Boot 3.2.5, CSV export for orders, 12 passing tests, spec with 8 acceptance criteria, 11 tasks, Dockerfile, four K8s manifests, CI config.
+
+```bash
+cd examples/spring-boot-k8s
+mvn test
+mvn spring-boot:run
+curl -OJ "http://localhost:8080/api/orders/export.csv?status=PAID"
+```
+
+## Install
+
+**Claude Code plugin:**
+
+```
+/plugin marketplace add smallanorak/devpipeline-skills
+/plugin install devpipeline-skills@devpipeline-skills
+```
+
+**Script (macOS / Linux):**
+
+```bash
+git clone https://github.com/smallanorak/devpipeline-skills.git
+cd devpipeline-skills
+bash scripts/install.sh                     # all → ~/.claude/skills
+bash scripts/install.sh ~/my-skills testing # one stage only
+```
+
+**Script (Windows):**
+
+```powershell
+pwsh scripts/install.ps1
+pwsh scripts/install.ps1 -Target D:\my-skills -Stage deploy
+```
+
+**Other clients** (Codex, Cursor, Gemini CLI, Copilot): copy [`AGENTS.md`](AGENTS.md) into your repo root. It is generated from `skills/` by `scripts/build-agents-md.py`; regenerate after editing a skill.
+
+**Manual:** copy any `skills/<name>/` folder into `~/.claude/skills/`. The folder name must match the frontmatter `name`, and `SKILL.md` must sit directly under `skills/<name>/` — nested directories are not discovered.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Contribution quality bar: the rule must come from a real incident, not a preference. Run `python scripts/validate-skills.py` and `python scripts/check-manifests.py` before opening a PR; CI runs both plus the example's `mvn test`.
+
+## License
+
+[MIT](LICENSE)

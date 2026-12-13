@@ -5,7 +5,7 @@ license: MIT
 compatibility: Claude Code / Claude.ai / 通用 Agent Skills（SKILL.md）规范
 metadata:
   stage: coding
-  version: 0.3.0
+  version: 0.4.0
 ---
 
 # 代码评审（code-review）
@@ -40,3 +40,7 @@ metadata:
 - 只看"能不能跑"就放行。
 - 评审只夸不挑问题。
 - 把 P0 问题记成"以后再说"。
+
+## 详细清单
+
+逐项可勾选的 P0/P1/P2 评审清单与意见写法示例：[references/checklist.md](references/checklist.md)。

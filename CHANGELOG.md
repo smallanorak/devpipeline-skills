@@ -4,6 +4,20 @@
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-13
+
+### 新增
+
+- `code-review/references/checklist.md`：P0/P1/P2 分级评审清单与意见写法示例
+- `security-check/references/owasp-spring.md`：OWASP Top 10 对应到 Spring / K8s 的逐项检查动作
+- `observability/references/slo-alerting.md`：四个黄金信号、SLI/SLO 写法、告警四级分档
+- `scripts/build-agents-md.py` 与生成物 `AGENTS.md`：给 Codex / Cursor / Gemini CLI / Copilot 等不认 skills 目录的客户端；CI 校验生成物与 `skills/` 保持同步
+- `README.en.md`：英文版说明，两个 README 顶部互相切换
+
+### 变更
+
+- 版本号升至 0.4.0（插件清单与各 Skill frontmatter 同步）
+
 ## [0.3.0] - 2026-12-13
 
 ### 变更（破坏性）

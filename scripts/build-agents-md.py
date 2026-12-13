@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""把 skills/ 下的全部 Skill 合成单文件 AGENTS.md。
+
+用于不识别 Skill 目录的客户端（Codex、Cursor、Gemini CLI、Copilot 等）。
+用法：python scripts/build-agents-md.py
+"""
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SKILLS = ROOT / "skills"
+OUT = ROOT / "AGENTS.md"
+
+STAGE_TITLES = {
+    "requirement": "需求分析",
+    "coding": "代码编码",
+    "testing": "功能测试",
+    "deploy": "运维部署",
+    "troubleshooting": "问题排查",
+}
+STAGE_ORDER = list(STAGE_TITLES)
+
+
+def parse(text: str):
+    end = text.index("\n---\n", 3)
+    fm_raw, body = text[4:end], text[end + 5:]
+    data = {}
+    for line in fm_raw.splitlines():
+        if line.startswith("  "):
+            k, _, v = line.strip().partition(":")
+            data[k.strip()] = v.strip()
+        else:
+            k, _, v = line.partition(":")
+            data[k.strip()] = v.strip()
+    return data, body.strip()
+
+
+def main():
+    skills = []
+    for d in sorted(SKILLS.iterdir()):
+        f = d / "SKILL.md"
+        if not f.exists():
+            continue
+        fm, body = parse(f.read_text(encoding="utf-8"))
+        stage = fm.get("stage", "coding")
+        if stage not in STAGE_TITLES:
+            sys.exit(f"{d.name}: 未知 stage {stage}")
+        skills.append({"name": fm.get("name", d.name), "stage": stage, "body": body})
+
+    skills.sort(key=lambda s: (STAGE_ORDER.index(s["stage"]), s["name"]))
+
+    lines = [
+        "# AGENTS.md",
+        "",
+        "> 本文件由 `scripts/build-agents-md.py` 从 `skills/` 自动生成，**不要手改**；改 Skill 后重新生成。",
+        "> 面向不识别 Skill 目录的客户端（Codex、Cursor、Gemini CLI、Copilot 等）。使用 Claude Code 请直接用 `skills/` 或插件安装。",
+        "",
+        "这是一套中文全栈研发流水线规则：需求分析 → 代码编码 → 功能测试 → 运维部署 → 问题排查。",
+        "每个小节是一类任务开始前应当遵守的纪律。**只读与当前任务相关的小节**，不要一次套用全部。",
+        "",
+        "## 目录",
+        "",
+    ]
+    for i, s in enumerate(skills, 1):
+        lines.append(f"{i}. [{s['name']}](#{s['name'].replace('-', '-')}) — {STAGE_TITLES[s['stage']]}")
+    lines.append("")
+
+    current_stage = None
+    for s in skills:
+        if s["stage"] != current_stage:
+            current_stage = s["stage"]
+            lines += [f"## {STAGE_TITLES[current_stage]}", ""]
+        body = re.sub(r"^# .+$", "", s["body"], count=1, flags=re.M).strip()
+        body = body.replace("](references/", f"](skills/{s['name']}/references/")
+        lines += [f"### {s['name']}", "", body, ""]
+
+    OUT.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
+    size = OUT.stat().st_size
+    print(f"已生成 {OUT.name}：{len(skills)} 个 Skill，{len(lines)} 行，{size} 字节")
+
+
+if __name__ == "__main__":
+    main()
