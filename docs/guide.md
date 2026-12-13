@@ -40,6 +40,22 @@ pwsh scripts/install.ps1 -Target D:\my-skills -Stage deploy
 
 只需要测试规范，就 `bash scripts/install.sh ~/.claude/skills testing`，只装测试阶段三个 Skill。
 
+### 不是 Claude Code（Codex / Cursor / Gemini CLI / Copilot）
+
+这些工具读仓库根或项目根的 `AGENTS.md`，不扫 skill 目录。仓库已经生成好一份，直接复制到你的项目根即可：
+
+```bash
+cp AGENTS.md /path/to/your/project/AGENTS.md
+```
+
+如果内容有改动（你改了某个 Skill），重新生成：
+
+```bash
+python scripts/build-agents-md.py
+```
+
+它会把 17 个 Skill 按「需求 → 编码 → 测试 → 部署 → 排障」合成单文件，`references/` 链接自动改写为仓库内路径。CI 会检查生成物与 `skills/` 是否一致，忘了重跑会直接红。
+
 ## 3. 各阶段怎么用
 
 | 阶段 | 先用 | 再用 | 收尾 |
@@ -72,8 +88,14 @@ Skill 运行时会往项目里写这些位置（可在 Skill 里改）：
 
 - **改触发条件**：只改 `description`，写清「什么时候用」和「不要用于什么」，这是 Agent 匹配的唯一依据。
 - **改纪律强度**：把「禁止」段加严（例如强制提交前跑全量测试），或删掉不适用的条目。
-- **拆细节**：主 `SKILL.md` 保持在 100 行以内，长清单拆到同目录 `references/xxx.md`，正文里写「详见 references/xxx.md」。
+- **拆细节**：主 `SKILL.md` 保持在 100 行以内，长清单拆到同目录 `references/xxx.md`，正文里写「详见 references/xxx.md」。仓库里 `code-review`、`security-check`、`observability` 已经是这个结构，可直接照抄。
 - **加新阶段**：在 `skills/<skill-name>/SKILL.md` 的 `metadata.stage` 里用新阶段名，并在 README 阶段总览表登记。
+- **改完必跑**：
+
+```bash
+python scripts/validate-skills.py    # 字段、命名、边界说明
+python scripts/build-agents-md.py    # 重新生成 AGENTS.md
+```
 
 ## 6. 常见问题
 
@@ -83,7 +105,7 @@ Skill 运行时会往项目里写这些位置（可在 Skill 里改）：
 
 **和项目自带的 CLAUDE.md 冲突？** 项目级规则优先，Skill 提供的是通用方法论，冲突时以项目约定为准。
 
-**能不能用于非 Claude 的 Agent？** 只要客户端支持 `SKILL.md` 约定（frontmatter + 正文）即可；不支持时可以把正文当提示词模板直接粘贴。
+**能不能用于非 Claude 的 Agent？** 支持 `SKILL.md` 约定的客户端可直接用；不支持时用仓库根的 `AGENTS.md`（见上面「不是 Claude Code」一节），它由脚本从 17 个 Skill 生成，内容一致。
 
 ## 7. 双平台同步（GitHub + Gitee）
 

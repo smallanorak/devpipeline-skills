@@ -34,29 +34,51 @@ prompt-engineering  developer-tools
 中文优先，Java 后端 / 微服务 / K8s 场景有针对性示例。
 ```
 
-## 三、Release 0.1.0 文案
+## 三、Release 文案
+
+**最新（v0.4.0，可直接用于下次发版）**
 
 ```
-## v0.1.0 首个版本
+## v0.4.0 参考资料与跨客户端
 
-五阶段 17 个 Skill 一次放出：
+- code-review / security-check / observability 各补一份 references 清单：
+  P0/P1/P2 评审清单、OWASP Top 10 × Spring 检查项、SLI/SLO 与告警四级分档
+- 生成 AGENTS.md：Codex / Cursor / Gemini CLI / Copilot 也能用，CI 校验生成物同步
+- 英文版 README
+- 安装支持插件市场：/plugin marketplace add smallanorak/devpipeline-skills
 
+完整变更见 CHANGELOG。
+```
+
+**首个版本（v0.1.0，留着当历史）**
+
+```
+五阶段 17 个 Skill：
 - 需求分析：interview-clarify / spec-write / task-breakdown
 - 代码编码：incremental-build / doc-first / api-contract / code-review
 - 功能测试：tdd / functional-verify / security-check
 - 运维部署：ci-cd / container-deploy / observability / git-workflow
 - 问题排查：systematic-debug / devops-troubleshoot / error-recovery
-
-安装：
-  bash scripts/install.sh
-或
-  bash scripts/install.sh
-
-下一步计划：补 references/ 详细清单、加 Spring Boot + K8s 完整实战示例、支持更多 Agent 客户端。
-欢迎 issue 提场景、PR 补 Skill。
+安装：bash scripts/install.sh
 ```
 
-## 四、长文（掘金 / 知乎 / 公众号）
+## 四、仓库现状（对外可以硬说的事实）
+
+这些是能查证的数字，比"提升效率 30%"之类更有说服力：
+
+- 17 个 Skill，5 个阶段，全部符合 Agent Skills 六字段规范
+- 一条命令安装：`/plugin marketplace add smallanorak/devpipeline-skills`
+- CI 每次提交跑：规范校验 + 插件清单校验 + 示例项目 12 个测试
+- 可运行示例：Java 17 + Spring Boot 3.2.5 + K8s，规格 8 条验收标准、任务 11 条
+- 已发版 3 次（v0.1.0 → v0.4.0），GitHub 与 Gitee 同步
+- 三份 references 清单（评审 / 安全 / 可观测性），逐条可勾选
+
+**Gitee 侧需要手动补的两处**（API 不支持）：
+
+1. 仓库首页右侧「简介」卡片 → 编辑 → 填标签（如 `ai`、`claude`、`devops`、`java`、`spring-boot`）
+2. 「管理 → 基本信息」→ 语言改 Markdown 或 Java（现在自动识别为 Shell 100%，看着像脚本工具）；主页填 GitHub 地址
+
+## 五、长文（掘金 / 知乎 / 公众号）
 
 **正文已写好：[article.md](article.md)**，约 2500 字，按下面的结构成文，可直接复制到编辑器。
 
@@ -86,7 +108,7 @@ prompt-engineering  developer-tools
 
 > 仓库在 GitHub（链接见评论/文末），如果这套东西对你有用，点个 star 让更多人看到；你所在团队如果有更硬的工程规矩（比如灰度发布审批、数据库变更双人复核），欢迎提 issue 说清场景，我把它写成 Skill。
 
-## 五、短文案
+## 六、短文案
 
 **V2EX（技术区，语气务实）**
 
@@ -124,14 +146,14 @@ prompt-engineering  developer-tools
 >
 > Body: The problem wasn't code quality, it was process discipline... (讲三点行为变化) ... Repo: <链接>. Happy to hear which internal rules you'd want encoded as skills.
 
-## 六、Gitee 侧
+## 七、Gitee 侧
 
 - 仓库简介：`中文全栈研发流水线 Skill 包：17 个 Skill 覆盖需求分析、编码、测试、部署、排障`
 - 标签：`AI` `Claude` `Agent` `研发效能` `DevOps` `Java`
-- Gitee 的「开源中国」动态与项目页可以同步 Release 文案，国内用户更习惯看中文 README。
-- 在 Gitee 仓库设置里勾选「同步 GitHub 仓库」，后续免手工双推。
+- 国内用户更习惯先看中文 README，Gitee 的「开源中国」动态可以直接同步 Release 文案。
+- 不要指望 Gitee 的仓库镜像：实测双向同步不可靠（曾是私有仓库问题的来源），统一用 `scripts/push-all.sh` 双推。
 
-## 七、发布节奏
+## 八、发布节奏
 
 | 时间 | 动作 |
 | --- | --- |
@@ -142,7 +164,7 @@ prompt-engineering  developer-tools
 | 第 2 周 | 发英文版到 X / Reddit；整理 issue 里的高频场景，做 v0.2 |
 | 第 1 月 | 写「17 个 Skill 逐个拆解」系列，每篇带一个 Skill 全文，持续导流 |
 
-## 八、运营小技巧
+## 九、运营小技巧
 
 - **About 里别只写「中文」**：同时带上 `claude-skills`、`agent-skills` 这类被搜索的词，否则搜不到。
 - **README 前 10 行决定 star**：放一行定位 + 一张阶段流程图 + 一行安装命令，别铺垫。
@@ -151,7 +173,7 @@ prompt-engineering  developer-tools
 - **不要刷 star**：短时间大量 star 会触发风控，稳定增长才有推荐权重。
 - **数据观察**：首周看 GitHub Traffic（views/clones）判断渠道效果，哪个平台带来 clone 就加大投入。
 
-## 九、可直接复用的「求 star」句式（不油腻版）
+## 十、可直接复用的「求 star」句式（不油腻版）
 
 > 如果这套流程帮你少返工一次，点个 star 就是最好的反馈。
 >
