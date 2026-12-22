@@ -4,6 +4,16 @@
 
 ## [Unreleased]
 
+### 新增
+
+- `tools/sync-skills.ps1`：把 Skill 主源 `.agents/skills` 链接给 `.claude/skills`、`.cursor/skills`，支持 `-Status` 与 `-Remove`；Windows 用目录联接（无需管理员），Linux/macOS 用符号链接
+
+### 变更
+
+- Skill 主源迁到 `.agents/skills/`，仓库内只保留一份 Skill；`.claude/skills`、`.cursor/skills` 为脚本生成的链接目录，已加入 `.gitignore`
+- `scripts/install.sh`、`scripts/install.ps1`、`scripts/validate-skills.py`、`scripts/build-agents-md.py` 改用新路径；`AGENTS.md` 重新生成
+- 手动复制过旧 `skills/` 的，请重新执行安装脚本或 `tools/sync-skills.ps1`
+
 ## [0.4.0] - 2026-12-13
 
 ### 新增
@@ -11,7 +21,7 @@
 - `code-review/references/checklist.md`：P0/P1/P2 分级评审清单与意见写法示例
 - `security-check/references/owasp-spring.md`：OWASP Top 10 对应到 Spring / K8s 的逐项检查动作
 - `observability/references/slo-alerting.md`：四个黄金信号、SLI/SLO 写法、告警四级分档
-- `scripts/build-agents-md.py` 与生成物 `AGENTS.md`：给 Codex / Cursor / Gemini CLI / Copilot 等不认 skills 目录的客户端；CI 校验生成物与 `skills/` 保持同步
+- `scripts/build-agents-md.py` 与生成物 `AGENTS.md`：给 Codex / Cursor / Gemini CLI / Copilot 等不认 skills 目录的客户端；CI 校验生成物与 `.agents/skills/` 保持同步
 - `README.en.md`：英文版说明，两个 README 顶部互相切换
 
 ### 变更

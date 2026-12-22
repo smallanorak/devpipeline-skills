@@ -13,7 +13,7 @@ CI 会跑同样的两个脚本，加上 `examples/spring-boot-k8s` 的 `mvn test
 
 ## 新增一个 Skill
 
-1. 在 `skills/` 下建目录，目录名即 Skill 名：小写字母、数字、连字符，≤64 字符，不用 `claude` / `anthropic` 等保留字。
+1. 在 `.agents/skills/` 下建目录，目录名即 Skill 名：小写字母、数字、连字符，≤64 字符，不用 `claude` / `anthropic` 等保留字。
 2. 目录内必须有 `SKILL.md`，**不能再嵌套子目录来放 SKILL.md**（Claude Code 只认一层）。
 
 frontmatter 只允许规范内的六个字段：

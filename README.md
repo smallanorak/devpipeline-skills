@@ -15,6 +15,8 @@
 
 每个 Skill 是一个独立文件夹，内含符合 Agent Skills 规范的标准 `SKILL.md`（frontmatter + 何时触发 + 流程 + 禁止 + 验证）。装上就生效：插件一键装、安装脚本批量装、或直接复制到 `~/.claude/skills/`。
 
+仓库里只有一份 Skill 源：**`.agents/skills/`**。Claude Code、Cursor 各自约定的 `.claude/skills`、`.cursor/skills` 由 `tools/sync-skills.ps1` 用链接指向主源，多客户端共用一份内容，不会出现拷贝漂移。
+
 > 面向中文开发者，尤其适合 Java 后端 / 微服务 / K8s 容器化场景；规则与工程实践通用，不限语言。
 
 ![五阶段研发流水线](assets/pipeline.svg)
@@ -87,11 +89,21 @@ curl -OJ "http://localhost:8080/api/orders/export.csv?status=PAID"
 
 装完即可用，升级走 `/plugin update`，不用管文件放在哪。
 
-### 方式二：运行安装脚本
+### 方式二：克隆仓库，链接到各客户端（多 Agent 共用一份）
 
 ```bash
 git clone https://github.com/smallanorak/devpipeline-skills.git
 cd devpipeline-skills
+pwsh tools/sync-skills.ps1          # 生成 .claude/skills、.cursor/skills 指向 .agents/skills
+pwsh tools/sync-skills.ps1 -Status  # 只查看现状
+pwsh tools/sync-skills.ps1 -Remove  # 带走链接（不删主源）
+```
+
+链接目录已写进 `.gitignore`，换机器重新执行一次即可；改 Skill 后各客户端立刻生效，不用再同步。Linux/macOS 用同一个 pwsh 脚本，语义一致（那边建的是符号链接）。
+
+### 方式三：运行安装脚本（复制到目标目录）
+
+```bash
 bash scripts/install.sh                     # 全部 → ~/.claude/skills
 bash scripts/install.sh ~/my-skills         # 自定义目录
 bash scripts/install.sh ~/my-skills testing # 只装某个阶段
@@ -104,26 +116,26 @@ pwsh scripts/install.ps1
 pwsh scripts/install.ps1 -Target D:\my-skills -Stage deploy
 ```
 
-### 方式三：手动复制
+### 方式四：手动复制
 
 ```bash
 mkdir -p ~/.claude/skills
-cp -r skills/*/ ~/.claude/skills/
+cp -r .agents/skills/*/ ~/.claude/skills/
 ```
 
-### 方式四：单独挑选
+### 方式五：单独挑选
 
-只要某个 Skill，把它整个文件夹（如 `skills/tdd/`）复制到 `~/.claude/skills/` 即可，17 个相互独立。
+只要某个 Skill，把它整个文件夹（如 `.agents/skills/tdd/`）复制到 `~/.claude/skills/` 即可，17 个相互独立。
 
 ### 其他客户端（Codex / Cursor / Gemini CLI / Copilot）
 
-这类工具读仓库根的 `AGENTS.md`，不读 skills 目录。把 [`AGENTS.md`](AGENTS.md) 复制到你的项目根即可；它是用脚本从 `skills/` 生成的，改完 Skill 重新生成一次：
+这类工具读仓库根的 `AGENTS.md`，不读 skills 目录。把 [`AGENTS.md`](AGENTS.md) 复制到你的项目根即可；它是用脚本从 `.agents/skills/` 生成的，改完 Skill 重新生成一次：
 
 ```bash
 python scripts/build-agents-md.py
 ```
 
-安装后重启会话，Agent 会根据当前任务自动匹配对应 Skill。目录名必须与 frontmatter 的 `name` 一致，且 `SKILL.md` 只能位于 `skills/<name>/` 这一层——嵌套目录不会被发现。
+安装后重启会话，Agent 会根据当前任务自动匹配对应 Skill。目录名必须与 frontmatter 的 `name` 一致，且 `SKILL.md` 只能位于 `.agents/skills/<name>/` 这一层——嵌套目录不会被发现。
 
 ## 快速上手
 
@@ -183,21 +195,24 @@ devpipeline-skills/
 ├── .github/
 │   ├── workflows/ci.yml  # 校验 Skill + 跑示例测试
 │   └── ISSUE_TEMPLATE/   # 新 Skill / 规则反馈模板
-├── skills/               # 17 个 Skill，一层平铺（不能嵌套）
-│   ├── interview-clarify/
-│   ├── spec-write/
-│   ├── code-review/
-│   │   └── references/checklist.md        # P0/P1/P2 评审清单
-│   ├── security-check/
-│   │   └── references/owasp-spring.md     # OWASP Top 10 × Spring
-│   ├── observability/
-│   │   └── references/slo-alerting.md     # SLI/SLO 与告警分级
-│   └── ...
+├── .agents/
+│   └── skills/           # Skill 唯一主源，17 个 Skill 一层平铺（不能嵌套）
+│       ├── interview-clarify/
+│       ├── spec-write/
+│       ├── code-review/
+│       │   └── references/checklist.md        # P0/P1/P2 评审清单
+│       ├── security-check/
+│       │   └── references/owasp-spring.md     # OWASP Top 10 × Spring
+│       ├── observability/
+│       │   └── references/slo-alerting.md     # SLI/SLO 与告警分级
+│       └── ...
+├── tools/
+│   └── sync-skills.ps1   # 把 .agents/skills 链接给 .claude/skills、.cursor/skills
 ├── scripts/
 │   ├── install.sh / install.ps1   # 批量安装，支持按阶段
 │   ├── validate-skills.py         # 规范校验（CI 共用）
 │   ├── check-manifests.py         # 插件清单校验
-│   ├── build-agents-md.py         # 由 skills/ 生成 AGENTS.md
+│   ├── build-agents-md.py         # 由 .agents/skills 生成 AGENTS.md
 │   └── push-all.sh / .ps1         # 双平台推送
 ├── docs/
 │   ├── guide.md          # 使用指南：安装、各阶段用法、改造与 FAQ

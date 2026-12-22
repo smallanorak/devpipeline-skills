@@ -17,6 +17,18 @@
 
 升级走 `/plugin update`，不需要手动管理目录。
 
+### 链接方式（多 Agent 共用一份，推荐本地开发）
+
+```powershell
+git clone https://github.com/<用户>/devpipeline-skills.git
+cd devpipeline-skills
+pwsh tools/sync-skills.ps1           # .claude/skills、.cursor/skills 链接到 .agents/skills
+pwsh tools/sync-skills.ps1 -Status   # 查看现状
+pwsh tools/sync-skills.ps1 -Remove   # 删除链接，主源保留
+```
+
+Skill 只有一份，在 `.agents/skills/`。链接目录已写进 `.gitignore`，不参与提交；Windows 上建的是目录联接（junction），不需要管理员权限，Linux/macOS 建符号链接。
+
 ### 脚本方式（最通用）
 
 ```bash
@@ -54,7 +66,7 @@ cp AGENTS.md /path/to/your/project/AGENTS.md
 python scripts/build-agents-md.py
 ```
 
-它会把 17 个 Skill 按「需求 → 编码 → 测试 → 部署 → 排障」合成单文件，`references/` 链接自动改写为仓库内路径。CI 会检查生成物与 `skills/` 是否一致，忘了重跑会直接红。
+它会把 17 个 Skill 按「需求 → 编码 → 测试 → 部署 → 排障」合成单文件，`references/` 链接自动改写为仓库内路径。CI 会检查生成物与 `.agents/skills/` 是否一致，忘了重跑会直接红。
 
 ## 3. 各阶段怎么用
 
@@ -89,7 +101,7 @@ Skill 运行时会往项目里写这些位置（可在 Skill 里改）：
 - **改触发条件**：只改 `description`，写清「什么时候用」和「不要用于什么」，这是 Agent 匹配的唯一依据。
 - **改纪律强度**：把「禁止」段加严（例如强制提交前跑全量测试），或删掉不适用的条目。
 - **拆细节**：主 `SKILL.md` 保持在 100 行以内，长清单拆到同目录 `references/xxx.md`，正文里写「详见 references/xxx.md」。仓库里 `code-review`、`security-check`、`observability` 已经是这个结构，可直接照抄。
-- **加新阶段**：在 `skills/<skill-name>/SKILL.md` 的 `metadata.stage` 里用新阶段名，并在 README 阶段总览表登记。
+- **加新阶段**：在 `.agents/skills/<skill-name>/SKILL.md` 的 `metadata.stage` 里用新阶段名，并在 README 阶段总览表登记。
 - **改完必跑**：
 
 ```bash

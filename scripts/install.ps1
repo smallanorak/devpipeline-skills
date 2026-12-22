@@ -11,9 +11,9 @@ param(
 
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $PSScriptRoot
-$SkillsDir = Join-Path $Root "skills"
+$SkillsDir = Join-Path $Root ".agents\skills"
 
-if (-not (Test-Path $SkillsDir)) { throw "找不到 skills 目录：$SkillsDir" }
+if (-not (Test-Path $SkillsDir)) { throw "找不到 .agents\skills 目录：$SkillsDir" }
 New-Item -ItemType Directory -Force -Path $Target | Out-Null
 
 $count = 0

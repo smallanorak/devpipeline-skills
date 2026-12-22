@@ -16,7 +16,7 @@ jobs:
           python-version: "3.12"
       - run: python scripts/validate-skills.py
       - run: python scripts/check-manifests.py
-      - name: AGENTS.md 与 skills 同步
+      - name: AGENTS.md 与 .agents/skills 同步
         run: |
           python scripts/build-agents-md.py
           git diff --exit-code AGENTS.md

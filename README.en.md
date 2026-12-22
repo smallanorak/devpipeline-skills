@@ -15,6 +15,8 @@ A set of agent skills that enforce a full software delivery pipeline: **requirem
 
 Each skill is a folder with one `SKILL.md` following the [Agent Skills spec](https://code.claude.com/docs/en/skills). Drop them into `~/.claude/skills/`, install as a plugin, or generate a single `AGENTS.md` for tools that don't read skill directories.
 
+All skills have a single source: **`.agents/skills/`**. `tools/sync-skills.ps1` links `.claude/skills` and `.cursor/skills` to it, so several agents share one copy instead of drifting apart.
+
 > The skill bodies are written in Chinese (the audience is Chinese-speaking developers). The rules themselves are language- and stack-agnostic; examples lean Java / Spring Boot / Kubernetes.
 
 ![pipeline](assets/pipeline.svg)
@@ -79,6 +81,18 @@ curl -OJ "http://localhost:8080/api/orders/export.csv?status=PAID"
 /plugin install devpipeline-skills@devpipeline-skills
 ```
 
+**Link into each client (one source, several agents):**
+
+```powershell
+git clone https://github.com/smallanorak/devpipeline-skills.git
+cd devpipeline-skills
+pwsh tools/sync-skills.ps1          # creates .claude/skills and .cursor/skills → .agents/skills
+pwsh tools/sync-skills.ps1 -Status  # show current state
+pwsh tools/sync-skills.ps1 -Remove  # drop the links, keep the source
+```
+
+The skill source lives only in **`.agents/skills/`**; the link directories are gitignored, so run the script again on a fresh clone.
+
 **Script (macOS / Linux):**
 
 ```bash
@@ -95,9 +109,9 @@ pwsh scripts/install.ps1
 pwsh scripts/install.ps1 -Target D:\my-skills -Stage deploy
 ```
 
-**Other clients** (Codex, Cursor, Gemini CLI, Copilot): copy [`AGENTS.md`](AGENTS.md) into your repo root. It is generated from `skills/` by `scripts/build-agents-md.py`; regenerate after editing a skill.
+**Other clients** (Codex, Cursor, Gemini CLI, Copilot): copy [`AGENTS.md`](AGENTS.md) into your repo root. It is generated from `.agents/skills/` by `scripts/build-agents-md.py`; regenerate after editing a skill.
 
-**Manual:** copy any `skills/<name>/` folder into `~/.claude/skills/`. The folder name must match the frontmatter `name`, and `SKILL.md` must sit directly under `skills/<name>/` — nested directories are not discovered.
+**Manual:** copy any `.agents/skills/<name>/` folder into `~/.claude/skills/`. The folder name must match the frontmatter `name`, and `SKILL.md` must sit directly under `.agents/skills/<name>/` — nested directories are not discovered.
 
 ## How this differs from other skill repos
 
