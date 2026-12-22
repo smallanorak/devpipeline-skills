@@ -7,7 +7,7 @@ labels: bug
 
 ## 哪个 Skill
 
-<!-- 例如：skills/03-testing/tdd/SKILL.md -->
+<!-- 例如：.agents/skills/tdd/SKILL.md -->
 
 ## 问题
 

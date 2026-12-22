@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""把 skills/ 下的全部 Skill 合成单文件 AGENTS.md。
+"""把 .agents/skills 下的全部 Skill 合成单文件 AGENTS.md。
 
 用于不识别 Skill 目录的客户端（Codex、Cursor、Gemini CLI、Copilot 等）。
 用法：python scripts/build-agents-md.py
@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILLS = ROOT / "skills"
+SKILLS = ROOT / ".agents" / "skills"
 OUT = ROOT / "AGENTS.md"
 
 STAGE_TITLES = {
@@ -53,8 +53,8 @@ def main():
     lines = [
         "# AGENTS.md",
         "",
-        "> 本文件由 `scripts/build-agents-md.py` 从 `skills/` 自动生成，**不要手改**；改 Skill 后重新生成。",
-        "> 面向不识别 Skill 目录的客户端（Codex、Cursor、Gemini CLI、Copilot 等）。使用 Claude Code 请直接用 `skills/` 或插件安装。",
+        "> 本文件由 `scripts/build-agents-md.py` 从 `.agents/skills/` 自动生成，**不要手改**；改 Skill 后重新生成。",
+        "> 面向不识别 Skill 目录的客户端（Codex、Cursor、Gemini CLI、Copilot 等）。使用 Claude Code 请直接用 `.agents/skills/` 或插件安装。",
         "",
         "这是一套中文全栈研发流水线规则：需求分析 → 代码编码 → 功能测试 → 运维部署 → 问题排查。",
         "每个小节是一类任务开始前应当遵守的纪律。**只读与当前任务相关的小节**，不要一次套用全部。",
@@ -72,7 +72,7 @@ def main():
             current_stage = s["stage"]
             lines += [f"## {STAGE_TITLES[current_stage]}", ""]
         body = re.sub(r"^# .+$", "", s["body"], count=1, flags=re.M).strip()
-        body = body.replace("](references/", f"](skills/{s['name']}/references/")
+        body = body.replace("](references/", f"](.agents/skills/{s['name']}/references/")
         lines += [f"### {s['name']}", "", body, ""]
 
     OUT.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")

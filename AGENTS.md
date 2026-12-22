@@ -1,7 +1,7 @@
 # AGENTS.md
 
-> 本文件由 `scripts/build-agents-md.py` 从 `skills/` 自动生成，**不要手改**；改 Skill 后重新生成。
-> 面向不识别 Skill 目录的客户端（Codex、Cursor、Gemini CLI、Copilot 等）。使用 Claude Code 请直接用 `skills/` 或插件安装。
+> 本文件由 `scripts/build-agents-md.py` 从 `.agents/skills/` 自动生成，**不要手改**；改 Skill 后重新生成。
+> 面向不识别 Skill 目录的客户端（Codex、Cursor、Gemini CLI、Copilot 等）。使用 Claude Code 请直接用 `.agents/skills/` 或插件安装。
 
 这是一套中文全栈研发流水线规则：需求分析 → 代码编码 → 功能测试 → 运维部署 → 问题排查。
 每个小节是一类任务开始前应当遵守的纪律。**只读与当前任务相关的小节**，不要一次套用全部。
@@ -211,7 +211,7 @@
 
 ## 详细清单
 
-逐项可勾选的 P0/P1/P2 评审清单与意见写法示例：[references/checklist.md](skills/code-review/references/checklist.md)。
+逐项可勾选的 P0/P1/P2 评审清单与意见写法示例：[references/checklist.md](.agents/skills/code-review/references/checklist.md)。
 
 ### doc-first
 
@@ -345,7 +345,7 @@
 
 ## 详细清单
 
-OWASP Top 10 对应到 Spring / K8s 的逐项检查动作与验证方法：[references/owasp-spring.md](skills/security-check/references/owasp-spring.md)。
+OWASP Top 10 对应到 Spring / K8s 的逐项检查动作与验证方法：[references/owasp-spring.md](.agents/skills/security-check/references/owasp-spring.md)。
 
 ### tdd
 
@@ -507,7 +507,7 @@ OWASP Top 10 对应到 Spring / K8s 的逐项检查动作与验证方法：[refe
 
 ## 详细清单
 
-四个黄金信号、SLI/SLO 写法、告警四级分档与上线前三样：[references/slo-alerting.md](skills/observability/references/slo-alerting.md)。
+四个黄金信号、SLI/SLO 写法、告警四级分档与上线前三样：[references/slo-alerting.md](.agents/skills/observability/references/slo-alerting.md)。
 
 ## 问题排查
 

@@ -14,7 +14,7 @@ ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 mkdir -p "$TARGET"
 
 count=0
-for dir in "$ROOT"/skills/*/; do
+for dir in "$ROOT"/.agents/skills/*/; do
   [ -f "$dir/SKILL.md" ] || continue
   name="$(basename "$dir")"
   if [ -n "$STAGE" ]; then

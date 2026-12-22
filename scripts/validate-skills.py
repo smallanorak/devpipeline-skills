@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""校验 skills/ 下每个 Skill 是否符合 Agent Skills 规范与本仓库约定。
+"""校验 .agents/skills 下每个 Skill 是否符合 Agent Skills 规范与本仓库约定。
 
-用法：python scripts/validate-skills.py [skills 目录]
+用法：python scripts/validate-skills.py [skills 目录，默认 .agents/skills]
 无第三方依赖，CI 与本地共用。
 """
 import re
@@ -86,7 +86,7 @@ def check(skill_dir: Path):
 
 
 def main():
-    root = Path(sys.argv[1] if len(sys.argv) > 1 else "skills")
+    root = Path(sys.argv[1] if len(sys.argv) > 1 else ".agents/skills")
     if not root.is_dir():
         print(f"目录不存在：{root}")
         return 1
@@ -94,7 +94,7 @@ def main():
     skill_dirs = [p for p in root.rglob("*") if p.is_dir() and (p / "SKILL.md").exists()]
     for d in skill_dirs:
         if d.parent != root:
-            errors.append(f"{d.relative_to(root)}: Skill 必须位于 skills/<name>/ 一层，不能嵌套")
+            errors.append(f"{d.relative_to(root)}: Skill 必须位于 .agents/skills/<name>/ 一层，不能嵌套")
     direct = sorted(p for p in root.iterdir() if p.is_dir())
     for d in direct:
         check(d)
