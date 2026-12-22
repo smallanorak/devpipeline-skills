@@ -87,7 +87,7 @@ curl -OJ "http://localhost:8080/api/orders/export.csv?status=PAID"
 /plugin install devpipeline-skills@devpipeline-skills
 ```
 
-装完即可用，升级走 `/plugin update`，不用管文件放在哪。
+装完即可用，升级走 `/plugin update`，不用管文件放在哪。插件清单已用 `"skills": ["./.agents/skills/"]` 声明 Skill 目录，装出来的仍是同样的 17 个 Skill。
 
 ### 方式二：克隆仓库，链接到各客户端（多 Agent 共用一份）
 
