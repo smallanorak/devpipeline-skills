@@ -12,7 +12,7 @@
 
 这不是能力问题。它写那段 CSV 拼接比我快。缺的是**流程纪律**：没人告诉它要先问验收标准、要一次只改一处、说「完成」之前必须拿出运行证据。
 
-Prompt 解决不了这件事——一次性指令，换个会话就没了。所以我把它写成了文件，做成 17 个 Skill，对应研发的五个阶段：
+Prompt 解决不了这件事——一次性指令，换个会话就没了。所以我把它写成了文件，做成 19 个 Skill，对应研发的五个阶段：
 
 需求分析 → 代码编码 → 功能测试 → 运维部署 → 问题排查
 
@@ -34,7 +34,7 @@ github.com/smallanorak/devpipeline-skills
 
 ## 版本 B：技术群（3 行，带链接）
 
-> 开源了个中文研发流水线 Skill 包：17 个 Skill 覆盖需求→编码→测试→部署→排障，每个都写清「何时触发 / 怎么做 / 禁止什么」，复制到 `~/.claude/skills/` 即用，MIT。
+> 开源了个中文研发流水线 Skill 包：19 个 Skill 覆盖需求→编码→测试→部署→排障，每个都写清「何时触发 / 怎么做 / 禁止什么」，复制到 `~/.claude/skills/` 即用，MIT。
 > 带一个能跑的示例（Spring Boot + K8s 订单导出，12 个测试全绿）。
 > https://github.com/smallanorak/devpipeline-skills
 
@@ -42,7 +42,7 @@ github.com/smallanorak/devpipeline-skills
 
 ## 版本 C：微博（140 字内）
 
-> 让 AI 加个导出功能，它改 12 个文件、顺手重构、说「已完成」，结果 500。问题不在能力，在没流程纪律。所以我写了 17 个 Skill：先问需求、一次改一处、没失败测试不许写实现、改了三次必须复盘。开源：github.com/smallanorak/devpipeline-skills
+> 让 AI 加个导出功能，它改 12 个文件、顺手重构、说「已完成」，结果 500。问题不在能力，在没流程纪律。所以我写了 19 个 Skill：先问需求、一次改一处、没失败测试不许写实现、改了三次必须复盘。开源：github.com/smallanorak/devpipeline-skills
 
 ---
 
@@ -57,7 +57,7 @@ github.com/smallanorak/devpipeline-skills
 · 说「完成了」，其实没跑过
 · 出 bug 就猜，改五次也不知道哪次生效
 
-我把它拆成 17 个 Skill，分五个阶段。最有用的三条：
+我把它拆成 19 个 Skill，分五个阶段。最有用的三条：
 
 1️⃣ 没有失败测试，不许写实现
 2️⃣ 一次只改一片，不顺手重构

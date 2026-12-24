@@ -15,16 +15,18 @@
 5. [code-review](#code-review) — 代码编码
 6. [doc-first](#doc-first) — 代码编码
 7. [incremental-build](#incremental-build) — 代码编码
-8. [functional-verify](#functional-verify) — 功能测试
-9. [security-check](#security-check) — 功能测试
-10. [tdd](#tdd) — 功能测试
-11. [ci-cd](#ci-cd) — 运维部署
-12. [container-deploy](#container-deploy) — 运维部署
-13. [git-workflow](#git-workflow) — 运维部署
-14. [observability](#observability) — 运维部署
-15. [devops-troubleshoot](#devops-troubleshoot) — 问题排查
-16. [error-recovery](#error-recovery) — 问题排查
-17. [systematic-debug](#systematic-debug) — 问题排查
+8. [api-case-runner](#api-case-runner) — 功能测试
+9. [case-ledger-sync](#case-ledger-sync) — 功能测试
+10. [functional-verify](#functional-verify) — 功能测试
+11. [security-check](#security-check) — 功能测试
+12. [tdd](#tdd) — 功能测试
+13. [ci-cd](#ci-cd) — 运维部署
+14. [container-deploy](#container-deploy) — 运维部署
+15. [git-workflow](#git-workflow) — 运维部署
+16. [observability](#observability) — 运维部署
+17. [devops-troubleshoot](#devops-troubleshoot) — 问题排查
+18. [error-recovery](#error-recovery) — 问题排查
+19. [systematic-debug](#systematic-debug) — 问题排查
 
 ## 需求分析
 
@@ -280,6 +282,184 @@
 - 写"看起来对"但没验证的代码。
 
 ## 功能测试
+
+### api-case-runner
+
+## 何时触发
+
+- "按这批用例调接口验一遍"、"在 dev/UAT 回归"、"这几条用例跑一下"。
+- 用户手里有用例（Excel 或 JSON），也有一个 Spring 后端仓库，希望自动找出每条用例对应的接口。
+
+核心承诺：**不给 URL 也能跑**。接口路径从注解里扫出来，从用例文本里匹配出来，人是裁判不是录入员。
+
+## 输入
+
+| 输入 | 从哪来 | 缺了怎么办 |
+| --- | --- | --- |
+| 用例 | Excel 台账（先经 `case-ledger-sync` 的 `read_cases.py` 读成 cases JSON）或现成 JSON | 问用户要文件 |
+| 后端仓库 | 用户给定路径 | 问用户要；没有仓库就只能用用例里显式写出的 URL |
+| 网关前缀 | 环境配置 `baseUrl` | 问用户要，不猜 |
+| 认证 | 自动登录（默认）或用户给的 Bearer token | 见 [references/auth.md](.agents/skills/api-case-runner/references/auth.md) |
+
+一次性问齐，问完就自动跑，不在执行中途反复打断。
+
+## 流程
+
+### 1. 建路由索引（换分支后重扫，其余复用）
+
+```bash
+python .agents/skills/api-case-runner/scripts/api_index.py --repo /path/to/backend --out-index api_index.json
+```
+
+扫 `@RestController` / `@*Mapping`（类级与方法级路径拼接）、`@ApiOperation` 与 Javadoc 的中文描述、`@RequestParam`、`@RequestBody` 指向的 DTO 字段。
+
+### 2. 用例 → 执行计划
+
+```bash
+python .agents/skills/api-case-runner/scripts/api_index.py --index api_index.json --xlsx 用例.xlsx \
+    --sheets "研发自测用例,系统用例" --base-url https://api.example.internal/api \
+    --out plan.json --report mapping.json
+```
+
+产物两份：
+
+- `plan.json`：可直接执行，含 method/url/body/断言；
+- `mapping.json`：每条用例的 `score`、`detail`（各维度得分与命中词）、`alternatives`、`review`、`unmapped`。
+
+**匹配质量自己判，不回问用户**：`review:true` 读 `alternatives` 与 `detail` 自行裁定，仍定不下来才判该条「阻塞：无接口可映射」。`unmapped:true` 的用例脚本不会发请求，不要硬凑一个接口。权重表与判读口径见 [references/mapping.md](.agents/skills/api-case-runner/references/mapping.md)。
+
+### 3. 认证：token 运行时注入
+
+```bash
+python .agents/skills/api-case-runner/scripts/auto_login.py --env dev --token-file .auth.json
+node .agents/skills/api-case-runner/scripts/run_plan.mjs plan.json --results results.jsonl --log run.jsonl --auth-from .auth.json
+```
+
+`plan.json` 里只留 `Bearer <token>` 占位，真实 token 由 `--auth-from` 读入内存替换，**不落进 plan 文件**。账号与口令的解析顺序、库查询、401 重放见 [references/auth.md](.agents/skills/api-case-runner/references/auth.md)。
+
+### 4. 执行
+
+```bash
+node .agents/skills/api-case-runner/scripts/run_plan.mjs plan.json --results results.jsonl --log run.jsonl --auth-from .auth.json --concurrency 3
+```
+
+- 批量优先用 `run_plan.mjs`：并发、逐条断言、只把 `failed` 带回，几十条用例不至于把上下文塞满。
+- **含写操作的批次用 `--concurrency 1`**：并发改同一单据会互相干扰。
+- 需要看响应细节或临场调整时退回单发：写 `req.json` → `node .agents/skills/api-case-runner/scripts/call_api.mjs req.json`（脚本读后即删，token 不残留）。
+- 断言字段在后端响应里的，用 `--extract data.status` 抽值：默认输出有 4000 字节上限，**不要拿被截断的输出下判定**；要全量再 `--max-body 0`。
+- 删数/停用类请求默认被拦截（exit 4 / `blocked:true`）。只有当该用例已在"高风险写操作清单"里被用户确认，才 `--allow-danger`。
+- `--log` 逐请求追加台账（method/path/status/业务 code/耗时，**不含 headers 与 body**），续跑与复盘靠它对齐。
+
+### 5. 交接
+
+执行产物是 `results.jsonl`（`{"sheet","row","id","status","text"}`），交给 `case-ledger-sync` 回写台账。**本 Skill 不写 Excel**，也不改台账样式。
+
+## 判定口径
+
+- **不通过**：请求到达且返回了，但断言不满足（附实际 vs 预期）。500 或业务 `code!=200` 属功能失败时也判不通过。
+- **阻塞**：请求没跑成——网关无响应、服务未部署、404、前置数据缺失、纯 UI 步骤无接口可映射。`text` 写明原因。
+- **HTTP 200 ≠ 通过**：判定看业务字段（`data.status`、`code`），以用例 Result 列的断言为准。
+- **认证失败不逐条标红**：401 或登录失效族先重登一次并重放；仍失败则中止整批、不回写任何结果，输出「认证失效，已中止」。
+
+## 禁止
+
+- 让用户人工指定「这条用例调哪个接口」——这正是本 Skill 要消除的动作。
+- 拿被截断的响应体做断言。
+- 未经确认就 `--allow-danger`，或对写操作批次用并发。
+- 把 `unmapped` 的用例硬塞一个接口，跑出"通过"。
+- token、口令写进任何落盘文件（`plan.json`、`results.jsonl`、日志都不能有）。
+
+## 验证
+
+```bash
+python .agents/skills/api-case-runner/tests/selftest.py        # 需与 case-ledger-sync 同仓（读用例用它）
+```
+
+自测自带桩服务与 Java 仿真仓库，离线可跑，覆盖：接口索引（类级+方法级拼接、Javadoc 描述、DTO 字段）、中文用例自动匹配、显式 URL 满分、纯 UI 用例拒发、请求体与查询参数自动生成、断言起草、`--auth-from` 占位替换、`--max-body`/`--extract` 截断规避、危险请求拦截、代理护栏、`--log` 台账。
+
+全绿才算可用。任何一条 FAIL 都意味着"自动匹配"或"断言"不可信，不要拿它出结论。
+
+### case-ledger-sync
+
+## 何时触发
+
+- 用户给了 Excel 用例台账，要"把这些用例读出来"、"跑之前先看看有哪些"。
+- 已经有一批执行结果（`results.json`），要回填到台账并着色。
+- 需要续跑：只取还没填执行结果的行。
+
+只管**台账这一侧**：读用例、写结果。用例怎么执行不在这里——接口级执行走 `api-case-runner`，手工执行的人也可以直接把结果交给本 Skill 回写。
+
+## 台账格式（14 列）
+
+首列 `TestCaseIdentifier`、末列 `执行结果`，中间 12 列为
+`TestCaseName / Module / Priority / Description / Data / Action / Result / Type / Remark / Requirement / Owner / Assignee`。
+
+首列与末列是硬校验：不符即不是本模板的台账。中间列按列名对齐，不按位置猜。
+
+## 流程
+
+### 1. 读用例
+
+```bash
+python .agents/skills/case-ledger-sync/scripts/read_cases.py <用例.xlsx | 用例目录> --strict
+python .agents/skills/case-ledger-sync/scripts/read_cases.py <用例.xlsx> --sheets "研发自测用例,系统用例"
+python .agents/skills/case-ledger-sync/scripts/read_cases.py <用例.xlsx> --rows 2,4-6 --priority P0 --requirement PROJ-1234 --todo
+```
+
+输出 `{"files","count","warnings","infos","cases":[{"file","sheet","row","id","cells":[14列]}]}`。
+
+**读完先看 `count` 和 `infos`，再决定要不要执行**：`infos` 里 `action:"skipped"` 是被判定为非用例页的 sheet（封面/说明/统计），`action:"skipped_rows"` 是被跳过的空编号行（合计/小计）。如果被跳过的是真用例页，说明表头被改过，回到 `--strict` 排查，不要用 `--allow-nonstandard` 硬跑。
+
+`--sheet` 是子串匹配（`系统` 会同时命中「系统用例」「系统集成」），要精确指定用 `--sheets` 逗号分隔。
+
+细节：见 [references/sheet-detection.md](.agents/skills/case-ledger-sync/references/sheet-detection.md)。
+
+### 2. 判定口径（五态）
+
+| 状态 | 含义 | 着色 |
+| --- | --- | --- |
+| 通过 | 全部断言满足 | 绿 `FFC6EFCE` |
+| 部分通过 | 多条断言部分满足，须注明未满足项 | 黄 `FFFFEB9C` |
+| 不通过 | 执行了但断言不满足，须写实际 vs 预期差异 | 红 `FFFFC7CE` |
+| 阻塞 | 无法执行：环境不可达、接口不存在、前置数据缺失、纯 UI 步骤无接口 | 红 `FFFFC7CE` |
+| 跳过 | 用户在质量确认环节裁定跳过，或按版本确认不适用 | 灰 `FFD9D9D9` |
+
+`跳过` 不参与通过率。`阻塞` 与 `不通过` 必须分清：能跑但结果错是缺陷（不通过），跑不起来才是阻塞。
+
+### 3. 回写
+
+`results.json` 每条：`{"sheet","row","id","status","text"}`。
+
+```bash
+python .agents/skills/case-ledger-sync/scripts/write_results.py <用例.xlsx> results.json          # 已填的行自动跳过（续跑安全）
+python .agents/skills/case-ledger-sync/scripts/write_results.py <用例.xlsx> results.json --force  # 覆盖重写
+```
+
+- **`id` 必填**：与 A 列编号不一致整批中止（exit 2），缺 `id` 同样整批拒绝——没有它就退化成"按行号盲写"，插一行全错位。
+- 先落临时文件校验，全部通过才覆盖原文件；覆盖前自动备份 `.bak`，校验失败从备份还原，**原文件不会因回写失败丢失**。
+- 文件被 Excel 占用时自动另存 `<原名>-修正版.xlsx`，必须把实际路径告诉用户。
+- 回写后核对输出的 `coverage`：每个用例页 `rows/filled/empty` 应与本次判定数一致，`empty>0` 说明有漏写，查清再交付。
+
+细节：见 [references/writeback.md](.agents/skills/case-ledger-sync/references/writeback.md)。
+
+## 禁止
+
+- 不带 `id` 就回写（会让行号漂移校验失效）。
+- 看到 `count` 偏小就直接认定"用例就这么多"，不核对 `infos` 里跳过的是什么。
+- 回写失败后手工改 Excel 补结论——应从备份还原后重跑脚本。
+- 把 `跳过` 计入通过率。
+- 用 `--allow-nonstandard` 跑正常业务（它只用于排障）。
+
+## 验证
+
+```bash
+python .agents/skills/case-ledger-sync/tests/selftest.py                      # 本 Skill 自带夹具，离线可跑
+python .agents/skills/case-ledger-sync/tests/selftest.py --keep               # 保留夹具目录，便于手工查看
+```
+
+自测覆盖：14 列解析、四种过滤、多 sheet 用例页判定与空编号行跳过、`--strict` 拦截、五态着色、`--force` 不膨胀、编号漂移中止、写入失败原文件存活（故障注入）、sharedStrings 去重、富特性保真（`mc:Ignorable`/`x14ac`/合并单元格/数据验证/条件格式/冻结窗格/列宽/页面设置/共享公式/外部 part/`dxfs`）。
+
+全绿才算可用；任一项 FAIL 都说明回写会破坏用户的台账文件，不要交付。
 
 ### functional-verify
 

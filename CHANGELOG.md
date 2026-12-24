@@ -6,6 +6,9 @@
 
 ### 新增
 
+- `case-ledger-sync`：Excel 用例台账读写。14 列标准台账解析、多 sheet 用例页自动判定（封面与统计页进 `infos` 跳过、空编号行不计入）、`--sheets`/`--rows`/`--priority`/`--requirement`/`--todo` 过滤、五态回写与整行着色、原子写 + `.bak` 还原、`id` 行号漂移保护（缺 `id` 整批拒绝）、sharedStrings 按内容去重、`mc:Ignorable`/`x14ac` 前缀保真；配 `tests/selftest.py` 离线自测（含故障注入与富特性断言）
+- `api-case-runner`：接口用例批量执行。扫 Spring `@*Mapping`/`@ApiOperation`/Javadoc 建路由索引，按用例文本自动匹配接口（不让用户人工指定 URL），自动带出 `@RequestParam`/`@RequestBody` 骨架、从预期结果列起草断言，批量执行输出 `results.jsonl`；含自动登录取 token、`--auth-from` 运行时占位注入、写操作默认拦截、响应字段抽取、`--log` 台账
+- `api-case-runner/assets/`：`plan.schema.json` 与 `results.schema.json`，后者是两个 Skill 的接缝契约
 - `tools/sync-skills.ps1`：把 Skill 主源 `.agents/skills` 链接给 `.claude/skills`、`.cursor/skills`，支持 `-Status` 与 `-Remove`；Windows 用目录联接（无需管理员），Linux/macOS 用符号链接
 
 ### 变更
@@ -13,6 +16,9 @@
 - Skill 主源迁到 `.agents/skills/`，仓库内只保留一份 Skill；`.claude/skills`、`.cursor/skills` 为脚本生成的链接目录，已加入 `.gitignore`
 - `scripts/install.sh`、`scripts/install.ps1`、`scripts/validate-skills.py`、`scripts/build-agents-md.py` 改用新路径；`AGENTS.md` 重新生成
 - 手动复制过旧 `skills/` 的，请重新执行安装脚本或 `tools/sync-skills.ps1`
+- 版本号升至 0.5.0（插件清单、marketplace 与两个新 Skill 的 frontmatter 同步）
+- CI 增加 Node 运行时与两个脚本型 Skill 的自测步骤
+- 明确"带脚本的 Skill"约定：脚本零依赖、必须自带离线自测、凭据只走 `config/env.local.json`
 
 ## [0.4.0] - 2026-12-13
 

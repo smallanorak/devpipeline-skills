@@ -1,0 +1,50 @@
+{
+  "concurrency": 3,
+  "cases": [
+    {
+      "id": "TC-001",
+      "sheet": "研发自测用例",
+      "row": 2,
+      "requests": [
+        {
+          "name": "列表查询",
+          "method": "GET",
+          "url": "https://api.example.internal/api/calculation/invoice/list?pageNum=1&pageSize=10",
+          "headers": {"Authorization": "Bearer <token>", "clientid": "<clientId>", "content-language": "zh_CN"},
+          "extract": "data.status",
+          "expect": {"status": 200, "code": 200, "data.status": "OK"}
+        }
+      ]
+    },
+    {
+      "id": "TC-002",
+      "sheet": "研发自测用例",
+      "row": 3,
+      "requests": [
+        {
+          "name": "负数金额提交",
+          "method": "POST",
+          "url": "https://api.example.internal/api/calculation/invoice/submit",
+          "headers": {"Authorization": "Bearer <token>", "clientid": "<clientId>", "content-type": "application/json"},
+          "body": {"amount": -1},
+          "extract": "data.status",
+          "expect": {"status": 200, "code": 200, "data.status": ["FAIL", "REJECT"]}
+        }
+      ]
+    },
+    {
+      "id": "TC-101",
+      "sheet": "系统用例",
+      "row": 2,
+      "requests": [
+        {
+          "name": "切换英文菜单",
+          "method": "GET",
+          "url": "https://api.example.internal/api/system/menu/tree",
+          "headers": {"Authorization": "Bearer <token>", "clientid": "<clientId>", "content-language": "en_US"},
+          "expect": {"status": 200, "code": 200, "data.0.name": "/^[A-Za-z ]+$/"}
+        }
+      ]
+    }
+  ]
+}

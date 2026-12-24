@@ -73,6 +73,13 @@ def main():
             lines += [f"## {STAGE_TITLES[current_stage]}", ""]
         body = re.sub(r"^# .+$", "", s["body"], count=1, flags=re.M).strip()
         body = body.replace("](references/", f"](.agents/skills/{s['name']}/references/")
+        # 带脚本的 Skill：正文里的 scripts/、tests/ 相对路径在 AGENTS.md 里要补全，否则读者按仓库根执行会找不到文件
+        for sub in ("scripts", "tests", "assets", "config"):
+            if (SKILLS / s["name"] / sub).is_dir():
+                body = body.replace(f"{sub}/", f".agents/skills/{s['name']}/{sub}/")
+                # 修掉上面替换把已补全路径二次前缀的情况
+                body = body.replace(f".agents/skills/{s['name']}/.agents/skills/{s['name']}/",
+                                    f".agents/skills/{s['name']}/")
         lines += [f"### {s['name']}", "", body, ""]
 
     OUT.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")

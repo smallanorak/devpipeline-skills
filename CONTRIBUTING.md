@@ -7,9 +7,12 @@
 ```bash
 python scripts/validate-skills.py    # 结构、字段、命名
 python scripts/check-manifests.py    # 插件清单
+# 改了带脚本的 Skill，再跑它自己的离线自测（没有脚本的 Skill 跳过这一步）
+python .agents/skills/case-ledger-sync/tests/selftest.py
+python .agents/skills/api-case-runner/tests/selftest.py
 ```
 
-CI 会跑同样的两个脚本，加上 `examples/spring-boot-k8s` 的 `mvn test`。
+CI 会跑同样的脚本，加上 `examples/spring-boot-k8s` 的 `mvn test`。
 
 ## 新增一个 Skill
 
@@ -62,4 +65,6 @@ metadata:
 - [ ] `python scripts/validate-skills.py` 通过
 - [ ] 新增/修改的这条规则有真实项目依据
 - [ ] 改了阶段归属的话，同步更新 README 的阶段总览表
+- [ ] 带脚本的 Skill：`tests/selftest.py` 全绿，且新增脚本仍是零依赖
+- [ ] 带脚本的 Skill：没有把真实域名、库连接、账号口令提交进仓库（模板只留 `*.example.json`）
 - [ ] 在 `CHANGELOG.md` 的 `[Unreleased]` 里记一条
