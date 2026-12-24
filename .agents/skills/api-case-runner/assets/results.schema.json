@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.internal/schemas/results.schema.json",
+  "title": "执行结果 results.json（两 Skill 的接缝契约）",
+  "description": "api-case-runner 产出（jsonl 每行一条，或整份 JSON 数组），case-ledger-sync 的 write_results.py 消费。五个字段缺一不可：sheet 定位页、row 定位行、id 校验漂移、status 决定着色、text 是给人看的证据。",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "required": ["sheet", "row", "id", "status", "text"],
+    "additionalProperties": false,
+    "properties": {
+      "sheet": {"type": "string", "minLength": 1, "description": "用例页名称，须与 xlsx 内 sheet 名完全一致"},
+      "row": {"type": "integer", "minimum": 2, "description": "Excel 真实行号（表头为第 1 行）"},
+      "id": {"type": "string", "minLength": 1, "description": "用例编号；缺失整批拒绝，它是行号漂移校验的唯一依据"},
+      "status": {
+        "type": "string",
+        "enum": ["通过", "部分通过", "不通过", "阻塞", "跳过"],
+        "description": "五态。跳过不计入通过率；不通过是缺陷，阻塞是跑不起来"
+      },
+      "text": {
+        "type": "string",
+        "minLength": 1,
+        "description": "判定文本，写入「执行结果」列。非通过项须写实际 vs 预期或阻塞原因"
+      }
+    }
+  }
+}

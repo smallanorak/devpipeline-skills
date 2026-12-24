@@ -3,7 +3,7 @@
 <p>
   <a href="https://github.com/smallanorak/devpipeline-skills/actions/workflows/ci.yml"><img src="https://github.com/smallanorak/devpipeline-skills/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="assets/badges/license-mit.svg" alt="License: MIT">
-  <img src="assets/badges/skills-17.svg" alt="17 Skills">
+  <img src="assets/badges/skills-19.svg" alt="19 Skills">
   <img src="assets/badges/stages-5.svg" alt="5 Stages">
   <img src="assets/badges/lang-zh.svg" alt="Content: Chinese">
   <img src="assets/badges/prs-welcome.svg" alt="PRs Welcome">
@@ -24,7 +24,7 @@ All skills have a single source: **`.agents/skills/`**. `tools/sync-skills.ps1` 
 ## Contents
 
 - [The problem](#the-problem)
-- [The 17 skills](#the-17-skills)
+- [The 19 skills](#the-19-skills)
 - [Runnable example](#runnable-example)
 - [Install](#install)
 - [How this differs from other skill repos](#how-this-differs-from-other-skill-repos)
@@ -49,17 +49,19 @@ Same request — "add CSV export for orders" — with and without these skills:
 | Release | Edits prod, reads logs later | `ci-cd` quality gates, `container-deploy` probes and limits, `observability` alerts before traffic |
 | Debugging | Guesses, patches 5 times without knowing what worked | `systematic-debug`: one variable per change, forced review after 3 failed attempts |
 
-## The 17 skills
+## The 19 skills
 
 | Stage | Skills |
 | --- | --- |
 | Requirement | `interview-clarify`, `spec-write`, `task-breakdown` |
 | Coding | `incremental-build`, `doc-first`, `api-contract`, `code-review` |
-| Testing | `tdd`, `functional-verify`, `security-check` |
+| Testing | `tdd`, `functional-verify`, `security-check`, `case-ledger-sync`, `api-case-runner` |
 | Deploy | `ci-cd`, `container-deploy`, `observability`, `git-workflow` |
 | Troubleshooting | `systematic-debug`, `devops-troubleshoot`, `error-recovery` |
 
 Three skills ship with reference material (`references/`): a P0/P1/P2 review checklist, an OWASP Top 10 mapping for Spring, and an SLI/SLO + alerting guide.
+
+Two skills ship with runnable scripts (`scripts/`, `tests/`): `case-ledger-sync` reads a multi-sheet Excel test-case ledger and writes results back with five-state colouring; `api-case-runner` builds a route index from Spring annotations, matches each case to an endpoint automatically, executes the batch and emits machine-checkable results. Scripts need Python ≥ 3.9 (stdlib only) and Node ≥ 18; the rules work without them, the scripts just make the evidence reproducible.
 
 ## Runnable example
 

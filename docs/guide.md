@@ -66,7 +66,7 @@ cp AGENTS.md /path/to/your/project/AGENTS.md
 python scripts/build-agents-md.py
 ```
 
-它会把 17 个 Skill 按「需求 → 编码 → 测试 → 部署 → 排障」合成单文件，`references/` 链接自动改写为仓库内路径。CI 会检查生成物与 `.agents/skills/` 是否一致，忘了重跑会直接红。
+它会把 19 个 Skill 按「需求 → 编码 → 测试 → 部署 → 排障」合成单文件，`references/` 链接自动改写为仓库内路径。CI 会检查生成物与 `.agents/skills/` 是否一致，忘了重跑会直接红。
 
 ## 3. 各阶段怎么用
 
@@ -74,7 +74,7 @@ python scripts/build-agents-md.py
 | --- | --- | --- | --- |
 | 需求分析 | `interview-clarify` | `spec-write` | `task-breakdown` |
 | 代码编码 | `doc-first` | `incremental-build`、`api-contract` | `code-review` |
-| 功能测试 | `tdd` | `functional-verify` | `security-check` |
+| 功能测试 | `tdd` | `functional-verify`、`case-ledger-sync` + `api-case-runner` | `security-check` |
 | 运维部署 | `ci-cd` | `container-deploy`、`observability` | `git-workflow` |
 | 问题排查 | `systematic-debug` | `devops-troubleshoot` | `error-recovery` |
 
@@ -87,6 +87,39 @@ python scripts/build-agents-md.py
 - 「上线前过一遍安全检查」→ 触发 `security-check`。
 - 「Pod 一直重启，帮我看看」→ 触发 `devops-troubleshoot`。
 - 「这个 bug 改三次还没好」→ 触发 `systematic-debug` 的复盘分支。
+- 「把这批用例在 UAT 跑一遍」→ 触发 `api-case-runner`（自动找接口 + 批量执行），结果交 `case-ledger-sync` 回写台账。
+
+### 用 Excel 台账跑接口用例（两个脚本型 Skill）
+
+这是唯一需要装运行时的一对 Skill：`case-ledger-sync` 要 Python ≥ 3.9（纯标准库），`api-case-runner` 再加 Node ≥ 18。
+
+```bash
+# 1) 读台账，先确认跳过的是封面/统计页而不是真用例
+python .agents/skills/case-ledger-sync/scripts/read_cases.py 用例.xlsx --strict
+
+# 2) 建路由索引（换分支后重扫）
+python .agents/skills/api-case-runner/scripts/api_index.py --repo /path/to/backend --out-index api_index.json
+
+# 3) 用例 → 计划（不写任何 URL）+ 映射报告（score/review/unmapped）
+python .agents/skills/api-case-runner/scripts/api_index.py --index api_index.json --xlsx 用例.xlsx \
+       --sheets "研发自测用例,系统用例" --base-url https://api.example.internal/api \
+       --out plan.json --report mapping.json
+
+# 4) 认证：真实凭据只放 config/env.local.json，token 运行时注入
+python .agents/skills/api-case-runner/scripts/auto_login.py --env dev --dry-run   # 先看账号/口令来源
+python .agents/skills/api-case-runner/scripts/auto_login.py --env dev --token-file .auth.json
+
+# 5) 执行（写操作批次用 --concurrency 1）
+node .agents/skills/api-case-runner/scripts/run_plan.mjs plan.json \
+     --results results.jsonl --log run.jsonl --auth-from .auth.json --concurrency 3
+
+# 6) 回写并核对 coverage（每页 empty 必须为 0）
+python .agents/skills/case-ledger-sync/scripts/write_results.py 用例.xlsx results.json
+```
+
+四条纪律：`mapping.json` 里 `review:true` 自己裁定、`unmapped:true` 判阻塞不硬凑；`results.json` 每条必须带 `id`；回写后看 `coverage`；`env.local.json`、`.auth.json`、`plan.json` 都不进版本库（已在 `.gitignore`）。
+
+不装脚本也能用：两个 `SKILL.md` 写的是同一套判定口径与回写纪律，手工照做同样成立。
 
 ## 4. 目录约定
 
@@ -117,7 +150,7 @@ python scripts/build-agents-md.py    # 重新生成 AGENTS.md
 
 **和项目自带的 CLAUDE.md 冲突？** 项目级规则优先，Skill 提供的是通用方法论，冲突时以项目约定为准。
 
-**能不能用于非 Claude 的 Agent？** 支持 `SKILL.md` 约定的客户端可直接用；不支持时用仓库根的 `AGENTS.md`（见上面「不是 Claude Code」一节），它由脚本从 17 个 Skill 生成，内容一致。
+**能不能用于非 Claude 的 Agent？** 支持 `SKILL.md` 约定的客户端可直接用；不支持时用仓库根的 `AGENTS.md`（见上面「不是 Claude Code」一节），它由脚本从 19 个 Skill 生成，内容一致。
 
 ## 7. 双平台同步（GitHub + Gitee）
 

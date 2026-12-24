@@ -14,12 +14,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
       - run: python scripts/validate-skills.py
       - run: python scripts/check-manifests.py
       - name: AGENTS.md 与 .agents/skills 同步
         run: |
           python scripts/build-agents-md.py
           git diff --exit-code AGENTS.md
+      - name: 脚本型 Skill 自测（离线，自带夹具与桩服务）
+        run: |
+          python .agents/skills/case-ledger-sync/tests/selftest.py
+          python .agents/skills/api-case-runner/tests/selftest.py
 
   example:
     name: 示例项目测试

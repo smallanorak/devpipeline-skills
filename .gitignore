@@ -23,3 +23,13 @@ target/
 *.class
 *.jar
 !.mvn/wrapper/maven-wrapper.jar
+# 脚本型 Skill 的本地配置与中间产物（含凭据，禁止提交）
+env.local.json
+.auth.json
+api_index.json
+plan.json
+mapping.json
+results.jsonl
+run.jsonl
+req.json
+*.bak

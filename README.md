@@ -3,7 +3,7 @@
 <p>
   <a href="https://github.com/smallanorak/devpipeline-skills/actions/workflows/ci.yml"><img src="https://github.com/smallanorak/devpipeline-skills/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="assets/badges/license-mit.svg" alt="License: MIT">
-  <img src="assets/badges/skills-17.svg" alt="17 Skills">
+  <img src="assets/badges/skills-19.svg" alt="19 Skills">
   <img src="assets/badges/stages-5.svg" alt="5 Stages">
   <img src="assets/badges/lang-zh.svg" alt="中文">
   <img src="assets/badges/prs-welcome.svg" alt="PRs Welcome">
@@ -39,7 +39,7 @@
 
 ## 这套包解决什么问题
 
-多数 Agent 在"能写代码"和"按工程纪律完整交付"之间有落差：需求没问清就写、一次大改难回滚、写完不测就交、上线不管监控、排障靠猜。本包把一条成熟研发流水线拆成 17 个可被 Agent 按需触发的 Skill，让模型在每个阶段按固定纪律工作，而不是临场发挥。
+多数 Agent 在"能写代码"和"按工程纪律完整交付"之间有落差：需求没问清就写、一次大改难回滚、写完不测就交、上线不管监控、排障靠猜。本包把一条成熟研发流水线拆成 19 个可被 Agent 按需触发的 Skill，让模型在每个阶段按固定纪律工作，而不是临场发挥。
 
 同一个需求（"给订单加个导出"），装与不装 Skill 的差别：
 
@@ -61,7 +61,7 @@
 | --- | --- | --- |
 | 需求分析 | `metadata.stage: requirement` | `interview-clarify` 需求澄清访谈、`spec-write` 规格说明书、`task-breakdown` 任务拆解 |
 | 代码编码 | `metadata.stage: coding` | `incremental-build` 增量切片实现、`doc-first` 文档先行核对、`api-contract` 接口契约设计、`code-review` 代码评审 |
-| 功能测试 | `metadata.stage: testing` | `tdd` 测试驱动开发、`functional-verify` 功能验收验证、`security-check` 发布前安全检查 |
+| 功能测试 | `metadata.stage: testing` | `tdd` 测试驱动开发、`functional-verify` 功能验收验证、`security-check` 发布前安全检查、`case-ledger-sync` 用例台账读写、`api-case-runner` 接口用例批量执行 |
 | 运维部署 | `metadata.stage: deploy` | `ci-cd` 持续集成交付、`container-deploy` 容器化与部署、`observability` 可观测性监控、`git-workflow` 版本控制规范 |
 | 问题排查 | `metadata.stage: troubleshooting` | `systematic-debug` 系统化根因排查、`devops-troubleshoot` 基础设施故障排查、`error-recovery` 错误恢复兜底 |
 
@@ -78,6 +78,27 @@ curl -OJ "http://localhost:8080/api/orders/export.csv?status=PAID"
 
 里面有规格文档（8 条验收标准）、任务清单（11 条）、可追溯的测试、Dockerfile、四份 K8s 清单和一份 CI 配置——想看这套 Skill 落到真实代码长什么样，看这个目录最直接。
 
+## 两个带脚本的 Skill（可选增强）
+
+其余 17 个 Skill 是纯规则（只读 `SKILL.md` 就能照做），这两个额外带了可执行脚本，把"要求留下运行证据"变成能真的产出证据：
+
+| Skill | 做什么 | 需要 |
+| --- | --- | --- |
+| `case-ledger-sync` | 读 Excel 用例台账（自动识别多 sheet、跳过封面与统计页）→ 按五态回写并整行着色，原子写 + 备份还原 + 行号漂移保护 | Python ≥ 3.9，纯标准库，不需要装 Excel |
+| `api-case-runner` | 扫 Spring 注解建路由索引 → 按用例文本自动匹配接口（不用人指定 URL）→ 批量执行与断言 → 输出 `results.json` | Python ≥ 3.9 + Node ≥ 18 |
+
+```bash
+# 读用例 → 自动匹配接口 → 执行 → 回写
+python .agents/skills/case-ledger-sync/scripts/read_cases.py 用例.xlsx --strict
+python .agents/skills/api-case-runner/scripts/api_index.py --repo /path/to/backend --out-index api_index.json
+python .agents/skills/api-case-runner/scripts/api_index.py --index api_index.json --xlsx 用例.xlsx \
+       --base-url https://api.example.internal/api --out plan.json --report mapping.json
+node .agents/skills/api-case-runner/scripts/run_plan.mjs plan.json --results results.jsonl --log run.jsonl
+python .agents/skills/case-ledger-sync/scripts/write_results.py 用例.xlsx results.json
+```
+
+两个 Skill 之间只有一个契约：`results.json` 的 `{sheet,row,id,status,text}`（见 `api-case-runner/assets/results.schema.json`）。不装脚本也能按 `SKILL.md` 的规则手工做，脚本只是让同一件事可重复、可回归。
+
 ## 安装
 
 ### 方式一：作为插件安装（Claude Code，推荐）
@@ -87,7 +108,7 @@ curl -OJ "http://localhost:8080/api/orders/export.csv?status=PAID"
 /plugin install devpipeline-skills@devpipeline-skills
 ```
 
-装完即可用，升级走 `/plugin update`，不用管文件放在哪。插件清单已用 `"skills": ["./.agents/skills/"]` 声明 Skill 目录，装出来的仍是同样的 17 个 Skill。
+装完即可用，升级走 `/plugin update`，不用管文件放在哪。插件清单已用 `"skills": ["./.agents/skills/"]` 声明 Skill 目录，装出来的仍是同样的 19 个 Skill。
 
 ### 方式二：克隆仓库，链接到各客户端（多 Agent 共用一份）
 
@@ -125,7 +146,7 @@ cp -r .agents/skills/*/ ~/.claude/skills/
 
 ### 方式五：单独挑选
 
-只要某个 Skill，把它整个文件夹（如 `.agents/skills/tdd/`）复制到 `~/.claude/skills/` 即可，17 个相互独立。
+只要某个 Skill，把它整个文件夹（如 `.agents/skills/tdd/`）复制到 `~/.claude/skills/` 即可，19 个相互独立。
 
 ### 其他客户端（Codex / Cursor / Gemini CLI / Copilot）
 
@@ -155,6 +176,8 @@ python scripts/build-agents-md.py
 | 社区 awesome 列表 | 索引别人的 Skill，帮你找 | 互补。本包是可安装的内容，不是索引 |
 | 通用提示词模板仓库 | 给一段话让模型表现更好 | 不同。提示词是一次性输入，本包是可被自动触发、可版本化、可被 CI 校验的文件 |
 | 单一角色的 Skill（只做 TDD、只做 review） | 某一个动作做得更好 | 本包是这类的组合，并且强调阶段之间的衔接（规格 → 任务 → 切片 → 验收） |
+| 纯规则 Skill | 告诉模型"该怎么做" | 本包的主体，只读 `SKILL.md` 即可生效，零依赖 |
+| 纯工具/脚本集合 | 给一段能跑的代码，不管流程埋在哪 | 不同。本包的两个脚本型 Skill 也是"规则先行"：`SKILL.md` 讲纪律与判定口径，脚本只负责把纪律执行到底，且带离线自测 |
 
 一句话：**别人给你工具，这套给你流程**。工具再好，不问需求、不验证、不写测试，交付照样翻车。
 
@@ -176,6 +199,13 @@ metadata:
 
 正文四段：何时触发 → 流程/原则 → 禁止 → 验证。保持简短（≤500 行），细节放 `references/`。
 
+**带脚本的 Skill 额外约定**（目前只有 `case-ledger-sync`、`api-case-runner`）：
+
+- 脚本放 `scripts/`，只用标准库或零依赖（Python 纯标准库、Node 无 npm 依赖），不许引入 `openpyxl` 这类要装的包；
+- 必须自带 `tests/selftest.py`，离线可跑（自己造夹具、自己起桩服务），不依赖真实环境与 Excel；
+- 凭据、域名、库连接一律走使用者的 `config/env.local.json`，仓库里只留 `*.example.json` 模板；
+- `assets/` 放 JSON Schema 等契约文件，跨 Skill 的数据结构以 schema 为准，不靠口头约定。
+
 两处改动都要跑校验：
 
 ```bash
@@ -196,7 +226,7 @@ devpipeline-skills/
 │   ├── workflows/ci.yml  # 校验 Skill + 跑示例测试
 │   └── ISSUE_TEMPLATE/   # 新 Skill / 规则反馈模板
 ├── .agents/
-│   └── skills/           # Skill 唯一主源，17 个 Skill 一层平铺（不能嵌套）
+│   └── skills/           # Skill 唯一主源，19 个 Skill 一层平铺（不能嵌套）
 │       ├── interview-clarify/
 │       ├── spec-write/
 │       ├── code-review/
@@ -205,6 +235,15 @@ devpipeline-skills/
 │       │   └── references/owasp-spring.md     # OWASP Top 10 × Spring
 │       ├── observability/
 │       │   └── references/slo-alerting.md     # SLI/SLO 与告警分级
+│       ├── case-ledger-sync/                  # 带脚本：台账读写
+│       │   ├── scripts/read_cases.py · write_results.py
+│       │   ├── references/sheet-detection.md · writeback.md
+│       │   └── tests/selftest.py              # 自带夹具的离线自测
+│       ├── api-case-runner/                   # 带脚本：接口自动映射与批量执行
+│       │   ├── scripts/api_index.py · run_plan.mjs · call_api.mjs · auto_login.py
+│       │   ├── references/mapping.md · auth.md
+│       │   ├── assets/plan.schema.json · results.schema.json   # 两 Skill 的接缝契约
+│       │   └── tests/selftest.py
 │       └── ...
 ├── tools/
 │   └── sync-skills.ps1   # 把 .agents/skills 链接给 .claude/skills、.cursor/skills

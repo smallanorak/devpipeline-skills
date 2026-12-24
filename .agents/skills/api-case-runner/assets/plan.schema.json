@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.internal/schemas/plan.schema.json",
+  "title": "接口用例执行计划 plan.json",
+  "description": "api_index.py 的产物、run_plan.mjs 的输入。一条用例可含多个请求（requests），token 只写 <token> 占位，由 --auth-from 运行时注入。",
+  "type": "object",
+  "required": ["cases"],
+  "additionalProperties": true,
+  "properties": {
+    "concurrency": {"type": "integer", "minimum": 1, "description": "并发数；含写操作的批次用 1 串行"},
+    "generatedAt": {"type": "string"},
+    "index": {"type": "string", "description": "生成该 plan 所用的路由索引文件"},
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "requests"],
+        "additionalProperties": true,
+        "properties": {
+          "id": {"type": "string", "description": "用例编号；回写时据此校验行号漂移"},
+          "sheet": {"type": "string", "description": "来源 sheet，跨 sheet 台账靠它定位"},
+          "row": {"type": "integer", "minimum": 2, "description": "Excel 真实行号"},
+          "title": {"type": "string"},
+          "unmapped": {"type": "boolean", "description": "为 true 时不发请求，直接判阻塞"},
+          "review": {"type": "boolean", "description": "低置信匹配，执行前需裁定"},
+          "note": {"type": "string"},
+          "requests": {
+            "type": "array",
+            "minItems": 1,
+            "description": "按顺序执行；前一个请求失败则后续不再发（多步链路：先建单再提交）",
+            "items": {
+              "type": "object",
+              "required": ["method", "url"],
+              "additionalProperties": true,
+              "properties": {
+                "name": {"type": "string"},
+                "method": {"type": "string", "enum": ["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"]},
+                "url": {"type": "string", "description": "可写相对路径；含 <token> 占位时运行时替换"},
+                "headers": {"type": "object", "additionalProperties": {"type": "string"}},
+                "body": {"description": "请求体，对象按 JSON 发送"},
+                "extract": {"type": "string", "description": "按点路径抽字段后再断言，规避输出截断"},
+                "expect": {
+                  "type": "object",
+                  "description": "断言。键 status 比 HTTP 状态码，其余按点路径取值；数组表示「命中任一」；/正则/ 字符串按正则匹配",
+                  "additionalProperties": true
+                },
+                "danger": {"type": "boolean", "description": "写操作/删数类，需 --allow-danger 才发出"},
+                "maxBody": {"type": "integer", "minimum": 0},
+                "timeoutMs": {"type": "integer", "minimum": 1},
+                "follow": {"type": "integer", "minimum": 0, "description": "跟随重定向次数，默认 0"}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

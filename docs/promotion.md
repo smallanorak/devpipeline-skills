@@ -6,17 +6,17 @@
 
 ## 一、一句话定位（所有场合的基础句）
 
-> 把一条成熟的研发流水线写成 17 个 Agent Skill：需求澄清 → 规格 → 拆任务 → 增量编码 → TDD → 验收 → 安全检查 → CI/CD → 容器部署 → 监控 → 系统化排障。
+> 把一条成熟的研发流水线写成 19 个 Agent Skill：需求澄清 → 规格 → 拆任务 → 增量编码 → TDD → 验收 → 安全检查 → CI/CD → 容器部署 → 监控 → 系统化排障。
 
 短版（适合标题、签名档）：
 
-> 中文全栈研发流水线 Skill 包，17 个 Skill 覆盖从需求到排障。
+> 中文全栈研发流水线 Skill 包，19 个 Skill 覆盖从需求到排障。
 
 ## 二、GitHub 仓库信息
 
 **About / description（≤160 字，直接填）**
 
-> 中文全栈研发流水线 Skill 包｜17 个 Skill 覆盖需求分析、代码编码、功能测试、运维部署、问题排查，遵循 SKILL.md 标准，支持 Claude Code 等 Agent 直接加载。
+> 中文全栈研发流水线 Skill 包｜19 个 Skill 覆盖需求分析、代码编码、功能测试、运维部署、问题排查，遵循 SKILL.md 标准，支持 Claude Code 等 Agent 直接加载。
 
 **Topics（标签，决定能被搜到）**
 
@@ -29,7 +29,7 @@ prompt-engineering  developer-tools
 **首屏三行（README 顶部建议）**
 
 ```
-**17 个 Skill，把 Agent 从「会写代码」拉到「按工程纪律交付」。**
+**19 个 Skill，把 Agent 从「会写代码」拉到「按工程纪律交付」。**
 需求 → 编码 → 测试 → 部署 → 排障，每个阶段都有明确触发条件和禁止事项。
 中文优先，Java 后端 / 微服务 / K8s 场景有针对性示例。
 ```
@@ -53,7 +53,7 @@ prompt-engineering  developer-tools
 **首个版本（v0.1.0，留着当历史）**
 
 ```
-五阶段 17 个 Skill：
+五阶段 19 个 Skill：
 - 需求分析：interview-clarify / spec-write / task-breakdown
 - 代码编码：incremental-build / doc-first / api-contract / code-review
 - 功能测试：tdd / functional-verify / security-check
@@ -66,7 +66,7 @@ prompt-engineering  developer-tools
 
 这些是能查证的数字，比"提升效率 30%"之类更有说服力：
 
-- 17 个 Skill，5 个阶段，全部符合 Agent Skills 六字段规范
+- 19 个 Skill，5 个阶段，全部符合 Agent Skills 六字段规范
 - 一条命令安装：`/plugin marketplace add smallanorak/devpipeline-skills`
 - CI 每次提交跑：规范校验 + 插件清单校验 + 示例项目 12 个测试
 - 可运行示例：Java 17 + Spring Boot 3.2.5 + K8s，规格 8 条验收标准、任务 11 条
@@ -90,7 +90,7 @@ prompt-engineering  developer-tools
 
 **标题备选**
 
-1. 我给 AI 编码助手写了一套「研发纪律」：17 个 Skill 覆盖需求到排障
+1. 我给 AI 编码助手写了一套「研发纪律」：19 个 Skill 覆盖需求到排障
 2. Agent 会写代码，但不会按流程交付——所以我做了这个 Skill 包
 3. 从「一次改十个文件」到「一次一个切片」：用 Skill 约束 AI 的工程行为
 
@@ -112,9 +112,9 @@ prompt-engineering  developer-tools
 
 **V2EX（技术区，语气务实）**
 
-> 标题：把自己团队的研发流程写成了 17 个 Claude Skill，开源了
+> 标题：把自己团队的研发流程写成了 19 个 Claude Skill，开源了
 >
-> 一直觉得 AI 编码的问题是「能力够、纪律不够」：不问需求就动手、一次大改没法回滚、写完不测就交付。所以把研发流程拆成 17 个 Skill（需求澄清、规格、拆任务、增量编码、TDD、验收、安全检查、CI/CD、容器部署、可观测性、系统化排障），每个都写清「何时触发、怎么做、禁止什么」。
+> 一直觉得 AI 编码的问题是「能力够、纪律不够」：不问需求就动手、一次大改没法回滚、写完不测就交付。所以把研发流程拆成 19 个 Skill（需求澄清、规格、拆任务、增量编码、TDD、验收、安全检查、CI/CD、容器部署、可观测性、系统化排障），每个都写清「何时触发、怎么做、禁止什么」。
 >
 > 结构是标准 SKILL.md，复制到 ~/.claude/skills 就能用。中文优先，Java 后端 + K8s 场景有具体例子。MIT。
 >
@@ -123,7 +123,7 @@ prompt-engineering  developer-tools
 
 **即刻 / 朋友圈（口语、短）**
 
-> 花了一晚上把研发流程写成了 17 个 Agent Skill：需求先问清再动手、一次只改一个切片、先写失败测试、上线前过安全检查、排障时一次只改一个变量。
+> 花了一晚上把研发流程写成了 19 个 Agent Skill：需求先问清再动手、一次只改一个切片、先写失败测试、上线前过安全检查、排障时一次只改一个变量。
 >
 > 说白了就是把「靠谱工程师的肌肉记忆」写成文件，让 AI 照着做。
 >
@@ -131,24 +131,24 @@ prompt-engineering  developer-tools
 
 **技术群 / 微信群（一句话 + 链接）**
 
-> 开源了个中文研发流水线 Skill 包，17 个 Skill 覆盖需求→编码→测试→部署→排障，复制到 ~/.claude/skills 即用，MIT。<链接> 有想补的场景直接提 issue。
+> 开源了个中文研发流水线 Skill 包，19 个 Skill 覆盖需求→编码→测试→部署→排障，复制到 ~/.claude/skills 即用，MIT。<链接> 有想补的场景直接提 issue。
 
 **X / Twitter（英文，面向国际受众）**
 
-> Shipped `devpipeline-skills`: 17 agent skills encoding a real engineering pipeline — clarify → spec → breakdown → incremental build → TDD → verify → security → CI/CD → deploy → observability → systematic debugging.
+> Shipped `devpipeline-skills`: 19 agent skills encoding a real engineering pipeline — clarify → spec → breakdown → incremental build → TDD → verify → security → CI/CD → deploy → observability → systematic debugging.
 >
 > Plain SKILL.md files, drop into `~/.claude/skills`. MIT. Feedback welcome.
 > <链接>
 
 **Reddit r/ClaudeAI（英文，别硬广，先讲问题）**
 
-> Title: I turned our team's SDLC into 17 SKILL.md files — here's what changed in agent behavior
+> Title: I turned our team's SDLC into 19 SKILL.md files — here's what changed in agent behavior
 >
 > Body: The problem wasn't code quality, it was process discipline... (讲三点行为变化) ... Repo: <链接>. Happy to hear which internal rules you'd want encoded as skills.
 
 ## 七、Gitee 侧
 
-- 仓库简介：`中文全栈研发流水线 Skill 包：17 个 Skill 覆盖需求分析、编码、测试、部署、排障`
+- 仓库简介：`中文全栈研发流水线 Skill 包：19 个 Skill 覆盖需求分析、编码、测试、部署、排障`
 - 标签：`AI` `Claude` `Agent` `研发效能` `DevOps` `Java`
 - 国内用户更习惯先看中文 README，Gitee 的「开源中国」动态可以直接同步 Release 文案。
 - 不要指望 Gitee 的仓库镜像：实测双向同步不可靠（曾是私有仓库问题的来源），统一用 `scripts/push-all.sh` 双推。
@@ -162,7 +162,7 @@ prompt-engineering  developer-tools
 | 第 2–3 天 | 发即刻/朋友圈短文案，转到 3–5 个技术群 |
 | 第 1 周 | 补一个 Spring Boot + K8s 完整实战示例（文章 + 仓库 example 目录），再发一篇「实测对比」 |
 | 第 2 周 | 发英文版到 X / Reddit；整理 issue 里的高频场景，做 v0.2 |
-| 第 1 月 | 写「17 个 Skill 逐个拆解」系列，每篇带一个 Skill 全文，持续导流 |
+| 第 1 月 | 写「19 个 Skill 逐个拆解」系列，每篇带一个 Skill 全文，持续导流 |
 
 ## 九、运营小技巧
 
