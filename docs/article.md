@@ -137,7 +137,7 @@ Get-ChildItem skills -Directory | ForEach-Object {
 
 仓库：https://github.com/smallanorak/devpipeline-skills
 
-如果它帮你少返工一次，点个 star 是最好反馈。觉得哪条不像你们团队的样子，提 issue 说清场景，我把它改成你们的。
+如果它帮你少返工一次，欢迎点个 Star。觉得哪条规矩和你们团队不太一样，也欢迎提 Issue 说清场景，一起打磨。
 
 ---
 

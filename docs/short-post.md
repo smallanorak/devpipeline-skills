@@ -28,7 +28,7 @@ Prompt 解决不了这件事——一次性指令，换个会话就没了。所�
 
 github.com/smallanorak/devpipeline-skills
 
-觉得有用给个 star，觉得哪条不像你们团队的，提 issue，我改成你们的样子。
+觉得这套流程对你有帮助，欢迎点个 Star；有不合适的地方也欢迎提 Issue 一起打磨。
 
 ---
 
