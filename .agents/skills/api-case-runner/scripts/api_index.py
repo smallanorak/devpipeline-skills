@@ -66,7 +66,7 @@ INTENT = [
 ]
 
 MAPPING_ANN = re.compile(
-    r"@(Get|Post|Put|Delete|Patch|Request)Mapping\s*\(([^)]*)\)", re.S)
+    r"@(Get|Post|Put|Delete|Patch|Request)Mapping\s*(?:\(([^)]*)\))?", re.S)
 CLASS_DECL = re.compile(r"\b(?:public\s+)?(?:final\s+)?class\s+(\w+)")
 METHOD_SIG = re.compile(r"(?:public|protected)\s+[\w<>\[\],.\s?]+\s+(\w+)\s*\(")
 DESC_PATTERNS = [
@@ -205,13 +205,13 @@ def parse_java(path):
     head = src[:cls_m.start()]
     class_path = ""
     for m in MAPPING_ANN.finditer(head):
-        p, _ = ann_args(m.group(2))
+        p, _ = ann_args(m.group(2) or "")
         if p:
             class_path = p
     routes = []
     last_end = 0
     for m in MAPPING_ANN.finditer(src):
-        ann, raw = m.group(1), m.group(2)
+        ann, raw = m.group(1), m.group(2) or ""
         if m.start() < cls_m.start():
             last_end = m.end()
             continue
