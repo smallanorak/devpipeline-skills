@@ -33,3 +33,5 @@ results.jsonl
 run.jsonl
 req.json
 *.bak
+
+/dist/
