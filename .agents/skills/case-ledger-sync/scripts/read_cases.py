@@ -135,8 +135,9 @@ def read_file(path, args, warnings=None, infos=None):
         elif args.sheet and args.sheet not in name:
             continue
         target = relmap[sh.get(RNS + "id")]
+        target = target.lstrip("/")
         if not target.startswith("xl/"):
-            target = "xl/" + target.lstrip("/")
+            target = "xl/" + target
         rows = parse_rows(z, target, shared)
         ok, why = judge_sheet(rows)
         if not ok and not args.allow_nonstandard:
