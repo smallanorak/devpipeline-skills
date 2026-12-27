@@ -6,6 +6,7 @@
   <img src="assets/badges/skills-21.svg" alt="21 Skills">
   <img src="assets/badges/stages-5.svg" alt="5 Stages">
   <img src="assets/badges/lang-zh.svg" alt="Content: Chinese">
+  <a href="https://www.agensi.io/skills/devpipeline-skills"><img src="assets/badges/market-agensi.svg" alt="Agensi"></a>
   <img src="assets/badges/prs-welcome.svg" alt="PRs Welcome">
 </p>
 
@@ -144,6 +145,8 @@ bash scripts/install.sh ~/my-skills testing # one stage only
 pwsh scripts/install.ps1
 pwsh scripts/install.ps1 -Target D:\my-skills -Stage deploy
 ```
+
+**Agensi marketplace:** the pack is listed on [Agensi](https://www.agensi.io/skills/devpipeline-skills) (free tier). The listing's `Use this skill` gives the connect steps for your agent. That package is generated from this repo by `scripts/build-agensi.py` (21 skills plus one root router, flattened to a single level), so it is the same content — rebuild and republish after changing a skill.
 
 **Other clients** (Codex, Cursor, Gemini CLI, Copilot): copy [`AGENTS.md`](AGENTS.md) into your repo root. It is generated from `.agents/skills/` by `scripts/build-agents-md.py`; regenerate after editing a skill.
 

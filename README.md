@@ -6,6 +6,7 @@
   <img src="assets/badges/skills-21.svg" alt="21 Skills">
   <img src="assets/badges/stages-5.svg" alt="5 Stages">
   <img src="assets/badges/lang-zh.svg" alt="中文">
+  <a href="https://www.agensi.io/skills/devpipeline-skills"><img src="assets/badges/market-agensi.svg" alt="Agensi"></a>
   <img src="assets/badges/prs-welcome.svg" alt="PRs Welcome">
 </p>
 
@@ -193,6 +194,10 @@ cp -r .agents/skills/*/ ~/.claude/skills/
 ### 方式五：单独挑选
 
 只要某个 Skill，把它整个文件夹（如 `.agents/skills/tdd/`）复制到 `~/.claude/skills/` 即可，21 个相互独立。
+
+### 方式六：从 Agensi 市场获取
+
+[Agensi](https://www.agensi.io/skills/devpipeline-skills) 是面向 SKILL.md 标准的技能市场，本包以免费档上架，页面上的 `Use this skill` 会给出接入你所用 Agent 的步骤。上架包不是另写的一份内容，而是由 `scripts/build-agensi.py` 从本仓库的 `.agents/skills/` 生成（21 个 Skill + 1 个根路由，扁平化成单层目录），内容与仓库同源，改了 Skill 重新构建即可发版。
 
 ### 其他客户端（Codex / Cursor / Gemini CLI / Copilot）
 
