@@ -6,6 +6,7 @@
 
 ### 新增
 
+- `ai-coding-onboarding`：七阶段闸门编排技能。S1 规划与需求方向 → S2 PRD → S3.1 产品设计 → S3.2 详细设计 → S4 开发与自测 → S5 测试与准出 → S6 部署发布 → S7 维护回流，G1–G7 逐闸放行，未过闸不进下一阶段；含阶段切入规则（可携带已有产物从任意阶段进入，不重走已闭环部分）、小改动轻量链路（不豁免阶段、只精简产物）、追溯链（验收标准 → 设计点 → 用例编号）与红线清单；各阶段动作、模板、自核清单拆在 `references/stage-*.md`，另有 `gate-checklists`/`prompts`/`pitfalls`/`stack-conventions` 四份参考；`metadata.stage: orchestration`，同步在 `build-agents-md.py` 新增「流程编排」分组
 - `test-case-excel`：标准测试用例台账生成。14 列标准表头（单 sheet「研发自测用例」，末列执行结果留空），按验收点清单与分类设计用例，可选覆盖矩阵自证验收点全覆盖；生成走临时文件 → 回读校验 → 原子替换，内置两段校验；配 `scripts/smoke_test.py` 离线自测（与黄金样例逐格比对 + 异常场景拦截）
 - `case-ledger-sync`：Excel 用例台账读写。14 列标准台账解析、多 sheet 用例页自动判定（封面与统计页进 `infos` 跳过、空编号行不计入）、`--sheets`/`--rows`/`--priority`/`--requirement`/`--todo` 过滤、五态回写与整行着色、原子写 + `.bak` 还原、`id` 行号漂移保护（缺 `id` 整批拒绝）、sharedStrings 按内容去重、`mc:Ignorable`/`x14ac` 前缀保真；配 `tests/selftest.py` 离线自测（含故障注入与富特性断言）
 - `api-case-runner`：接口用例批量执行。扫 Spring `@*Mapping`/`@ApiOperation`/Javadoc 建路由索引，按用例文本自动匹配接口（不让用户人工指定 URL），自动带出 `@RequestParam`/`@RequestBody` 骨架、从预期结果列起草断言，批量执行输出 `results.jsonl`；含自动登录取 token、`--auth-from` 运行时占位注入、写操作默认拦截、响应字段抽取、`--log` 台账

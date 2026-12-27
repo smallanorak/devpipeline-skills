@@ -13,6 +13,7 @@ SKILLS = ROOT / ".agents" / "skills"
 OUT = ROOT / "AGENTS.md"
 
 STAGE_TITLES = {
+    "orchestration": "流程编排",
     "requirement": "需求分析",
     "coding": "代码编码",
     "testing": "功能测试",

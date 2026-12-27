@@ -3,7 +3,7 @@
 <p>
   <a href="https://github.com/smallanorak/devpipeline-skills/actions/workflows/ci.yml"><img src="https://github.com/smallanorak/devpipeline-skills/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="assets/badges/license-mit.svg" alt="License: MIT">
-  <img src="assets/badges/skills-19.svg" alt="19 Skills">
+  <img src="assets/badges/skills-21.svg" alt="21 Skills">
   <img src="assets/badges/stages-5.svg" alt="5 Stages">
   <img src="assets/badges/lang-zh.svg" alt="中文">
   <img src="assets/badges/prs-welcome.svg" alt="PRs Welcome">
@@ -11,7 +11,7 @@
 
 中文 ｜ [English](README.en.md)
 
-中文全栈研发流水线 Skill 包：覆盖**需求分析 → 代码编码 → 功能测试 → 运维部署 → 问题排查**五个阶段的一套 Claude Code / Agent 可直接加载的标准 Skill 集合。
+中文全栈研发流水线 Skill 包：覆盖**需求分析 → 代码编码 → 功能测试 → 运维部署 → 问题排查**五个阶段的一套 Claude Code / Agent 可直接加载的标准 Skill 集合，另含 1 个把五阶段串成闸门链路的编排技能。
 
 每个 Skill 是一个独立文件夹，内含符合 Agent Skills 规范的标准 `SKILL.md`（frontmatter + 何时触发 + 流程 + 禁止 + 验证）。装上就生效：插件一键装、安装脚本批量装、或直接复制到 `~/.claude/skills/`。
 
@@ -39,7 +39,7 @@
 
 ## 这套包解决什么问题
 
-多数 Agent 在"能写代码"和"按工程纪律完整交付"之间有落差：需求没问清就写、一次大改难回滚、写完不测就交、上线不管监控、排障靠猜。本包把一条成熟研发流水线拆成 19 个可被 Agent 按需触发的 Skill，让模型在每个阶段按固定纪律工作，而不是临场发挥。
+多数 Agent 在"能写代码"和"按工程纪律完整交付"之间有落差：需求没问清就写、一次大改难回滚、写完不测就交、上线不管监控、排障靠猜。本包把一条成熟研发流水线拆成 21 个可被 Agent 按需触发的 Skill，让模型在每个阶段按固定纪律工作，而不是临场发挥。
 
 同一个需求（"给订单加个导出"），装与不装 Skill 的差别：
 
@@ -59,6 +59,7 @@
 
 | 阶段 | 阶段标记 | Skill |
 | --- | --- | --- |
+| 流程编排 | `metadata.stage: orchestration` | `ai-coding-onboarding` 七阶段闸门编排（S1 规划 → S2 PRD → S3.1 产品设计 → S3.2 详细设计 → S4 开发自测 → S5 测试准出 → S6 部署发布 → S7 维护回流，G1–G7 逐闸放行） |
 | 需求分析 | `metadata.stage: requirement` | `interview-clarify` 需求澄清访谈、`spec-write` 规格说明书、`task-breakdown` 任务拆解 |
 | 代码编码 | `metadata.stage: coding` | `incremental-build` 增量切片实现、`doc-first` 文档先行核对、`api-contract` 接口契约设计、`code-review` 代码评审 |
 | 功能测试 | `metadata.stage: testing` | `tdd` 测试驱动开发、`functional-verify` 功能验收验证、`security-check` 发布前安全检查、`test-case-excel` 标准用例台账生成、`case-ledger-sync` 用例台账读写、`api-case-runner` 接口用例批量执行 |
@@ -80,7 +81,7 @@ curl -OJ "http://localhost:8080/api/orders/export.csv?status=PAID"
 
 ## 三个带脚本的 Skill（可选增强）
 
-其余 17 个 Skill 是纯规则（只读 `SKILL.md` 就能照做），这三个额外带了可执行脚本，把"要求留下运行证据"变成能真的产出证据：
+其余 18 个 Skill 是纯规则（只读 `SKILL.md` 就能照做），这三个额外带了可执行脚本，把"要求留下运行证据"变成能真的产出证据：
 
 | Skill | 做什么 | 需要 |
 | --- | --- | --- |
@@ -109,7 +110,7 @@ python .agents/skills/case-ledger-sync/scripts/write_results.py 用例.xlsx resu
 /plugin install devpipeline-skills@devpipeline-skills
 ```
 
-装完即可用，升级走 `/plugin update`，不用管文件放在哪。插件清单已用 `"skills": ["./.agents/skills/"]` 声明 Skill 目录，装出来的仍是同样的 19 个 Skill。
+装完即可用，升级走 `/plugin update`，不用管文件放在哪。插件清单已用 `"skills": ["./.agents/skills/"]` 声明 Skill 目录，装出来的仍是同样的 21 个 Skill。
 
 ### 方式二：克隆仓库，链接到各客户端（多 Agent 共用一份）
 
@@ -147,7 +148,7 @@ cp -r .agents/skills/*/ ~/.claude/skills/
 
 ### 方式五：单独挑选
 
-只要某个 Skill，把它整个文件夹（如 `.agents/skills/tdd/`）复制到 `~/.claude/skills/` 即可，19 个相互独立。
+只要某个 Skill，把它整个文件夹（如 `.agents/skills/tdd/`）复制到 `~/.claude/skills/` 即可，21 个相互独立。
 
 ### 其他客户端（Codex / Cursor / Gemini CLI / Copilot）
 
@@ -227,7 +228,7 @@ devpipeline-skills/
 │   ├── workflows/ci.yml  # 校验 Skill + 跑示例测试
 │   └── ISSUE_TEMPLATE/   # 新 Skill / 规则反馈模板
 ├── .agents/
-│   └── skills/           # Skill 唯一主源，20 个 Skill 一层平铺（不能嵌套）
+│   └── skills/           # Skill 唯一主源，21 个 Skill 一层平铺（不能嵌套）
 │       ├── interview-clarify/
 │       ├── spec-write/
 │       ├── code-review/

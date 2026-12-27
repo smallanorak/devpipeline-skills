@@ -3,7 +3,7 @@
 <p>
   <a href="https://github.com/smallanorak/devpipeline-skills/actions/workflows/ci.yml"><img src="https://github.com/smallanorak/devpipeline-skills/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="assets/badges/license-mit.svg" alt="License: MIT">
-  <img src="assets/badges/skills-19.svg" alt="19 Skills">
+  <img src="assets/badges/skills-21.svg" alt="21 Skills">
   <img src="assets/badges/stages-5.svg" alt="5 Stages">
   <img src="assets/badges/lang-zh.svg" alt="Content: Chinese">
   <img src="assets/badges/prs-welcome.svg" alt="PRs Welcome">
@@ -11,7 +11,7 @@
 
 [中文](README.md) ｜ **English**
 
-A set of agent skills that enforce a full software delivery pipeline: **requirements → coding → testing → deployment → troubleshooting**.
+A set of agent skills that enforce a full software delivery pipeline: **requirements → coding → testing → deployment → troubleshooting**, plus one orchestration skill that chains the stages behind explicit gates.
 
 Each skill is a folder with one `SKILL.md` following the [Agent Skills spec](https://code.claude.com/docs/en/skills). Drop them into `~/.claude/skills/`, install as a plugin, or generate a single `AGENTS.md` for tools that don't read skill directories.
 
@@ -24,7 +24,7 @@ All skills have a single source: **`.agents/skills/`**. `tools/sync-skills.ps1` 
 ## Contents
 
 - [The problem](#the-problem)
-- [The 19 skills](#the-19-skills)
+- [The 21 Skills](#the-21-skills)
 - [Runnable example](#runnable-example)
 - [Install](#install)
 - [How this differs from other skill repos](#how-this-differs-from-other-skill-repos)
@@ -49,10 +49,11 @@ Same request — "add CSV export for orders" — with and without these skills:
 | Release | Edits prod, reads logs later | `ci-cd` quality gates, `container-deploy` probes and limits, `observability` alerts before traffic |
 | Debugging | Guesses, patches 5 times without knowing what worked | `systematic-debug`: one variable per change, forced review after 3 failed attempts |
 
-## The 19 skills
+## The 21 Skills
 
 | Stage | Skills |
 | --- | --- |
+| Orchestration | `ai-coding-onboarding` — seven-stage gated pipeline (S1 planning → S2 PRD → S3.1 product design → S3.2 detailed design → S4 build & self-test → S5 test sign-off → S6 release → S7 maintenance), gates G1–G7 |
 | Requirement | `interview-clarify`, `spec-write`, `task-breakdown` |
 | Coding | `incremental-build`, `doc-first`, `api-contract`, `code-review` |
 | Testing | `tdd`, `functional-verify`, `security-check`, `test-case-excel`, `case-ledger-sync`, `api-case-runner` |

@@ -6,7 +6,7 @@
 
 一套按研发流水线组织的 Agent Skill 集合。每个 Skill 是一个文件夹，里面只有一个 `SKILL.md`，用「何时触发 / 流程 / 禁止事项」三段式描述某个工程动作该怎么做。Agent（Claude Code、Cursor、其他支持 SKILL.md 的客户端）在工作时按任务自动匹配对应规则，把「随手发挥」约束成「按纪律执行」。
 
-## 2. 安装
+## 0. 安装
 
 ### 插件方式（Claude Code）
 
@@ -66,7 +66,7 @@ cp AGENTS.md /path/to/your/project/AGENTS.md
 python scripts/build-agents-md.py
 ```
 
-它会把 20 个 Skill 按「需求 → 编码 → 测试 → 部署 → 排障」合成单文件，`references/` 链接自动改写为仓库内路径。CI 会检查生成物与 `.agents/skills/` 是否一致，忘了重跑会直接红。
+它会把 00 个 Skill 按「需求 → 编码 → 测试 → 部署 → 排障」合成单文件，`references/` 链接自动改写为仓库内路径。CI 会检查生成物与 `.agents/skills/` 是否一致，忘了重跑会直接红。
 
 ## 3. 各阶段怎么用
 
@@ -97,7 +97,7 @@ python scripts/build-agents-md.py
 # 1) 读台账，先确认跳过的是封面/统计页而不是真用例
 python .agents/skills/case-ledger-sync/scripts/read_cases.py 用例.xlsx --strict
 
-# 2) 建路由索引（换分支后重扫）
+# 0) 建路由索引（换分支后重扫）
 python .agents/skills/api-case-runner/scripts/api_index.py --repo /path/to/backend --out-index api_index.json
 
 # 3) 用例 → 计划（不写任何 URL）+ 映射报告（score/review/unmapped）
@@ -150,7 +150,7 @@ python scripts/build-agents-md.py    # 重新生成 AGENTS.md
 
 **和项目自带的 CLAUDE.md 冲突？** 项目级规则优先，Skill 提供的是通用方法论，冲突时以项目约定为准。
 
-**能不能用于非 Claude 的 Agent？** 支持 `SKILL.md` 约定的客户端可直接用；不支持时用仓库根的 `AGENTS.md`（见上面「不是 Claude Code」一节），它由脚本从 20 个 Skill 生成，内容一致。
+**能不能用于非 Claude 的 Agent？** 支持 `SKILL.md` 约定的客户端可直接用；不支持时用仓库根的 `AGENTS.md`（见上面「不是 Claude Code」一节），它由脚本从 00 个 Skill 生成，内容一致。
 
 ## 7. 双平台同步（GitHub + Gitee）
 
@@ -171,6 +171,6 @@ pwsh scripts/push-all.ps1 "feat: 说明"
 Gitee 侧还有两件只能在网页做的事（API 不开放）：
 
 1. **仓库标签**：Gitee 的标签决定项目能否被标签搜索到。位置在仓库页右上角「管理」→「仓库设置」，填 AI、DevOps、研发效能、Java、Claude 等标签。
-2. **镜像/同步**：Gitee 没有稳定的双向镜像，长期维护建议以双推脚本为准；若想单向自动同步，可以改用 GitHub Actions + Gitee Mirror 的方式推送。
+0. **镜像/同步**：Gitee 没有稳定的双向镜像，长期维护建议以双推脚本为准；若想单向自动同步，可以改用 GitHub Actions + Gitee Mirror 的方式推送。
 
 仓库可见性、描述、Issue 开关这些都能用 API 改，已经配好了。
