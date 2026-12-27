@@ -29,14 +29,14 @@
 
 | 端形态 | 后缀 | 示例 | 说明 |
 |---|---|---|---|
-| 后端服务 | `-server` | `reading-platform-server` | 提供 REST/业务服务的后端进程 |
-| 后台管理 Web | `-admin` | `reading-platform-admin` | 运营/管理端后台页面 |
-| 浏览器 H5 / C 端 Web | `-h5` | `xiushenji-h5` | 浏览器访问的 H5 / Web 前端 |
-| 微信 / 支付宝小程序 | `-miniprogram` | `xiushenji-miniprogram` | 小程序工程 |
-| Android 原生 | `-android` | `reading-platform-android` | 安卓原生应用 |
-| iOS 原生 | `-ios` | `student-time-manage-ios` | iOS 原生应用 |
-| 组件库 / SDK | `-lib` | `common-lib` | 被多端依赖的基础库（按需） |
-| 命令行工具 | `-cli` | `deploy-hub-cli` | 独立 CLI（按需） |
+| 后端服务 | `-server` | `<product>-server` | 提供 REST/业务服务的后端进程 |
+| 后台管理 Web | `-admin` | `<product>-admin` | 运营/管理端后台页面 |
+| 浏览器 H5 / C 端 Web | `-h5` | `<product>-h5` | 浏览器访问的 H5 / Web 前端 |
+| 微信 / 支付宝小程序 | `-miniprogram` | `<product>-miniprogram` | 小程序工程 |
+| Android 原生 | `-android` | `<product>-android` | 安卓原生应用 |
+| iOS 原生 | `-ios` | `<product>-ios` | iOS 原生应用 |
+| 组件库 / SDK | `-lib` | `<product>-lib` | 被多端依赖的基础库（按需） |
+| 命令行工具 | `-cli` | `<product>-cli` | 独立 CLI（按需） |
 
 **判定与禁用**
 
@@ -47,7 +47,7 @@
 **配套命名**
 
 - Java 包名：主名去连字符小写，`com.<主名去分隔>.<模块>`，如 `com.readingplatform.statistic`。
-- MySQL 业务库名：主名 snake_case，如 `reading_platform`；Redis 键前缀按项目既有方案，形如 `主名:`。
+- MySQL 业务库名：主名 snake_case，如 `<product>_db`；Redis 键前缀按项目既有方案，形如 `主名:`。
 - 历史遗留旧后缀工程（如 `-backend`、旧 `-app`）不强制改名；**新工程一律按本表**，偏离项在 S3.2 详细设计中注明。
 
 ## 数据存储与集成

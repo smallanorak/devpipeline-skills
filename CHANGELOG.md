@@ -6,6 +6,7 @@
 
 ### 新增
 
+- `ai-coding-onboarding` 0.1.1：产品设计阶段纳入交互示意图与页面原型产物。复杂需求（多页面/多 Tab、流程分支多、状态流转多、关键功能交互绕）在 S3.1 配套线框、信息架构、主流程与异常流程、状态流转、逐功能交互示意，多页面或关键链路再出可点击走主路径的轻量页面原型（静态示例数据、不接后端、不绑技术框架、标注「示意」）；小改动可纯文字，是否出图由 AI 初判、用户确认。绘图与原型能力复用公共技能 `doubao-visualization`（html_svg 分支），不在本技能内嵌绘图实现；详细设计阶段按需补分层/依赖/时序图。G3 自核清单与 S3.1 提示词同步补齐
 - `ai-coding-onboarding`：七阶段闸门编排技能。S1 规划与需求方向 → S2 PRD → S3.1 产品设计 → S3.2 详细设计 → S4 开发与自测 → S5 测试与准出 → S6 部署发布 → S7 维护回流，G1–G7 逐闸放行，未过闸不进下一阶段；含阶段切入规则（可携带已有产物从任意阶段进入，不重走已闭环部分）、小改动轻量链路（不豁免阶段、只精简产物）、追溯链（验收标准 → 设计点 → 用例编号）与红线清单；各阶段动作、模板、自核清单拆在 `references/stage-*.md`，另有 `gate-checklists`/`prompts`/`pitfalls`/`stack-conventions` 四份参考；`metadata.stage: orchestration`，同步在 `build-agents-md.py` 新增「流程编排」分组
 - `test-case-excel`：标准测试用例台账生成。14 列标准表头（单 sheet「研发自测用例」，末列执行结果留空），按验收点清单与分类设计用例，可选覆盖矩阵自证验收点全覆盖；生成走临时文件 → 回读校验 → 原子替换，内置两段校验；配 `scripts/smoke_test.py` 离线自测（与黄金样例逐格比对 + 异常场景拦截）
 - `case-ledger-sync`：Excel 用例台账读写。14 列标准台账解析、多 sheet 用例页自动判定（封面与统计页进 `infos` 跳过、空编号行不计入）、`--sheets`/`--rows`/`--priority`/`--requirement`/`--todo` 过滤、五态回写与整行着色、原子写 + `.bak` 还原、`id` 行号漂移保护（缺 `id` 整批拒绝）、sharedStrings 按内容去重、`mc:Ignorable`/`x14ac` 前缀保真；配 `tests/selftest.py` 离线自测（含故障注入与富特性断言）
@@ -21,6 +22,7 @@
 - Skill 主源迁到 `.agents/skills/`，仓库内只保留一份 Skill；`.claude/skills`、`.cursor/skills` 为脚本生成的链接目录，已加入 `.gitignore`
 - `scripts/install.sh`、`scripts/install.ps1`、`scripts/validate-skills.py`、`scripts/build-agents-md.py` 改用新路径；`AGENTS.md` 重新生成
 - 手动复制过旧 `skills/` 的，请重新执行安装脚本或 `tools/sync-skills.ps1`
+- `stack-conventions.md` 工程命名示例改为 `<product>-*` 占位符，去掉写死的具体项目名，避免技能对外带上私有项目信息
 - 版本号升至 0.5.0（插件清单、marketplace 与两个新 Skill 的 frontmatter 同步）
 - CI 增加 Node 运行时与两个脚本型 Skill 的自测步骤
 - 明确"带脚本的 Skill"约定：脚本零依赖、必须自带离线自测、凭据只走 `config/env.local.json`
