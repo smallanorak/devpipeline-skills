@@ -68,7 +68,7 @@
 
 - 17 个 Skill，覆盖需求分析、代码编码、功能测试、运维部署、问题排查五个阶段。
 - `README.md`（含徽章、五阶段示意图、装/不装对比表）、`LICENSE`（MIT）、安装脚本。
-- `docs/guide.md` 使用指南；`docs/promotion.md` 运营话术；`docs/article.md` 发布长文；`docs/short-post.md` 短文四版。
+- `docs/guide.md` 使用指南。
 - `assets/pipeline.svg` 与 `pipeline.png`、`assets/badges/` 本地徽章（不依赖第三方图片服务，GitHub 与 Gitee 均可显示）。
 - `.github/ISSUE_TEMPLATE/`：新增 Skill 与规则反馈模板。
 - `scripts/push-all.sh` / `push-all.ps1`：同时推送 GitHub 与 Gitee。

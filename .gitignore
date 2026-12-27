@@ -35,3 +35,9 @@ req.json
 *.bak
 
 /dist/
+
+# 推广运营稿件与台账（私有，不纳入公开仓库）
+docs/article.md
+docs/short-post.md
+docs/promotion.md
+docs/promo/

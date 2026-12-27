@@ -21,7 +21,7 @@
 
 ![五阶段研发流水线](assets/pipeline.svg)
 
-文档入口：[使用指南](docs/guide.md) ｜ [发布长文](docs/article.md) ｜ [运营与推广话术](docs/promotion.md) ｜ [更新日志](CHANGELOG.md)
+文档入口：[使用指南](docs/guide.md) ｜ [更新日志](CHANGELOG.md)
 
 ## 目录
 
@@ -254,10 +254,7 @@ devpipeline-skills/
 │   ├── build-agents-md.py         # 由 .agents/skills 生成 AGENTS.md
 │   └── push-all.sh / .ps1         # 双平台推送
 ├── docs/
-│   ├── guide.md          # 使用指南：安装、各阶段用法、改造与 FAQ
-│   ├── article.md        # 发布长文
-│   ├── short-post.md     # 短文版（4 个平台版本）
-│   └── promotion.md      # 运营推广话术
+│   └── guide.md          # 使用指南：安装、各阶段用法、改造与 FAQ
 ├── assets/
 │   ├── pipeline.svg      # 五阶段流水线示意图（README 使用）
 │   ├── pipeline.png      # 同图 PNG 版，供不支持 SVG 的平台使用
