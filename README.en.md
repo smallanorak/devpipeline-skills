@@ -25,6 +25,7 @@ All skills have a single source: **`.agents/skills/`**. `tools/sync-skills.ps1` 
 
 - [The problem](#the-problem)
 - [The 21 Skills](#the-21-skills)
+- [Standards and quality gates](#standards-and-quality-gates)
 - [Runnable example](#runnable-example)
 - [Install](#install)
 - [How this differs from other skill repos](#how-this-differs-from-other-skill-repos)
@@ -63,6 +64,21 @@ Same request — "add CSV export for orders" — with and without these skills:
 Three skills ship with reference material (`references/`): a P0/P1/P2 review checklist, an OWASP Top 10 mapping for Spring, and an SLI/SLO + alerting guide.
 
 Three skills ship with runnable scripts (`scripts/`, `tests/`): `test-case-excel` generates the 14-column standard case workbook from a confirmed requirement; `case-ledger-sync` reads a multi-sheet Excel test-case ledger and writes results back with five-state colouring; `api-case-runner` builds a route index from Spring annotations, matches each case to an endpoint automatically, executes the batch and emits machine-checkable results. Scripts need Python ≥ 3.9 (stdlib only) and Node ≥ 18; the rules work without them, the scripts just make the evidence reproducible.
+
+## Standards and quality gates
+
+Every rule here is machine-checkable, not just prose. Four layers, and dropping any one of them turns this into a document dump:
+
+| Layer | What it does |
+| --- | --- |
+| External alignment | Agent Skills `SKILL.md` (six frontmatter fields), SemVer 2.0.0, Keep a Changelog 1.1.0, Conventional Commits 1.0.0, ISO/IEC/IEEE 12207 stage flow, ISTQB exit criteria, NIST SSDF, OWASP Top 10 |
+| Repo-level constraints | One-level skill directories, `name` equals folder name, field whitelist, `description` must state what it is **not** for, `metadata.stage` enum, body under 500 lines, fixed four-section structure |
+| Automated checks | `validate-skills.py`, `check-manifests.py`, generated `AGENTS.md` compared in CI, `mvn test` on the example project |
+| Process gates | `ai-coding-onboarding`: stages S1–S7 behind gates G1–G7, with artefacts and a requirement → design → test traceability chain |
+
+CI runs four gates on every push: structure, plugin manifests, single-file `AGENTS.md` parity, and 12 tests in the runnable example. If a rule cannot be falsified by CI, it does not belong in the repo.
+
+Alignment is not certification — the wording is deliberately "references" / "aligned with". Full criteria and the roadmap: [docs/standards.md](docs/standards.md).
 
 ## Runnable example
 

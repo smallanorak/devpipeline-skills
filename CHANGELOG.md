@@ -22,6 +22,13 @@
 - CI 增加 Node 运行时与两个脚本型 Skill 的自测步骤
 - 明确"带脚本的 Skill"约定：脚本零依赖、必须自带离线自测、凭据只走 `config/env.local.json`
 
+### 文档
+
+- 新增 `docs/standards.md`：规范基线说明。四层结构（外部标准对齐 / 仓库内硬约束 / 机检与 CI / 流程闸门）、外部标准对照表（Agent Skills、SemVer、Keep a Changelog、Conventional Commits、ISO/IEC/IEEE 12207、ISTQB、NIST SSDF、OWASP Top 10、SRE SLI/SLO）、可验证特征与后续路线
+- README 增补「规范与质量基线」小节（四层结构 + 四道 CI 关），中英文同步；导语明确可当团队规范底稿与 Skill 仓库模板
+- `CONTRIBUTING.md` 补充合并门槛（可机检或可复现优先）与结构变更的四处同步要求；阶段枚举补 `orchestration`
+- 推广话术同步更新定位句、事实清单与标杆路线（私有目录，不入仓库）
+
 ## [0.4.0] - 2026-12-13
 
 ### 新增

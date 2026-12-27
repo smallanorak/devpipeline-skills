@@ -13,6 +13,8 @@
 
 中文全栈研发流水线 Skill 包：覆盖**需求分析 → 代码编码 → 功能测试 → 运维部署 → 问题排查**五个阶段的一套 Claude Code / Agent 可直接加载的标准 Skill 集合，另含 1 个把五阶段串成闸门链路的编排技能。
 
+不止是规则文本：21 个 Skill 共用一套可机检的结构约定——CI 校验目录与字段、校验插件清单、校验 `AGENTS.md` 生成物一致性，示例项目用测试兜底。可以直接当团队内部规范底稿改，也可以作为自己 Skill 仓库的模板。
+
 每个 Skill 是一个独立文件夹，内含符合 Agent Skills 规范的标准 `SKILL.md`（frontmatter + 何时触发 + 流程 + 禁止 + 验证）。装上就生效：插件一键装、安装脚本批量装、或直接复制到 `~/.claude/skills/`。
 
 仓库里只有一份 Skill 源：**`.agents/skills/`**。Claude Code、Cursor 各自约定的 `.claude/skills`、`.cursor/skills` 由 `tools/sync-skills.ps1` 用链接指向主源，多客户端共用一份内容，不会出现拷贝漂移。
@@ -21,12 +23,13 @@
 
 ![五阶段研发流水线](assets/pipeline.svg)
 
-文档入口：[使用指南](docs/guide.md) ｜ [更新日志](CHANGELOG.md)
+文档入口：[规范基线](docs/standards.md) ｜ [使用指南](docs/guide.md) ｜ [更新日志](CHANGELOG.md)
 
 ## 目录
 
 - [这套包解决什么问题](#这套包解决什么问题)
 - [阶段总览](#阶段总览)
+- [规范与质量基线](#规范与质量基线)
 - [可运行示例](#可运行示例)
 - [安装](#安装)
 - [快速上手](#快速上手)
@@ -65,6 +68,28 @@
 | 功能测试 | `metadata.stage: testing` | `tdd` 测试驱动开发、`functional-verify` 功能验收验证、`security-check` 发布前安全检查、`test-case-excel` 标准用例台账生成、`case-ledger-sync` 用例台账读写、`api-case-runner` 接口用例批量执行 |
 | 运维部署 | `metadata.stage: deploy` | `ci-cd` 持续集成交付、`container-deploy` 容器化与部署、`observability` 可观测性监控、`git-workflow` 版本控制规范 |
 | 问题排查 | `metadata.stage: troubleshooting` | `systematic-debug` 系统化根因排查、`devops-troubleshoot` 基础设施故障排查、`error-recovery` 错误恢复兜底 |
+
+## 规范与质量基线
+
+这套包的价值不在"有 21 个文件"，在于**每一条规矩都能被机器判定**。四层结构，缺一层就退化成文档：
+
+| 层 | 作用 | 落点 |
+| --- | --- | --- |
+| L1 外部标准对齐 | 不发明私有格式，跟通用规范走 | Agent Skills 的 `SKILL.md` 六字段、SemVer 2.0.0、Keep a Changelog 1.1.0、Conventional Commits 1.0.0、ISO/IEC/IEEE 12207 阶段主线、ISTQB 测试准出、NIST SSDF、OWASP Top 10 |
+| L2 仓库内硬约束 | 让 21 份文件长得一样、被同一个脚本读懂 | 目录一层平铺、`name` 与目录同名、frontmatter 六字段白名单、`description` 必含"不适用于"、`metadata.stage` 六值枚举、正文 ≤500 行、正文四段固定 |
+| L3 机检与 CI | 靠工具而不是靠自觉 | 三道静态关 + 一道动态关，见下 |
+| L4 流程闸门 | 把单点规则串成不可跳步的链路 | `ai-coding-onboarding` 的 S1–S7 / G1–G7，产物与追溯链 |
+
+CI 每次提交跑四道关，任何一条规则都能在 CI 里被否定：
+
+1. **结构关**——`validate-skills.py`：目录命名、字段白名单、`description` 边界与长度、`stage` 枚举。
+2. **清单关**——`check-manifests.py`：`plugin.json` / `marketplace.json` 必填字段与版本一致，插件装出来的是同一份内容。
+3. **单文件关**——`build-agents-md.py` 由 21 个 Skill 生成 `AGENTS.md`，CI 比对生成物，忘跑直接红。
+4. **行为关**——`examples/spring-boot-k8s` 的 `mvn test`，12 个用例全绿，规则落到代码后的唯一动态证据。
+
+> 对齐不等于认证。对外表述统一用"参照""对齐""按……口径"，能举证的写成可复现命令，不写"符合标准"。
+
+完整判定条件、外部标准对照表、可验证特征与"做到行业基线还缺什么"的路线，见 [docs/standards.md](docs/standards.md)。
 
 ## 可运行示例
 
@@ -179,6 +204,7 @@ python scripts/build-agents-md.py
 | 通用提示词模板仓库 | 给一段话让模型表现更好 | 不同。提示词是一次性输入，本包是可被自动触发、可版本化、可被 CI 校验的文件 |
 | 单一角色的 Skill（只做 TDD、只做 review） | 某一个动作做得更好 | 本包是这类的组合，并且强调阶段之间的衔接（规格 → 任务 → 切片 → 验收） |
 | 纯规则 Skill | 告诉模型"该怎么做" | 本包的主体，只读 `SKILL.md` 即可生效，零依赖 |
+| 单点提示词 / 规则集 | 覆盖一两个动作 | 本包额外提供机检（三个校验脚本 + CI）、闸门编排（S1–S7）、可运行示例与双平台发布，规则能随版本演进而不腐化 |
 | 纯工具/脚本集合 | 给一段能跑的代码，不管流程埋在哪 | 不同。本包的两个脚本型 Skill 也是"规则先行"：`SKILL.md` 讲纪律与判定口径，脚本只负责把纪律执行到底，且带离线自测 |
 
 一句话：**别人给你工具，这套给你流程**。工具解决单点动作，需求确认、结果验证与测试环节仍需要流程串联，本包在各阶段把这些环节显式落地。
@@ -194,7 +220,7 @@ description: 做什么。当……时使用。不适用于……。   # ≤1024 
 license: MIT
 compatibility: Claude Code / Claude.ai / 通用 Agent Skills（SKILL.md）规范
 metadata:
-  stage: testing                # requirement | coding | testing | deploy | troubleshooting
+  stage: testing                # orchestration | requirement | coding | testing | deploy | troubleshooting
   version: 0.4.0
 ---
 ```
@@ -260,6 +286,7 @@ devpipeline-skills/
 │   ├── build-agents-md.py         # 由 .agents/skills 生成 AGENTS.md
 │   └── push-all.sh / .ps1         # 双平台推送
 ├── docs/
+│   ├── standards.md      # 规范基线：外部标准对照、硬约束、四道 CI 关、闸门与路线
 │   └── guide.md          # 使用指南：安装、各阶段用法、改造与 FAQ
 ├── assets/
 │   ├── pipeline.svg      # 五阶段流水线示意图（README 使用）

@@ -2,6 +2,8 @@
 
 这套 Skill 的价值来自"被真实项目验证过的规矩"，所以最受欢迎的贡献不是新名词，而是**你们团队踩过坑总结出的那一条纪律**。
 
+合并门槛只有一条判断：**这条规矩能不能被机检或复现**。能落到 `validate-skills.py` 的判定、能写成一条可跑的测试、能在示例项目里复现行为差异的，优先合并；只能靠"更优雅""更规范"论证的，先开 Issue 讨论。规范基线全文见 [docs/standards.md](docs/standards.md)。
+
 ## 提交前先跑校验
 
 ```bash
@@ -28,7 +30,7 @@ description: 做什么。当……时使用。不适用于……。   # ≤1024 
 license: MIT
 compatibility: Claude Code / Claude.ai / 通用 Agent Skills（SKILL.md）规范
 metadata:
-  stage: coding           # requirement | coding | testing | deploy | troubleshooting
+  stage: coding           # orchestration | requirement | coding | testing | deploy | troubleshooting
   version: 0.3.0
 ---
 ```
@@ -64,7 +66,8 @@ metadata:
 
 - [ ] `python scripts/validate-skills.py` 通过
 - [ ] 新增/修改的这条规则有真实项目依据
-- [ ] 改了阶段归属的话，同步更新 README 的阶段总览表
+- [ ] 改了阶段归属或新增 stage，同步更新 README 阶段总览表、本文件与 `docs/standards.md` 的枚举说明
+- [ ] 结构或门槛变化（新增校验项、改字段规则），同步更新 `docs/standards.md`，并确认 `python scripts/build-agents-md.py` 重新生成过 `AGENTS.md`
 - [ ] 带脚本的 Skill：`tests/selftest.py` 全绿，且新增脚本仍是零依赖
 - [ ] 带脚本的 Skill：没有把真实域名、库连接、账号口令提交进仓库（模板只留 `*.example.json`）
 - [ ] 在 `CHANGELOG.md` 的 `[Unreleased]` 里记一条
