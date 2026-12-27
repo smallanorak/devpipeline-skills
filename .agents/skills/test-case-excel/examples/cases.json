@@ -1,7 +1,7 @@
 {
  "_readme": "格式基准（唯一权威是 ../references/testcase-excel-standard.md，本文件只演示写法）。结构 = meta + cases[]。要点：1) 一条用例只验证一个点（原子性），混断言请拆；2) Description/Action/Result 逐行 `1. ` 编号（点后带空格）；3) Action/Result 每行必须编号，脚本会校验；4) 每条用例用 ac[] 映射验收点，meta.ac_list + include_matrix=true 时自动生成「覆盖矩阵」sheet 自证覆盖；5) priority 取值 高/中/低，判定标准见规范；6) 跨用例引用只写「同第N条」，不得自指；7) meta.requirement / fix_version 用户未提供就留空，禁止编造；8) 占位内容统一用【示例】前缀，替换时整条重写；9) Data 写「数据条件」不写环境：不写具体单号/cash_id/账号名/文件名/环境路径/造数步骤，账号写角色不写实体，故障构造方式留给执行阶段。",
  "meta": {
-  "requirement": "PPMS-10001",
+  "requirement": "REQ-10001",
   "requirement_name": "兑现单按国家差异化开票",
   "fix_version": "v1.28.0",
   "component": "政策管理",

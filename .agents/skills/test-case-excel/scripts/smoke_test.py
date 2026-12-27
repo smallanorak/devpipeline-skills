@@ -62,7 +62,7 @@ def build_multi(base):
 
 
 def main():
-    tmpdir = tempfile.mkdtemp(prefix="ppms_smoke_")
+    tmpdir = tempfile.mkdtemp(prefix="testcase_smoke_")
     try:
         base = json.load(open(CASES, encoding="utf-8"))
 
@@ -132,12 +132,12 @@ def main():
         code, log = run(p, o4)
         check("环境泄漏给 WARN 但不阻断", code == 0 and "WARN:" in log and os.path.isfile(o4), log[-300:])
 
-        # 3.6) 降级项：需求号非常规只 WARN；矩阵无 AC 时跳过
+        # 3.6) 需求号按原值写入；矩阵无 AC 时跳过
         spec = json.loads(json.dumps(base))
-        spec["meta"]["requirement"] = "PPMS-2026-001"
+        spec["meta"]["requirement"] = "REQ-2026-001"
         p = dump(spec, os.path.join(tmpdir, "reqwarn.json"))
         code, log = run(p, os.path.join(tmpdir, "reqwarn.xlsx"))
-        check("需求号非常规只 WARN 不阻断", code == 0 and "WARN:" in log, log[-300:])
+        check("需求号按原值写入不阻断", code == 0 and os.path.isfile(os.path.join(tmpdir, "reqwarn.xlsx")), log[-300:])
 
         spec = json.loads(json.dumps(base))
         spec["meta"]["ac_list"] = []
@@ -149,9 +149,9 @@ def main():
               log[-300:])
 
         # 3.7) 默认文件名规整（不落盘，仅测函数）
-        stem = g._safe_stem("PPMS-10001兑现/开票:改造")
-        check("默认文件名剔除非法字符", stem == "PPMS-10001兑现-开票-改造", stem)
-        long_stem = g._safe_stem("PPMS-10001" + "超长需求名" * 40)
+        stem = g._safe_stem("REQ-10001兑现/开票:改造")
+        check("默认文件名剔除非法字符", stem == "REQ-10001兑现-开票-改造", stem)
+        long_stem = g._safe_stem("REQ-10001" + "超长需求名" * 40)
         check("默认文件名限长", len(long_stem) <= 70, str(len(long_stem)))
 
         # 4) 异常场景：必须拦截且不落盘

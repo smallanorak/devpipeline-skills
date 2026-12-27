@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""回读校验已有 PPMS 标准测试用例 xlsx（不重新生成）。
+"""回读校验已有标准测试用例 xlsx（不重新生成）。
 
 用法:
     python verify_testcase_xlsx.py <xlsx路径> [cases.json]

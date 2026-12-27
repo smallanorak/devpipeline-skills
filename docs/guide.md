@@ -66,7 +66,7 @@ cp AGENTS.md /path/to/your/project/AGENTS.md
 python scripts/build-agents-md.py
 ```
 
-它会把 19 个 Skill 按「需求 → 编码 → 测试 → 部署 → 排障」合成单文件，`references/` 链接自动改写为仓库内路径。CI 会检查生成物与 `.agents/skills/` 是否一致，忘了重跑会直接红。
+它会把 20 个 Skill 按「需求 → 编码 → 测试 → 部署 → 排障」合成单文件，`references/` 链接自动改写为仓库内路径。CI 会检查生成物与 `.agents/skills/` 是否一致，忘了重跑会直接红。
 
 ## 3. 各阶段怎么用
 
@@ -74,7 +74,7 @@ python scripts/build-agents-md.py
 | --- | --- | --- | --- |
 | 需求分析 | `interview-clarify` | `spec-write` | `task-breakdown` |
 | 代码编码 | `doc-first` | `incremental-build`、`api-contract` | `code-review` |
-| 功能测试 | `tdd` | `functional-verify`、`case-ledger-sync` + `api-case-runner` | `security-check` |
+| 功能测试 | `tdd` | `functional-verify`、`test-case-excel`、`case-ledger-sync` + `api-case-runner` | `security-check` |
 | 运维部署 | `ci-cd` | `container-deploy`、`observability` | `git-workflow` |
 | 问题排查 | `systematic-debug` | `devops-troubleshoot` | `error-recovery` |
 
@@ -150,7 +150,7 @@ python scripts/build-agents-md.py    # 重新生成 AGENTS.md
 
 **和项目自带的 CLAUDE.md 冲突？** 项目级规则优先，Skill 提供的是通用方法论，冲突时以项目约定为准。
 
-**能不能用于非 Claude 的 Agent？** 支持 `SKILL.md` 约定的客户端可直接用；不支持时用仓库根的 `AGENTS.md`（见上面「不是 Claude Code」一节），它由脚本从 19 个 Skill 生成，内容一致。
+**能不能用于非 Claude 的 Agent？** 支持 `SKILL.md` 约定的客户端可直接用；不支持时用仓库根的 `AGENTS.md`（见上面「不是 Claude Code」一节），它由脚本从 20 个 Skill 生成，内容一致。
 
 ## 7. 双平台同步（GitHub + Gitee）
 

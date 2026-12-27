@@ -61,7 +61,7 @@
 | --- | --- | --- |
 | 需求分析 | `metadata.stage: requirement` | `interview-clarify` 需求澄清访谈、`spec-write` 规格说明书、`task-breakdown` 任务拆解 |
 | 代码编码 | `metadata.stage: coding` | `incremental-build` 增量切片实现、`doc-first` 文档先行核对、`api-contract` 接口契约设计、`code-review` 代码评审 |
-| 功能测试 | `metadata.stage: testing` | `tdd` 测试驱动开发、`functional-verify` 功能验收验证、`security-check` 发布前安全检查、`case-ledger-sync` 用例台账读写、`api-case-runner` 接口用例批量执行 |
+| 功能测试 | `metadata.stage: testing` | `tdd` 测试驱动开发、`functional-verify` 功能验收验证、`security-check` 发布前安全检查、`test-case-excel` 标准用例台账生成、`case-ledger-sync` 用例台账读写、`api-case-runner` 接口用例批量执行 |
 | 运维部署 | `metadata.stage: deploy` | `ci-cd` 持续集成交付、`container-deploy` 容器化与部署、`observability` 可观测性监控、`git-workflow` 版本控制规范 |
 | 问题排查 | `metadata.stage: troubleshooting` | `systematic-debug` 系统化根因排查、`devops-troubleshoot` 基础设施故障排查、`error-recovery` 错误恢复兜底 |
 
@@ -78,12 +78,13 @@ curl -OJ "http://localhost:8080/api/orders/export.csv?status=PAID"
 
 里面有规格文档（8 条验收标准）、任务清单（11 条）、可追溯的测试、Dockerfile、四份 K8s 清单和一份 CI 配置——想看这套 Skill 落到真实代码长什么样，看这个目录最直接。
 
-## 两个带脚本的 Skill（可选增强）
+## 三个带脚本的 Skill（可选增强）
 
-其余 17 个 Skill 是纯规则（只读 `SKILL.md` 就能照做），这两个额外带了可执行脚本，把"要求留下运行证据"变成能真的产出证据：
+其余 17 个 Skill 是纯规则（只读 `SKILL.md` 就能照做），这三个额外带了可执行脚本，把"要求留下运行证据"变成能真的产出证据：
 
 | Skill | 做什么 | 需要 |
 | --- | --- | --- |
+| `test-case-excel` | 把已确认需求生成 14 列标准用例台账（单 sheet「研发自测用例」，末列执行结果留空，可选覆盖矩阵），生成后回读校验全过才交付 | Python ≥ 3.9，纯标准库，不需要装 Excel |
 | `case-ledger-sync` | 读 Excel 用例台账（自动识别多 sheet、跳过封面与统计页）→ 按五态回写并整行着色，原子写 + 备份还原 + 行号漂移保护 | Python ≥ 3.9，纯标准库，不需要装 Excel |
 | `api-case-runner` | 扫 Spring 注解建路由索引 → 按用例文本自动匹配接口（不用人指定 URL）→ 批量执行与断言 → 输出 `results.json` | Python ≥ 3.9 + Node ≥ 18 |
 
@@ -199,7 +200,7 @@ metadata:
 
 正文四段：何时触发 → 流程/原则 → 禁止 → 验证。保持简短（≤500 行），细节放 `references/`。
 
-**带脚本的 Skill 额外约定**（目前只有 `case-ledger-sync`、`api-case-runner`）：
+**带脚本的 Skill 额外约定**（目前有 `test-case-excel`、`case-ledger-sync`、`api-case-runner`）：
 
 - 脚本放 `scripts/`，只用标准库或零依赖（Python 纯标准库、Node 无 npm 依赖），不许引入 `openpyxl` 这类要装的包；
 - 必须自带 `tests/selftest.py`，离线可跑（自己造夹具、自己起桩服务），不依赖真实环境与 Excel；
@@ -226,7 +227,7 @@ devpipeline-skills/
 │   ├── workflows/ci.yml  # 校验 Skill + 跑示例测试
 │   └── ISSUE_TEMPLATE/   # 新 Skill / 规则反馈模板
 ├── .agents/
-│   └── skills/           # Skill 唯一主源，19 个 Skill 一层平铺（不能嵌套）
+│   └── skills/           # Skill 唯一主源，20 个 Skill 一层平铺（不能嵌套）
 │       ├── interview-clarify/
 │       ├── spec-write/
 │       ├── code-review/
@@ -235,6 +236,10 @@ devpipeline-skills/
 │       │   └── references/owasp-spring.md     # OWASP Top 10 × Spring
 │       ├── observability/
 │       │   └── references/slo-alerting.md     # SLI/SLO 与告警分级
+│       ├── test-case-excel/                  # 带脚本：标准用例台账生成
+│       │   ├── scripts/gen_testcase_xlsx.py · verify_testcase_xlsx.py · smoke_test.py
+│       │   ├── references/testcase-excel-standard.md
+│       │   └── examples/cases.json · cases-multi-sheet.json · expected.xlsx
 │       ├── case-ledger-sync/                  # 带脚本：台账读写
 │       │   ├── scripts/read_cases.py · write_results.py
 │       │   ├── references/sheet-detection.md · writeback.md

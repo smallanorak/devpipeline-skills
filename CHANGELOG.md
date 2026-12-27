@@ -6,6 +6,7 @@
 
 ### 新增
 
+- `test-case-excel`：标准测试用例台账生成。14 列标准表头（单 sheet「研发自测用例」，末列执行结果留空），按验收点清单与分类设计用例，可选覆盖矩阵自证验收点全覆盖；生成走临时文件 → 回读校验 → 原子替换，内置两段校验；配 `scripts/smoke_test.py` 离线自测（与黄金样例逐格比对 + 异常场景拦截）
 - `case-ledger-sync`：Excel 用例台账读写。14 列标准台账解析、多 sheet 用例页自动判定（封面与统计页进 `infos` 跳过、空编号行不计入）、`--sheets`/`--rows`/`--priority`/`--requirement`/`--todo` 过滤、五态回写与整行着色、原子写 + `.bak` 还原、`id` 行号漂移保护（缺 `id` 整批拒绝）、sharedStrings 按内容去重、`mc:Ignorable`/`x14ac` 前缀保真；配 `tests/selftest.py` 离线自测（含故障注入与富特性断言）
 - `api-case-runner`：接口用例批量执行。扫 Spring `@*Mapping`/`@ApiOperation`/Javadoc 建路由索引，按用例文本自动匹配接口（不让用户人工指定 URL），自动带出 `@RequestParam`/`@RequestBody` 骨架、从预期结果列起草断言，批量执行输出 `results.jsonl`；含自动登录取 token、`--auth-from` 运行时占位注入、写操作默认拦截、响应字段抽取、`--log` 台账
 - `api-case-runner/assets/`：`plan.schema.json` 与 `results.schema.json`，后者是两个 Skill 的接缝契约

@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
-"""testcase-executor 自测：造夹具 → 读用例 → 回写 → 回读断言 → 故障注入。
+"""用例执行器自测：造夹具 → 读用例 → 回写 → 回读断言 → 故障注入。
 
 用法:
     python selftest.py [--skill-dir <技能包目录>]
 
-默认 skill-dir 为脚本同级目录的上一级（即 testcase-executor/）。
+默认 skill-dir 为脚本同级目录的上一级（即技能包根目录/）。
 覆盖：14 列解析、sheet/行过滤、--todo、子集状态着色、--force 不膨胀样式、
       写入失败时原文件不丢（P0 回归）。
 """

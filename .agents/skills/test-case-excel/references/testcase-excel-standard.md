@@ -1,4 +1,4 @@
-# 自测/标准测试用例 Excel 输出规范（PPMS 标准格式）
+# 自测/标准测试用例 Excel 输出规范（标准测试用例格式）
 
 本文件是**唯一权威规范**：列口径、用例分类与设计方法、质量要求、覆盖矩阵、校验口径全部以本文件为准。
 `SKILL.md` 只描述工作流；`examples/cases.json` 只演示写法；`scripts/` 负责生成与校验。三者与本文件冲突时，以本文件为准并修另外三处。
@@ -13,9 +13,9 @@
 
 ## 二、文件与 sheet 结构
 
-1. 落点：桌面 `PPMS-<需求号><需求名>-标准测试用例.xlsx`；需求号/需求名为空时自动省略对应段；文件名中的 `\ / : * ? " < > |` 一律替换为 `-`、整段限长 70 字符（改名时打印 NOTE），避免非法路径与超长路径；同名文件被 Excel 占用时另存 `-修正版`。写入采用「先写 .tmp → 回读校验 → 原子替换」，**校验不过绝不留下坏文件**，任何写入异常都会清掉 .tmp 并给出可读报错。
+1. 落点：桌面 `<需求号><需求名>-标准测试用例.xlsx`；需求号/需求名为空时自动省略对应段；文件名中的 `\ / : * ? " < > |` 一律替换为 `-`、整段限长 70 字符（改名时打印 NOTE），避免非法路径与超长路径；同名文件被 Excel 占用时另存 `-修正版`。写入采用「先写 .tmp → 回读校验 → 原子替换」，**校验不过绝不留下坏文件**，任何写入异常都会清掉 .tmp 并给出可读报错。
 2. **默认单 sheet**：sheet 名 `研发自测用例`（`meta.sheet_name` 可改），列结构固定 14 列，首行冻结。
-3. **多 sheet 必须手动指定**：只有 `meta.sheets` 存在时才出多 sheet，用于与历史 PPMS 交付形态对齐（每人一套「冒烟测试用例 / SIT测试用例」）。规则：
+3. **多 sheet 必须手动指定**：只有 `meta.sheets` 存在时才出多 sheet，用于与历史多 sheet 交付形态对齐（每人一套「冒烟测试用例 / SIT测试用例」）。规则：
    - 顶层 `cases` 不参与，用例写在各 sheet 的 `cases` 内；
    - 每个 sheet 可独立指定 `sheet_name` / `label` / `repo_path` / `assignee`，其余字段（requirement、fix_version、component）从 `meta` 继承；
    - 各 sheet **独立从 1 编号**，「同第N条」在各自 sheet 内解析；
@@ -39,7 +39,7 @@
 | Action | 操作步骤，逐行 `1. ` 编号；每步可被人在页面上复现 |
 | Data | **数据条件**（不是造数台账）：需要什么业务数据、什么状态、关键取值/数量级、对象间关系；例「一张 CN 待开票兑现单，2 行明细，第 2 行金额 0」。不写具体单号 / cash_id / 账号名 / 文件名 / 环境路径 / 造数步骤；账号写角色不写实体；引用其它用例数据写「同第N条」 |
 | Result | 预期结果，逐行 `1. ` 编号；每条可观测、可断言，不写「正常」「符合预期」这类空断言 |
-| Requirement | `PPMS-<数字>`；用户未提供时留空，禁止编造；非常规编号（如 `PPMS-2026-001`）按原值写入并给 WARN，不阻断 |
+| Requirement | 需求号（任务/需求编号）；用户未提供时留空，禁止编造；任意编号按原值写入，不做形状校验 |
 | Fix_version | `v<主>.<次>.<补>`；以用户告知为准，未提供留空 |
 | Assignee | 缺省留空待指派；指定时填账号（如 zhangsan1.ex） |
 | 执行结果 | **必须留空**，由执行人回填；脚本会校验非空即报错 |
@@ -151,7 +151,7 @@
 7. 用例间独立可执行，只共享数据条件不共享状态。
 8. 禁止：一条用例多验证点（除主流程）、断言不可观测、数据条件描述不出（不是"造不出来"）、口径过期、夹带环境准备。
 
-## 七、主业务场景覆盖检查表（PPMS 类 ERP 业务）
+## 七、主业务场景覆盖检查表（通用 ERP 业务）
 
 生成后逐项自检，命中即补用例；不涉及的在汇报里说明"不涉及"及原因：
 
@@ -177,7 +177,7 @@
    `python <技能目录>/scripts/gen_testcase_xlsx.py cases.json`
    （在技能根目录下执行用 `python scripts/gen_testcase_xlsx.py cases.json` 亦可；跨目录必须用绝对路径）。
 2. 纯标准库 `zipfile` 实现，不依赖 openpyxl/pandas，禁止手写 OOXML 之外另起炉灶。
-3. 写盘前校验（不过则不落盘）：spec 结构（`meta.sheets` 必须是对象数组、单 sheet 时 `cases` 必须是数组）、meta.component 必填、必填字段、Priority 取值、Action/Result 逐行编号、交叉引用范围与自指、单元格长度 ≤ 30000、非法控制字符、验收点映射与漏覆盖；非阻断项只给 WARN：**环境泄漏检查**（Data/Description 出现 DEV/UAT/测试环境/桩/stub/mock/日志开关/部署/服务器/造数 等字样时提示改写为数据条件）、Requirement 非 `PPMS-<数字>` 形状、`include_matrix` 开启但验收点清单（`ac_list`）为空（此时不生成覆盖矩阵）。
+3. 写盘前校验（不过则不落盘）：spec 结构（`meta.sheets` 必须是对象数组、单 sheet 时 `cases` 必须是数组）、meta.component 必填、必填字段、Priority 取值、Action/Result 逐行编号、交叉引用范围与自指、单元格长度 ≤ 30000、非法控制字符、验收点映射与漏覆盖；非阻断项只给 WARN：**环境泄漏检查**（Data/Description 出现 DEV/UAT/测试环境/桩/stub/mock/日志开关/部署/服务器/造数 等字样时提示改写为数据条件）、`include_matrix` 开启但验收点清单（`ac_list`）为空（此时不生成覆盖矩阵）。
 4. 写盘后回读校验（不过则丢弃临时文件、目标文件不动）：zip 完整、XML 良构、sheet 名、表头 14 列、行数、必填列（需求号/版本留空时豁免）、TestRepoPath/Label/Component/Fix_version/Requirement/Priority 取值、执行结果列必须为空、Assignee 与 meta 一致、编号格式、交叉引用、覆盖矩阵完整性。
 5. 独立复查：`python scripts/verify_testcase_xlsx.py <xlsx> [cases.json]`。
 6. 改动脚本后跑 `python scripts/smoke_test.py`（含与 `examples/expected.xlsx` 逐格比对 + 5 个异常场景拦截）。

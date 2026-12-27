@@ -1,9 +1,14 @@
 ---
-name: ppms-testcase-excel
-description: 按 PPMS 标准格式生成自测用例/标准测试用例 Excel（单 sheet「研发自测用例」，14 列标准表头，末列「执行结果」留空；可选「覆盖矩阵」sheet 自证验收点全覆盖）。当用户说「生成对应的自测用例」「生成自测用例」「输出标准测试用例」「整理 <需求号> 的标准测试用例」，或要求按 PPMS 标准格式出测试用例 Excel 时使用。前提：需求已确认无误——PRD 已梳理完成即可启动；技术方案如有则一并参考，无技术方案或仅对话上下文 PRD 亦可生成。
+name: test-case-excel
+description: 标准测试用例 Excel 生成。当需要把已确认的需求整理成自测/标准测试用例台账（单 sheet「研发自测用例」、14 列标准表头、末列「执行结果」留空，可选「覆盖矩阵」sheet 自证验收点全覆盖）时使用：按验收点清单与分类设计用例，生成后回读校验全过才交付。不适用于用例接口级执行与结果回填（走 api-case-runner、case-ledger-sync）、PRD 与验收点尚未确认时的用例编写、缺陷单流转。
+license: MIT
+compatibility: Claude Code / Claude.ai / 通用 Agent Skills（SKILL.md）规范；脚本需 Python ≥ 3.9，纯标准库无第三方依赖，不需要装 Excel
+metadata:
+  stage: testing
+  version: 2.1.0
 ---
 
-# PPMS 标准测试用例 Excel 生成技能
+# 标准测试用例 Excel 生成技能
 
 **格式与方法的唯一权威是 `references/testcase-excel-standard.md`**，本文件只规定触发前提与工作流；写法看 `examples/cases.json`；生成与校验交给 `scripts/`。
 
@@ -17,9 +22,9 @@ description: 按 PPMS 标准格式生成自测用例/标准测试用例 Excel（
 
 ### 第一步 收集输入
 
-需要：需求号（PPMS-xxxxx）、需求名、Fix_version、所属模块（Component）、Assignee（未指定留空）、PRD/技术方案文档路径、**本次需求涉及的上下游模块**（用于界定跨模块链路范围）。
+需要：需求号（任务/需求编号）、需求名、Fix_version、所属模块（Component）、Assignee（未指定留空）、PRD/技术方案文档路径、**本次需求涉及的上下游模块**（用于界定跨模块链路范围）。
 **缺失项先追问一次；需求号/版本用户明确不提供时留空生成，不得编造**；其余信息以用户告知为准，禁止沿用示例模板中的值。
-输出形态：**默认单 sheet**。仅当用户明确要求与历史 PPMS 文件同构（冒烟/SIT 多 sheet）时，才手动指定 `meta.sheets`（每项含 `sheet_name` / `label` / `cases`，可选 `repo_path` / `assignee`），不要改脚本、不要默认出多 sheet。
+输出形态：**默认单 sheet**。仅当用户明确要求与历史交付文件同构（冒烟/SIT 多 sheet）时，才手动指定 `meta.sheets`（每项含 `sheet_name` / `label` / `cases`，可选 `repo_path` / `assignee`），不要改脚本、不要默认出多 sheet。
 
 ### 第二步 口径与验收点确认
 
@@ -58,12 +63,12 @@ description: 按 PPMS 标准格式生成自测用例/标准测试用例 Excel（
 1. 用例写入 `cases.json`（结构见 `examples/cases.json`；多 sheet 见 `examples/cases-multi-sheet.json`）：
    - 单 sheet（默认）：`meta` 填 requirement / requirement_name / fix_version / component / sheet_name / label / repo_path / assignee / ac_list / include_matrix，`cases[]` 每项含 summary/priority/description/action/data/result/ac。
    - 多 sheet（手动指定）：`meta.sheets = [{sheet_name, label, repo_path?, assignee?, cases:[...]}]`，顶层 `cases` 不参与，各 sheet 独立从 1 编号，不生成覆盖矩阵。
-   - `meta.output` 留空即落本机桌面 `PPMS-<需求号><需求名>-标准测试用例.xlsx`（文件名非法字符自动换 `-`、限长 70 字，改名会打印 NOTE），勿写死他人桌面路径。
+   - `meta.output` 留空即落本机桌面 `<需求号><需求名>-标准测试用例.xlsx`（文件名非法字符自动换 `-`、限长 70 字，改名会打印 NOTE），勿写死他人桌面路径。
 2. 执行（**在技能根目录下**，或任意目录用绝对路径）：
    `python scripts/gen_testcase_xlsx.py cases.json`
    跨目录：`python "<技能目录>/scripts/gen_testcase_xlsx.py" "<cases.json 绝对路径>"`
 3. 脚本内置两段校验：写盘前（spec 结构/ meta /字段/取值/编号/自指/单元格长度/非法字符/验收点覆盖）不过则不落盘；写盘后（zip/XML/sheet/表头/行数/取值域/执行结果留空/矩阵完整）不过则丢弃临时文件、不覆盖目标。
-   - 只 WARN 不阻断的三项：**环境泄漏**（Data/Description 出现 DEV、UAT、测试环境、桩、stub、mock、日志开关、部署、服务器 等词，提醒改写为数据条件，确认需要可保留）、**需求号非 `PPMS-<数字>` 形状**（按原值写入）、**开启矩阵但 `ac_list` 为空**（跳过矩阵）。
+   - 只 WARN 不阻断的两项：**环境泄漏**（Data/Description 出现 DEV、UAT、测试环境、桩、stub、mock、日志开关、部署、服务器 等词，提醒改写为数据条件，确认需要可保留）、**开启矩阵但 `ac_list` 为空**（跳过矩阵）。
 4. **校验全部通过才算交付**；失败按报错改 `cases.json` 重跑，不得跳过、不得手改 xlsx。
 5. 需要复查既有文件：`python scripts/verify_testcase_xlsx.py <xlsx> [cases.json]`；改动脚本后跑 `python scripts/smoke_test.py` 回归。
 

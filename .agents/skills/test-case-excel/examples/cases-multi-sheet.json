@@ -1,7 +1,7 @@
 {
- "_readme": "多 sheet 示例（默认仍走单 sheet；只有 meta.sheets 存在时才出多 sheet，必须手动指定）。用途：需要与历史 PPMS 交付形态（每人一套 冒烟测试用例 / SIT测试用例）对齐时，把用例拆到多个 sheet，各自指定 sheet_name / label / repo_path。要点：1) 多 sheet 模式下顶层 cases 不参与，用例写在各 sheet 的 cases 内；2) 各 sheet 独立从 1 编号，「同第N条」在各自 sheet 内解析；3) 覆盖矩阵与 AC 映射仅用于单 sheet，多 sheet 不生成；4) requirement / fix_version / component / assignee 从 meta 继承，sheet 内可覆盖 assignee、repo_path；5) Data 同样只写数据条件，不写环境与造数方式。",
+ "_readme": "多 sheet 示例（默认仍走单 sheet；只有 meta.sheets 存在时才出多 sheet，必须手动指定）。用途：需要与历史多 sheet 交付形态（每人一套 冒烟测试用例 / SIT测试用例）对齐时，把用例拆到多个 sheet，各自指定 sheet_name / label / repo_path。要点：1) 多 sheet 模式下顶层 cases 不参与，用例写在各 sheet 的 cases 内；2) 各 sheet 独立从 1 编号，「同第N条」在各自 sheet 内解析；3) 覆盖矩阵与 AC 映射仅用于单 sheet，多 sheet 不生成；4) requirement / fix_version / component / assignee 从 meta 继承，sheet 内可覆盖 assignee、repo_path；5) Data 同样只写数据条件，不写环境与造数方式。",
  "meta": {
-  "requirement": "PPMS-10001",
+  "requirement": "REQ-10001",
   "requirement_name": "兑现单按国家差异化开票",
   "fix_version": "v1.28.0",
   "component": "政策管理",

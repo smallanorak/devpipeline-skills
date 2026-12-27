@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""PPMS 标准测试用例 Excel 生成器（纯标准库 zipfile，无需 openpyxl/pandas）。
+"""标准测试用例 Excel 生成器（纯标准库 zipfile，无需 openpyxl/pandas）。
 
 用法（在技能根目录或任意目录，用绝对路径调用均可）:
     python <技能目录>/scripts/gen_testcase_xlsx.py <cases.json> [输出.xlsx]
@@ -7,8 +7,8 @@
 cases.json 结构（完整示例见 ../examples/cases.json，多 sheet 示例见 ../examples/cases-multi-sheet.json）:
 
   单 sheet（默认形态）:
-    meta.output           输出路径（缺省: <桌面>/PPMS-<需求号><需求名>-标准测试用例.xlsx）
-    meta.requirement      需求号（可空，如 PPMS-10001；不提供时留空，不编造）
+    meta.output           输出路径（缺省: <桌面>/<需求号><需求名>-标准测试用例.xlsx）
+    meta.requirement      需求号（可空，如 REQ-10001；不提供时留空，不编造）
     meta.requirement_name 需求名（可空）
     meta.fix_version      版本（可空；以用户告知为准，不提供时留空）
     meta.component        所属模块（必填）
@@ -20,7 +20,7 @@ cases.json 结构（完整示例见 ../examples/cases.json，多 sheet 示例见
     meta.include_matrix   true 时追加「覆盖矩阵」sheet（缺省 false）
     cases                 用例数组，字段: summary/priority/description/action/data/result/ac[]
 
-  多 sheet（必须手动指定；仅用于对齐历史 PPMS 多 sheet 交付形态）:
+  多 sheet（必须手动指定；仅用于对齐历史多 sheet 交付形态）:
     meta.sheets = [
       {"sheet_name": "...", "label": "...", "repo_path": "...", "assignee": "...",
        "cases": [ ...同单 sheet 的用例对象... ]},
@@ -281,7 +281,7 @@ def workbook_rels(sheet_count):
 
 def doc_props(spec_meta):
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    title = sanitize(" ".join(p for p in (spec_meta.get("requirement"), spec_meta.get("requirement_name")) if p)) or "PPMS 测试用例"
+    title = sanitize(" ".join(p for p in (spec_meta.get("requirement"), spec_meta.get("requirement_name")) if p)) or "测试用例"
     core = (
         '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
         '<cp:coreProperties '
@@ -289,8 +289,8 @@ def doc_props(spec_meta):
         'xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" '
         'xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">'
         f'<dc:title>{escape(title)}</dc:title>'
-        '<dc:creator>ppms-testcase-excel</dc:creator>'
-        '<cp:lastModifiedBy>ppms-testcase-excel</cp:lastModifiedBy>'
+        '<dc:creator>test-case-excel</dc:creator>'
+        '<cp:lastModifiedBy>test-case-excel</cp:lastModifiedBy>'
         f'<dcterms:created xsi:type="dcterms:W3CDTF">{now}</dcterms:created>'
         f'<dcterms:modified xsi:type="dcterms:W3CDTF">{now}</dcterms:modified>'
         '</cp:coreProperties>'
@@ -298,7 +298,7 @@ def doc_props(spec_meta):
     app = (
         '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
         '<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties">'
-        '<Application>ppms-testcase-excel</Application>'
+        '<Application>test-case-excel</Application>'
         f'<Company>{escape(sanitize(spec_meta.get("component") or ""))}</Company>'
         '</Properties>'
     )
@@ -464,13 +464,6 @@ def lint_spec(spec):
         sheets, _notes = normalize_sheets(spec)
     except SpecShapeError:
         return warnings
-
-    req = str(meta.get("requirement") or "").strip()
-    if req and not re.fullmatch(r"PPMS-\d+", req):
-        warnings.append(
-            f"meta.requirement 不是 PPMS-<数字> 形状（{req!r}）：确认无误可忽略，"
-            "脚本按原值写入 Requirement 列"
-        )
 
     if meta.get("include_matrix") and len(sheets) == 1 and not (meta.get("ac_list") or []):
         warnings.append("include_matrix 已开启但 meta.ac_list 为空：不会生成「覆盖矩阵」sheet")
@@ -700,12 +693,12 @@ def _resolve_output(meta, argv):
         desktop = os.path.expanduser("~")
     raw = "".join(p for p in (meta.get("requirement") or "", meta.get("requirement_name") or "") if p)
     if raw:
-        stem = str(raw) if str(raw).upper().startswith("PPMS-") else "PPMS-" + str(raw)
-        safe = _safe_stem(stem) or "PPMS"
+        stem = str(raw)
+        safe = _safe_stem(stem) or "测试用例"
         if safe != stem:
             print(f"NOTE: 文件名含非法字符或过长，已规整为 {safe!r}")
     else:
-        safe = "PPMS"
+        safe = "测试用例"
     return os.path.join(desktop, safe + "-标准测试用例.xlsx")
 
 

@@ -27,6 +27,7 @@ jobs:
         run: |
           python .agents/skills/case-ledger-sync/tests/selftest.py
           python .agents/skills/api-case-runner/tests/selftest.py
+          python .agents/skills/test-case-excel/scripts/smoke_test.py
 
   example:
     name: 示例项目测试

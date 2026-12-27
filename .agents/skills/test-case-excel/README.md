@@ -1,19 +1,19 @@
-# PPMS 自测用例生成技能包 · 使用说明
+# 标准测试用例生成技能包 · 使用说明
 
-一句话：装好后在 AI 助手里说「**生成对应的自测用例**」，按 PPMS 标准格式（单 sheet「研发自测用例」、14 列，末列执行结果留空）生成到桌面；开启覆盖矩阵时额外产出「覆盖矩阵」sheet，自证每个验收点都被覆盖。
+一句话：装好后在 AI 助手里说「**生成对应的自测用例**」，按标准测试用例格式（单 sheet「研发自测用例」、14 列，末列执行结果留空）生成到桌面；开启覆盖矩阵时额外产出「覆盖矩阵」sheet，自证每个验收点都被覆盖。
 
 ## 一、安装（一次性）
 
 前提：本机有 Python 3（生成器只用标准库，`python --version` 能出 3.x 即可）。
 
-把 `ppms-testcase-excel` 整个文件夹（**文件夹名不要改**）拷到对应技能目录：
+把 `test-case-excel` 整个文件夹（**文件夹名不要改**）拷到对应技能目录：
 
 | 宿主 | 位置 |
 |---|---|
-| Qoder | `<工作区>\.qoder\skills\ppms-testcase-excel\` |
-| Kiro | `<项目>\.kiro\skills\ppms-testcase-excel\`（用几个项目拷几份） |
-| 豆包（Doubao Work） | `C:\Users\<你>\Doubao\skills\ppms-testcase-excel\` |
-| Claude Code / 通用 | `<项目>\.claude\skills\ppms-testcase-excel\` |
+| Qoder | `<工作区>\.qoder\skills\test-case-excel\` |
+| Kiro | `<项目>\.kiro\skills\test-case-excel\`（用几个项目拷几份） |
+| 豆包（Doubao Work） | `C:\Users\<你>\Doubao\skills\test-case-excel\` |
+| Claude Code / 通用 | `<项目>\.claude\skills\test-case-excel\` |
 
 拷完重启助手或新开会话即生效。安装后建议跑一次自检：
 
@@ -27,17 +27,17 @@ python <技能目录>/scripts/smoke_test.py
 1. 输入「**生成对应的自测用例**」。
 2. 按提问提供：需求号、需求名、版本、模块、PRD/技术方案路径（无文档直接在对话里说口径即可）。需求号/版本没定可先留空。
 3. AI 会先给**验收点清单（验收点 = Acceptance Criteria，即需求验收标准；编号 `AC-01` 起递增，`AC` 只是编号前缀）+ 本次不测的维度及原因**，确认后按分类设计用例（主流程/规则/校验/边界/状态/权限/集成/一致性/非功能/隔离/回归），条数按需求实际规模定，不凑比例。
-4. 生成到桌面：`PPMS-<需求号><需求名>-标准测试用例.xlsx`，脚本自动跑两段校验，全过才交付。
+4. 生成到桌面：`<需求号><需求名>-标准测试用例.xlsx`，脚本自动跑两段校验，全过才交付。
 
 **默认单 sheet。** 验收点编号用技能自带的 `AC-01` 起递增（`AC` 仅作编号前缀，Excel 里列头显示「验收点编号」，矩阵首行还带一条术语说明；团队暂无既有编号体系，将来启用正式体系只换 id 取值，不动结构）。
 
 ### 需要多 sheet 时（必须手动指定）
 
-只有对齐历史 PPMS 交付形态（每人一套 冒烟测试用例 / SIT测试用例）才用，默认不会产出。写法见 `examples/cases-multi-sheet.json`：
+只有对齐历史多 sheet 交付形态（每人一套 冒烟测试用例 / SIT测试用例）才用，默认不会产出。写法见 `examples/cases-multi-sheet.json`：
 
 ```json
 "meta": {
-  "requirement": "PPMS-10001",
+  "requirement": "REQ-10001",
   "component": "政策管理",
   "sheets": [
     {"sheet_name": "v1.28.0冒烟测试用例（张三）", "label": "冒烟测试", "cases": [ ... ]},
@@ -77,7 +77,7 @@ python <技能目录>/scripts/smoke_test.py
 
 - 默认文件名规整：需求名/需求号里的 `\ / : * ? " < > |` 替换为 `-`、整段限长 70 字符，改名时打印 NOTE；修掉「需求名含冒号 → `os.replace` 抛 WinError 87 并外泄 Python 栈」「含斜杠 → 报误导性『输出目录不存在』」
 - 写入与替换补捕 `OSError`：路径非法/磁盘不可写时给可读报错并清掉 `.tmp`，不再出现 traceback
-- 需求号非 `PPMS-<数字>` 形状由硬失败降级为 WARN（`PPMS-2026-001` 这类编号不再被拒），Requirement 列按原值写入
+- 需求号不再做形状校验，任意编号按原值写入 Requirement 列，不被编号格式拦截
 - `include_matrix` 开启但 `ac_list` 为空：WARN 并跳过，不再静默产出 0 行空矩阵 sheet
 - spec 结构提前拦截：`meta.sheets` 非数组（此前会 traceback）、单 sheet 下 `cases` 非数组，均给出中文报错不落盘
 - 自检项 19 → 24（新增文件名规整 2 项、需求号 WARN、空验收点清单跳过矩阵、sheets 类型异常场景）
@@ -108,7 +108,7 @@ python <技能目录>/scripts/smoke_test.py
 - 新增验收点映射与可选「覆盖矩阵」sheet（自证覆盖）
 - 新增 `scripts/smoke_test.py` 自检 + `examples/expected.xlsx` 黄金样例
 - 规范重写：废止「正/反/边界」三分与 4:3:3 比例，改为按验证目标分类 + 按设计方法取数；判定表要求化简；边界值系统化；补优先级判定标准与主业务覆盖检查表
-- `sheet_name` / `label` / `repo_path` 可配置，用于对齐历史 PPMS 多 sheet 文件结构
+- `sheet_name` / `label` / `repo_path` 可配置，用于对齐历史多 sheet 文件结构
 - 补 docProps、修正 sheet `dimension` 范围、示例用例全部原子化并统一 `1. ` 编号
 
 **v1.0** 初版：单 sheet 14 列、自动回读校验、桌面落点。

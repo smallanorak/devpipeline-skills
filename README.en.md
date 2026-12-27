@@ -55,13 +55,13 @@ Same request — "add CSV export for orders" — with and without these skills:
 | --- | --- |
 | Requirement | `interview-clarify`, `spec-write`, `task-breakdown` |
 | Coding | `incremental-build`, `doc-first`, `api-contract`, `code-review` |
-| Testing | `tdd`, `functional-verify`, `security-check`, `case-ledger-sync`, `api-case-runner` |
+| Testing | `tdd`, `functional-verify`, `security-check`, `test-case-excel`, `case-ledger-sync`, `api-case-runner` |
 | Deploy | `ci-cd`, `container-deploy`, `observability`, `git-workflow` |
 | Troubleshooting | `systematic-debug`, `devops-troubleshoot`, `error-recovery` |
 
 Three skills ship with reference material (`references/`): a P0/P1/P2 review checklist, an OWASP Top 10 mapping for Spring, and an SLI/SLO + alerting guide.
 
-Two skills ship with runnable scripts (`scripts/`, `tests/`): `case-ledger-sync` reads a multi-sheet Excel test-case ledger and writes results back with five-state colouring; `api-case-runner` builds a route index from Spring annotations, matches each case to an endpoint automatically, executes the batch and emits machine-checkable results. Scripts need Python ≥ 3.9 (stdlib only) and Node ≥ 18; the rules work without them, the scripts just make the evidence reproducible.
+Three skills ship with runnable scripts (`scripts/`, `tests/`): `test-case-excel` generates the 14-column standard case workbook from a confirmed requirement; `case-ledger-sync` reads a multi-sheet Excel test-case ledger and writes results back with five-state colouring; `api-case-runner` builds a route index from Spring annotations, matches each case to an endpoint automatically, executes the batch and emits machine-checkable results. Scripts need Python ≥ 3.9 (stdlib only) and Node ≥ 18; the rules work without them, the scripts just make the evidence reproducible.
 
 ## Runnable example
 
