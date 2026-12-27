@@ -26,6 +26,7 @@ All skills have a single source: **`.agents/skills/`**. `tools/sync-skills.ps1` 
 - [The problem](#the-problem)
 - [The 21 Skills](#the-21-skills)
 - [Standards and quality gates](#standards-and-quality-gates)
+- [Use it as a GitHub Action](#use-it-as-a-github-action)
 - [Runnable example](#runnable-example)
 - [Install](#install)
 - [How this differs from other skill repos](#how-this-differs-from-other-skill-repos)
@@ -79,6 +80,22 @@ Every rule here is machine-checkable, not just prose. Four layers, and dropping 
 CI runs four gates on every push: structure, plugin manifests, single-file `AGENTS.md` parity, and 12 tests in the runnable example. If a rule cannot be falsified by CI, it does not belong in the repo.
 
 Alignment is not certification — the wording is deliberately "references" / "aligned with". Full criteria and the roadmap: [docs/standards.md](docs/standards.md).
+
+## Use it as a GitHub Action
+
+The root [`action.yml`](action.yml) packages the three static gates as a composite action. Any repo that keeps skills under `.agents/skills/<name>/SKILL.md` can reference it directly — standard library Python only, nothing to install:
+
+```yaml
+- uses: actions/checkout@v4
+- uses: smallanorak/devpipeline-skills@main
+  id: skills
+  with:
+    path: .                       # default: repo root
+    skills-dir: .agents/skills    # default: as shown
+- run: echo "checked ${{ steps.skills.outputs.skills }} skills"
+```
+
+Each gate can be turned off individually (`manifests: "false"`, `agents-md: "false"`). Copy-ready template: [`examples/github-action/skills-check.yml`](examples/github-action/skills-check.yml). This repo's own CI has an `action-self-test` job that runs the action via `uses: ./`.
 
 ## Runnable example
 

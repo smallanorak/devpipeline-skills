@@ -1,10 +1,23 @@
 #!/usr/bin/env python3
-"""校验 .claude-plugin 下的 marketplace.json 与 plugin.json 必填字段。"""
+"""校验 .claude-plugin 下的 marketplace.json 与 plugin.json 必填字段。
+
+用法：python scripts/check-manifests.py [--root <仓库根>]
+"""
 import json
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+
+def resolve_root(argv):
+    for i, a in enumerate(argv):
+        if a == "--root" and i + 1 < len(argv):
+            return Path(argv[i + 1]).resolve()
+        if a.startswith("--root="):
+            return Path(a.split("=", 1)[1]).resolve()
+    return Path(__file__).resolve().parents[1]
+
+
+ROOT = resolve_root(sys.argv[1:])
 PLUGIN_DIR = ROOT / ".claude-plugin"
 
 REQUIRED_PLUGIN = ["name", "version", "description"]

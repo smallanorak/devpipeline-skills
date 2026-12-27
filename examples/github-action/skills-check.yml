@@ -1,0 +1,38 @@
+# 在任意仓库里复用 devpipeline-skills 的校验关
+#
+# 把本文件复制到自己仓库的 .github/workflows/skills-check.yml，
+# 前提是仓库里按 .agents/skills/<name>/SKILL.md 组织技能（可从本仓库拷贝目录结构）。
+# 依赖：仅 Python 3.10+ 标准库，无需安装任何包。
+
+name: Skills Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  skills:
+    name: Skill 结构与清单校验
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # 全量校验：SKILL.md 结构 + .claude-plugin 清单 + AGENTS.md 一致性
+      - uses: smallanorak/devpipeline-skills@main
+        id: skills
+        with:
+          path: .
+          skills-dir: .agents/skills
+
+      - name: 汇总
+        run: echo "共校验 ${{ steps.skills.outputs.skills }} 个 Skill，全部通过"
+
+      # 只想卡结构、不要求维护插件清单时，关掉后两项：
+      #
+      #   with:
+      #     manifests: "false"
+      #     agents-md: "false"

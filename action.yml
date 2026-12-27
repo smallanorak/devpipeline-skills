@@ -1,0 +1,54 @@
+name: Agent Skills Check
+description: 校验 Agent Skills 的 SKILL.md 结构与命名、.claude-plugin 清单字段、AGENTS.md 与技能目录一致性。无第三方依赖，纯 Python 标准库。
+author: smallanorak
+
+branding:
+  icon: check-circle
+  color: blue
+
+inputs:
+  path:
+    description: 仓库根目录（其下应有 .agents/skills 与 .claude-plugin）
+    required: false
+    default: "."
+  skills-dir:
+    description: Skill 主源目录，相对 path
+    required: false
+    default: ".agents/skills"
+  manifests:
+    description: 是否校验 .claude-plugin/plugin.json 与 marketplace.json（true/false）
+    required: false
+    default: "true"
+  agents-md:
+    description: 是否校验 AGENTS.md 与技能目录一致（true/false）
+    required: false
+    default: "true"
+
+outputs:
+  skills:
+    description: 参与校验的 Skill 目录数
+    value: ${{ steps.validate.outputs.count }}
+
+runs:
+  using: composite
+  steps:
+    - name: 校验 SKILL.md（结构 / frontmatter / 命名 / 正文规模）
+      id: validate
+      shell: bash
+      working-directory: ${{ github.workspace }}/${{ inputs.path }}
+      run: |
+        set -o pipefail
+        out=$(python "${{ github.action_path }}/scripts/validate-skills.py" "${{ inputs.skills-dir }}" 2>&1)
+        printf '%s\n' "$out"
+        count=$(printf '%s\n' "$out" | grep -oE '检查 [0-9]+ 个 Skill' | grep -oE '[0-9]+' | tail -n1)
+        echo "count=${count:-0}" >> "$GITHUB_OUTPUT"
+
+    - name: 校验插件清单
+      if: inputs.manifests == 'true'
+      shell: bash
+      run: python "${{ github.action_path }}/scripts/check-manifests.py" --root "${{ github.workspace }}/${{ inputs.path }}"
+
+    - name: 校验 AGENTS.md 与技能目录一致
+      if: inputs.agents-md == 'true'
+      shell: bash
+      run: python "${{ github.action_path }}/scripts/build-agents-md.py" --root "${{ github.workspace }}/${{ inputs.path }}" --check

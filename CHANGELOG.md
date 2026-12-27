@@ -12,6 +12,9 @@
 - `api-case-runner`：接口用例批量执行。扫 Spring `@*Mapping`/`@ApiOperation`/Javadoc 建路由索引，按用例文本自动匹配接口（不让用户人工指定 URL），自动带出 `@RequestParam`/`@RequestBody` 骨架、从预期结果列起草断言，批量执行输出 `results.jsonl`；含自动登录取 token、`--auth-from` 运行时占位注入、写操作默认拦截、响应字段抽取、`--log` 台账
 - `api-case-runner/assets/`：`plan.schema.json` 与 `results.schema.json`，后者是两个 Skill 的接缝契约
 - `tools/sync-skills.ps1`：把 Skill 主源 `.agents/skills` 链接给 `.claude/skills`、`.cursor/skills`，支持 `-Status` 与 `-Remove`；Windows 用目录联接（无需管理员），Linux/macOS 用符号链接
+- `action.yml`：composite GitHub Action，把三道静态校验关（`SKILL.md` 结构 / 插件清单 / `AGENTS.md` 一致性）打包，外部仓库可 `uses: smallanorak/devpipeline-skills@main` 直接引用；输入 `path`、`skills-dir`、`manifests`、`agents-md`，输出 `skills`（校验数量）；纯 Python 标准库，不装包。CI 新增 `action-self-test` job 以 `uses: ./` 自测
+- `examples/github-action/skills-check.yml`：外部仓库复用校验关的可复制 workflow 模板
+- `scripts/build-agensi.py` 与 `scripts/agensi/SKILL.md`：Agensi 上架包构建脚本与根 `SKILL.md` 模板入库，产物（`dist/`）仍不入版本库；构建可复现，自动纳入全部 21 个 Skill、三个工具链与 README
 
 ### 变更
 
@@ -21,6 +24,8 @@
 - 版本号升至 0.5.0（插件清单、marketplace 与两个新 Skill 的 frontmatter 同步）
 - CI 增加 Node 运行时与两个脚本型 Skill 的自测步骤
 - 明确"带脚本的 Skill"约定：脚本零依赖、必须自带离线自测、凭据只走 `config/env.local.json`
+- `check-manifests.py` 支持 `--root <仓库根>`；`build-agents-md.py` 支持 `--root` 与 `--check`（只比对不写，不一致返回 1）。默认行为不变，现有 CI 命令无需改动
+- `AGENTS.md` 生成导语改为六段口径（流程编排为入口 + 五类阶段），重新生成
 
 ### 文档
 

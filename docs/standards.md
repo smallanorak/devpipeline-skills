@@ -120,6 +120,7 @@ cd examples/spring-boot-k8s && mvn test   # 12 个用例全绿，规则落到代
 | 跨客户端 | `.agents/skills` 单一主源，`.claude/skills` / `.cursor/skills` 链接复用；`AGENTS.md` 覆盖其余 |
 | 双语 | `README.md` / `README.en.md` 同步维护，Skill 正文中文、字段英文 |
 | 双平台 | GitHub 与 Gitee 同源双推，`scripts/push-all.*` 一条命令 |
+| 可复用 | 仓库根 `action.yml` 可被外部仓库 `uses: smallanorak/devpipeline-skills@main`，四个输入可开关；模板见 `examples/github-action/skills-check.yml` |
 | 可回归 | 三个带脚本 Skill 各有 `tests/selftest.py`，CI 与本地同一套 |
 
 ## 七、差距与路线（做到"行业标杆"还缺什么）
@@ -128,7 +129,7 @@ cd examples/spring-boot-k8s && mvn test   # 12 个用例全绿，规则落到代
 
 | 优先 | 事项 | 判定标准 |
 | --- | --- | --- |
-| P0 | 把三个校验脚本打成可复用 GitHub Action，别人能 `uses:` 到自己的 Skill 仓库 | 外部仓库接入后 CI 能拦住结构错误 |
+| P0 ✅ | 三个校验关已封装为 composite Action：`action.yml` 提供 `path` / `skills-dir` / `manifests` / `agents-md` 四个输入与 `skills` 输出，本仓 CI 以 `uses: ./` 自测 | 本仓自测通过；外部仓库接入后 CI 能拦住结构错误——**待首个外部仓库接入验证** |
 | P0 | 补 2–3 个跨栈示例（Node / Python / 前端），不让"Java + K8s"成为唯一证据 | 每个示例都能 `npm test` / `pytest` 全绿 |
 | P1 | 英文 Skill 正文（至少 `SKILL.md` 的 description 与四段标题），打开国际贡献入口 | 英文 README 与实际内容一致，无"中文-only"断点 |
 | P1 | 版本节奏固定（月度小版本、季度大版本），Release 附变更摘要与迁移说明 | 连续 3 个版本不跳票 |

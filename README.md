@@ -30,6 +30,7 @@
 - [这套包解决什么问题](#这套包解决什么问题)
 - [阶段总览](#阶段总览)
 - [规范与质量基线](#规范与质量基线)
+- [当作 GitHub Action 用](#当作-github-action-用)
 - [可运行示例](#可运行示例)
 - [安装](#安装)
 - [快速上手](#快速上手)
@@ -90,6 +91,24 @@ CI 每次提交跑四道关，任何一条规则都能在 CI 里被否定：
 > 对齐不等于认证。对外表述统一用"参照""对齐""按……口径"，能举证的写成可复现命令，不写"符合标准"。
 
 完整判定条件、外部标准对照表、可验证特征与"做到行业基线还缺什么"的路线，见 [docs/standards.md](docs/standards.md)。
+
+## 当作 GitHub Action 用
+
+仓库根的 [`action.yml`](action.yml) 把上面三道静态关打包成 composite Action：任何按 `.agents/skills/<name>/SKILL.md` 组织技能的仓库都能直接引用，纯 Python 标准库，不用装任何包。
+
+```yaml
+- uses: actions/checkout@v4
+- uses: smallanorak/devpipeline-skills@main
+  id: skills
+  with:
+    path: .                       # 默认 .，仓库根
+    skills-dir: .agents/skills    # 默认同左
+- run: echo "校验了 ${{ steps.skills.outputs.skills }} 个 Skill"
+```
+
+四个输入都能单独关：`manifests: "false"` 跳过插件清单，`agents-md: "false"` 跳过 `AGENTS.md` 一致性。可复制模板见 [`examples/github-action/skills-check.yml`](examples/github-action/skills-check.yml)。
+
+本仓库 CI 里有一个 `action-self-test` job 用 `uses: ./` 跑这份 Action —— 规范要先约束住自己。
 
 ## 可运行示例
 
@@ -281,9 +300,11 @@ devpipeline-skills/
 │   └── sync-skills.ps1   # 把 .agents/skills 链接给 .claude/skills、.cursor/skills
 ├── scripts/
 │   ├── install.sh / install.ps1   # 批量安装，支持按阶段
-│   ├── validate-skills.py         # 规范校验（CI 共用）
-│   ├── check-manifests.py         # 插件清单校验
-│   ├── build-agents-md.py         # 由 .agents/skills 生成 AGENTS.md
+│   ├── validate-skills.py         # 规范校验（CI 与 Action 共用）
+│   ├── check-manifests.py         # 插件清单校验（支持 --root）
+│   ├── build-agents-md.py         # 生成 AGENTS.md（支持 --root / --check）
+│   ├── build-agensi.py            # 构建 Agensi 上架包 dist/agensi + zip
+│   ├── agensi/SKILL.md            # 上架包根 SKILL.md 模板（英文合并版）
 │   └── push-all.sh / .ps1         # 双平台推送
 ├── docs/
 │   ├── standards.md      # 规范基线：外部标准对照、硬约束、四道 CI 关、闸门与路线
@@ -293,7 +314,9 @@ devpipeline-skills/
 │   ├── pipeline.png      # 同图 PNG 版，供不支持 SVG 的平台使用
 │   └── badges/           # 本地徽章 SVG（GitHub / Gitee 均可显示）
 ├── examples/
+│   ├── github-action/    # 外部仓库复用校验关的 workflow 模板
 │   └── spring-boot-k8s/  # 可运行示例：订单导出，五阶段产物齐全
+├── action.yml            # composite Action：结构 / 清单 / AGENTS.md 三关
 ├── AGENTS.md             # 生成物：给不认 skills 目录的客户端
 ├── README.md
 ├── README.en.md

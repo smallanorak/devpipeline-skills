@@ -8,7 +8,18 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+def _resolve_root(argv):
+    """--root <dir> 指定仓库根；默认脚本上级目录。"""
+    for i, a in enumerate(argv):
+        if a == "--root" and i + 1 < len(argv):
+            return Path(argv[i + 1]).resolve()
+        if a.startswith("--root="):
+            return Path(a.split("=", 1)[1]).resolve()
+    return Path(__file__).resolve().parents[1]
+
+
+ROOT = _resolve_root(sys.argv[1:])
+CHECK = "--check" in sys.argv[1:]
 SKILLS = ROOT / ".agents" / "skills"
 OUT = ROOT / "AGENTS.md"
 
@@ -57,7 +68,7 @@ def main():
         "> 本文件由 `scripts/build-agents-md.py` 从 `.agents/skills/` 自动生成，**不要手改**；改 Skill 后重新生成。",
         "> 面向不识别 Skill 目录的客户端（Codex、Cursor、Gemini CLI、Copilot 等）。使用 Claude Code 请直接用 `.agents/skills/` 或插件安装。",
         "",
-        "这是一套中文全栈研发流水线规则：需求分析 → 代码编码 → 功能测试 → 运维部署 → 问题排查。",
+        "这是一套中文全栈研发流程规则：入口是**流程编排（七阶段闸门 S1–S7 / G1–G7）**，其下按需求分析 → 代码编码 → 功能测试 → 运维部署 → 问题排查分类。",
         "每个小节是一类任务开始前应当遵守的纪律。**只读与当前任务相关的小节**，不要一次套用全部。",
         "",
         "## 目录",
@@ -83,10 +94,20 @@ def main():
                                     f".agents/skills/{s['name']}/")
         lines += [f"### {s['name']}", "", body, ""]
 
-    OUT.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
+    text = "\n".join(lines).rstrip() + "\n"
+    if CHECK:
+        old = OUT.read_text(encoding="utf-8") if OUT.exists() else ""
+        if old != text:
+            print("AGENTS.md 与 Skill 目录不一致：请运行 python scripts/build-agents-md.py 重新生成")
+            return 1
+        print(f"AGENTS.md 一致：{len(skills)} 个 Skill，{len(lines)} 行")
+        return 0
+
+    OUT.write_text(text, encoding="utf-8")
     size = OUT.stat().st_size
     print(f"已生成 {OUT.name}：{len(skills)} 个 Skill，{len(lines)} 行，{size} 字节")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
