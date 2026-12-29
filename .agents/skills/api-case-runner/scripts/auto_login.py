@@ -74,8 +74,11 @@ def run_sql(conf, sql, db_cmd=None):
     cmd_tpl = db_cmd or db.get("cmd") or os.environ.get("TESTCASE_DB_CMD")
     env = dict(os.environ)
     if cmd_tpl:
-        cmd = cmd_tpl.replace("{sql}", sql.replace('"', '\\"'))
-        p = subprocess.run(cmd, shell=True, capture_output=True, text=True,
+        # 不走 shell：把模板按 shlex 拆成参数数组，{sql} 作为独立参数原样传入，避免命令注入与转义歧义
+        sentinel = "__SQL_PLACEHOLDER__"
+        parts = shlex.split(cmd_tpl.replace("{sql}", sentinel), posix=(os.name != "nt"))
+        argv = [sql if p == sentinel else p.replace(sentinel, sql) for p in parts]
+        p = subprocess.run(argv, shell=False, capture_output=True, text=True,
                            encoding="utf-8", errors="replace", env=env, timeout=60)
         if p.returncode != 0:
             raise RuntimeError(f"db.cmd 执行失败: {(p.stderr or p.stdout).strip()[:300]}")
