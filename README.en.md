@@ -74,7 +74,8 @@ Every rule here is machine-checkable, not just prose. Four layers, and dropping 
 | Layer | What it does |
 | --- | --- |
 | External alignment | Agent Skills `SKILL.md` (six frontmatter fields), SemVer 2.0.0, Keep a Changelog 1.1.0, Conventional Commits 1.0.0, ISO/IEC/IEEE 12207 stage flow, ISTQB exit criteria, NIST SSDF, OWASP Top 10 |
-| Repo-level constraints | One-level skill directories, `name` equals folder name, field whitelist, `description` must state what it is **not** for, `metadata.stage` enum, body under 500 lines, fixed four-section structure |
+| Repo-level constraints | One-level skill directories, 
+ame` equals folder name, field whitelist, `description` must state what it is **not** for, `metadata.stage` enum, body under 500 lines, fixed four-section structure |
 | Automated checks | `validate-skills.py`, `check-manifests.py`, generated `AGENTS.md` compared in CI, `mvn test` on the example project |
 | Process gates | `ai-coding-onboarding`: stages S1–S7 behind gates G1–G7, with artefacts and a requirement → design → test traceability chain |
 
@@ -150,7 +151,8 @@ pwsh scripts/install.ps1 -Target D:\my-skills -Stage deploy
 
 **Other clients** (Codex, Cursor, Gemini CLI, Copilot): copy [`AGENTS.md`](AGENTS.md) into your repo root. It is generated from `.agents/skills/` by `scripts/build-agents-md.py`; regenerate after editing a skill.
 
-**Manual:** copy any `.agents/skills/<name>/` folder into `~/.claude/skills/`. The folder name must match the frontmatter `name`, and `SKILL.md` must sit directly under `.agents/skills/<name>/` — nested directories are not discovered.
+**Manual:** copy any `.agents/skills/<name>/` folder into `~/.claude/skills/`. The folder name must match the frontmatter 
+ame`, and `SKILL.md` must sit directly under `.agents/skills/<name>/` — nested directories are not discovered.
 
 ## How this differs from other skill repos
 
@@ -165,6 +167,13 @@ pwsh scripts/install.ps1 -Target D:\my-skills -Stage deploy
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Contribution quality bar: the rule must come from a real incident, not a preference. Run `python scripts/validate-skills.py` and `python scripts/check-manifests.py` before opening a PR; CI runs both plus the example's `mvn test`.
 
+## Contact
+
+- Email: [cxb_work@aliyun.com](mailto:cxb_work@aliyun.com)
+- Services: custom software development, operations, and production incident troubleshooting
+- More: [smallanorak.github.io](https://smallanorak.github.io/)
+
 ## License
 
 [MIT](LICENSE)
+

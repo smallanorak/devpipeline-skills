@@ -78,7 +78,8 @@
 | 层 | 作用 | 落点 |
 | --- | --- | --- |
 | L1 外部标准对齐 | 不发明私有格式，跟通用规范走 | Agent Skills 的 `SKILL.md` 六字段、SemVer 2.0.0、Keep a Changelog 1.1.0、Conventional Commits 1.0.0、ISO/IEC/IEEE 12207 阶段主线、ISTQB 测试准出、NIST SSDF、OWASP Top 10 |
-| L2 仓库内硬约束 | 让 21 份文件长得一样、被同一个脚本读懂 | 目录一层平铺、`name` 与目录同名、frontmatter 六字段白名单、`description` 必含"不适用于"、`metadata.stage` 六值枚举、正文 ≤500 行、正文四段固定 |
+| L2 仓库内硬约束 | 让 21 份文件长得一样、被同一个脚本读懂 | 目录一层平铺、
+ame` 与目录同名、frontmatter 六字段白名单、`description` 必含"不适用于"、`metadata.stage` 六值枚举、正文 ≤500 行、正文四段固定 |
 | L3 机检与 CI | 靠工具而不是靠自觉 | 三道静态关 + 一道动态关，见下 |
 | L4 流程闸门 | 把单点规则串成不可跳步的链路 | `ai-coding-onboarding` 的 S1–S7 / G1–G7，产物与追溯链 |
 
@@ -207,7 +208,8 @@ cp -r .agents/skills/*/ ~/.claude/skills/
 python scripts/build-agents-md.py
 ```
 
-安装后重启会话，Agent 会根据当前任务自动匹配对应 Skill。目录名必须与 frontmatter 的 `name` 一致，且 `SKILL.md` 只能位于 `.agents/skills/<name>/` 这一层——嵌套目录不会被发现。
+安装后重启会话，Agent 会根据当前任务自动匹配对应 Skill。目录名必须与 frontmatter 的 
+ame` 一致，且 `SKILL.md` 只能位于 `.agents/skills/<name>/` 这一层——嵌套目录不会被发现。
 
 ## 快速上手
 
@@ -235,7 +237,8 @@ python scripts/build-agents-md.py
 
 ## Skill 写法约定
 
-遵循 [Agent Skills 规范](https://code.claude.com/docs/en/skills)：frontmatter 只允许 `name`、`description`、`license`、`allowed-tools`、`compatibility`、`metadata` 六个字段。
+遵循 [Agent Skills 规范](https://code.claude.com/docs/en/skills)：frontmatter 只允许 
+ame`、`description`、`license`、`allowed-tools`、`compatibility`、`metadata` 六个字段。
 
 ```yaml
 ---
@@ -338,3 +341,11 @@ devpipeline-skills/
 ## 开源协议
 
 [MIT](LICENSE)
+
+---
+
+## 联系与咨询
+
+- 联系邮箱：[cxb_work@aliyun.com](mailto:cxb_work@aliyun.com)
+- 可承接：软件定制、运维托管、生产问题排查
+- 了解更多：[smallanorak.github.io](https://smallanorak.github.io/)
