@@ -1,10 +1,10 @@
 ---
 name: review-ledger-remediation
-description: 评审问题台账驱动的修复闭环。适用于把《问题台账》/缺陷清单逐条落成代码修复并回填证据的场景：逐行定位、最小修复、负向用例、模块回归、提交规范、证据回填、遗留项与复核关闭。与 code-review、security-check、functional-verify 配合使用；不替代需求澄清与架构设计。
+description: 评审问题台账驱动的修复闭环。适用于把《问题台账》/缺陷清单逐条落成代码修复并回填证据的场景：逐行定位、最小修复、负向用例、模块回归、提交规范、证据回填、遗留项与复核关闭。与 code-review、security-check、functional-verify 配合使用；不替代需求澄清与架构设计，不适用于没有台账的开放式泛评。
 license: MIT
 compatibility: Claude Code / Claude.ai / 通用 Agent Skills（SKILL.md）规范
 metadata:
-  stage: implementation
+  stage: coding
   version: 1.0.0
 ---
 

@@ -16,19 +16,21 @@
 6. [code-review](#code-review) — 代码编码
 7. [doc-first](#doc-first) — 代码编码
 8. [incremental-build](#incremental-build) — 代码编码
-9. [api-case-runner](#api-case-runner) — 功能测试
-10. [case-ledger-sync](#case-ledger-sync) — 功能测试
-11. [functional-verify](#functional-verify) — 功能测试
-12. [security-check](#security-check) — 功能测试
-13. [tdd](#tdd) — 功能测试
-14. [test-case-excel](#test-case-excel) — 功能测试
-15. [ci-cd](#ci-cd) — 运维部署
-16. [container-deploy](#container-deploy) — 运维部署
-17. [git-workflow](#git-workflow) — 运维部署
-18. [observability](#observability) — 运维部署
-19. [devops-troubleshoot](#devops-troubleshoot) — 问题排查
-20. [error-recovery](#error-recovery) — 问题排查
-21. [systematic-debug](#systematic-debug) — 问题排查
+9. [review-ledger-remediation](#review-ledger-remediation) — 代码编码
+10. [security-baseline](#security-baseline) — 代码编码
+11. [api-case-runner](#api-case-runner) — 功能测试
+12. [case-ledger-sync](#case-ledger-sync) — 功能测试
+13. [functional-verify](#functional-verify) — 功能测试
+14. [security-check](#security-check) — 功能测试
+15. [tdd](#tdd) — 功能测试
+16. [test-case-excel](#test-case-excel) — 功能测试
+17. [ci-cd](#ci-cd) — 运维部署
+18. [container-deploy](#container-deploy) — 运维部署
+19. [git-workflow](#git-workflow) — 运维部署
+20. [observability](#observability) — 运维部署
+21. [devops-troubleshoot](#devops-troubleshoot) — 问题排查
+22. [error-recovery](#error-recovery) — 问题排查
+23. [systematic-debug](#systematic-debug) — 问题排查
 
 ## 流程编排
 
@@ -94,6 +96,7 @@
 5. **追溯不漏项**：每条 PRD 验收标准在产品设计/详细设计有对应设计点，在自测用例有对应用例；追溯链断裂视为未过闸。
 6. **最小改动**：不引入需求外功能，不改无关模块，不擅自重构既有代码。
 7. **测试分层**：开发自测（S4）只证明开发环境内代码自洽；测试准出以独立测试流程（S5）的测试报告为准。自测通过不等于测试通过。
+8. **列表必须稳定排序**：所有列表、分页、滚动加载、下拉与导出查询必须显式指定排序规则，并以唯一键（通常是主键 `id`）作为最后一项兜底；禁止不排序，或只按时间、热度、状态、名称等可重复字段排序。分页遍历必须做到不重复、不遗漏。
 
 ## 阶段切入规则
 
@@ -129,6 +132,7 @@
 - **追溯不断链**：需求 → 设计 → 用例任一环节缺对应项，视为未完成。
 - **发布不越级**：未完成 S5 准出不进入 S6 发布；线上问题在 S7 登记处置，不绕过链路直接打补丁。
 - **项目规范让位**：有专属 skill 的项目，以项目规范为准。
+- **列表排序必须稳定**：任何列表/分页查询不得省略排序，也不得只按非唯一字段排序；排序链最后必须带唯一键兜底，并验证翻页无重复、无遗漏。
 
 ## 路由与参考资源
 
@@ -211,7 +215,7 @@
 3. **数据模型**：核心实体、字段、类型、约束、租户/多隔离边界（如适用）。
 4. **用户流程**：主流程 + 至少一条异常流程，用步骤或时序描述。
 5. **接口草案**：关键 API 路径、入参、出参、错误码；非功能型需求（响应时间、并发、数据量）。
-6. **验收标准**：每条写成可判断通过/失败的语句，优先可测试。
+6. **验收标准**：每条写成可判断通过/失败的语句，优先可测试；涉及列表/分页时写明默认排序规则，以及「遍历全部分页不重复、不遗漏」的验收点。
 7. **风险与开放问题**：未决项、依赖、兼容性风险。
 
 ## 验收标准写法
@@ -279,7 +283,7 @@
 ## 契约要素
 
 1. **路径与方法**：资源命名用名词复数，动作克制；版本号策略（URL 前缀或头）。
-2. **入参**：字段名、类型、必填、默认值、校验规则；分页/排序/过滤参数统一。
+2. **入参**：字段名、类型、必填、默认值、校验规则；分页/排序/过滤参数统一。列表接口必须明确默认排序字段与方向、允许的排序参数，并约定业务排序字段并列时以唯一键（如 `id`）兜底，保证分页稳定。
 3. **出参**：统一响应包裹（code / message / data），列表带 total。
 4. **错误码**：分段规划（如 4xx 客户端、5xx 服务端、业务码独立段），错误信息面向使用者可读。
 5. **兼容性**：新增字段向后兼容；删字段、改类型属于破坏性变更，必须走版本升级。
@@ -311,7 +315,7 @@
 
 ## 五维检查
 
-1. **正确性**：逻辑是否符合验收标准？边界、空值、并发、异常路径有没有漏？
+1. **正确性**：逻辑是否符合验收标准？边界、空值、并发、异常路径有没有漏？列表/分页查询是否显式排序并以唯一键兜底，翻页是否会重复或遗漏？
 2. **可维护性**：命名清晰、抽象恰当、无重复、无死代码。
 3. **范围**：有没有夹带规格外改动？
 4. **安全**：鉴权/越权、SQL 注入、密钥硬编码、敏感数据外泄、输入校验。
@@ -404,6 +408,153 @@
 - 一次改十几个文件、最后一起测。
 - 在功能切片里夹带重构新需求。
 - 写"看起来对"但没验证的代码。
+
+### review-ledger-remediation
+
+## 何时触发
+
+- 已有一份带分级（P0/P1/P2）的评审/扫描台账，要"按台账逐条修"而不是重新泛评。
+- 需要把"改完了"变成可验证、可回溯、可关闭的闭环。
+
+## 输入 / 输出
+
+- **输入**：台账文件（CSV/在线表格，字段至少含：编号、级别、项目、位置、问题、处理方案、验收标准、状态、复核结论）。
+- **输出**：
+  1. 每个项目至少 1 个修复提交（分支 `fix/<批次>`，不直接推远端）；
+  2. 修复记录（CSV/MD）：编号、项目、修复状态、改动文件、验证命令、证据（测试数字）、提交 hash、遗留；
+  3. 回归测试结果与未关闭项的明确原因（需用户决策/环境受限/风险接受）。
+
+## 状态机
+
+`待修复 → 修复中 → 已修复待复核 → 已关闭 | 风险接受（需用户确认） | 延后（写明触发条件与时间）`
+
+- 不允许把 P0/P1 以"以后再说"关闭；P0 必须给出修复或明确的风险接受人。
+- 每行关闭前必须有：改动位置 + 运行证据（命令+通过数）+ 复核人/复核结论。
+
+## 单条修复卡（每行照此执行）
+
+1. **复核成立性**：先读源码确认问题在当前代码仍然存在（台账可能已过时/误报）；不成立则记"撤回/误报"并给证据。
+2. **定最小修复**：只改与该问题直接相关的代码；不顺手重构无关模块；跨模块修复优先选最小耦合点（如把共享接口放公共模块避免循环依赖）。
+3. **先写负向用例**（或与修复同提交）：至少覆盖"修复前会失败"的反例；测试名/DisplayName 用中文描述行为。
+4. **跑该模块回归**：记录测试命令与通过数字（修复前基线 → 修复后）；无法本地运行的（如缺 Android SDK）明确写"未运行原因 + 替代验证（静态核对/CI 首次运行关注点）"。
+5. **提交**：一个逻辑问题一个 commit，消息格式 `fix(<scope>): <行为变化>`，正文写台账编号与验证结果；只 `git add` 自己改的文件，不带入用户未跟踪文件。
+6. **回填记录**：写入修复记录 CSV + 台账状态；更新报告。
+
+## 提交规范（本工作区约定）
+
+```
+fix(<project/scope>): <一句话行为变化>
+
+- 台账：P1-05 / P2-02
+- 改动：<文件/类>
+- 验证：<命令>（N 通过）
+```
+
+- 分支：`fix/review-YYYY-MM-DD`（每仓同名分支，便于统一评审/回滚）。
+- 回滚：保留基线 commit hash 在修复记录中；不 force push、不改写他人提交。
+
+## 防漏与防回归
+
+- **收口巡检**：修完后跑统一巡检，而不是只信自己的清单：
+  - `python D:\workspaces\gates\baseline-audit.py --root D:/workspaces --out <报告.md>`（应只剩已声明延后项）
+  - 提交前凭据门禁：`D:\workspaces\gates\install-gates.ps1` 挂载 `secret-scan.py --staged`
+- **相似问题横向排查**：一处发现即全仓搜同类（如同一仓多个 `shell=True`、多个 `openExternal`、多个 Android 清单、多个配置文件默认值）。
+- **测试依赖固定**：新测试不得依赖列表顺序、时间、随机数（固定输入/按 key 查找）。
+
+## 遗留项处理原则
+
+- 需要生产环境动作的（密钥轮换、域名/证书、备份清理、keystore 迁移）：代码/文档侧先做到"不再携带字面量、从凭据文件读取、缺失即拒启"，并把"轮换清单+责任人+验证方式"写入遗留表交用户执行。
+- 环境受限无法验证的（Android 构建、只在 CI 跑的步骤）：写明"未验证原因 + 首次 CI 需要关注的检查点"。
+- 跨大版本依赖升级：单仓先做、全量回归通过再推进其余仓，避免同一窗口动多个核心服务。
+
+## 与其它技能串联
+
+`code-review`（五维评审）→ `security-check`（高危= P0 口径）→ `functional-verify`（运行证据）→ **review-ledger-remediation**（逐行修复闭环）→ 回读 `security-baseline` 检查是否还有同类默认放行。
+
+### security-baseline
+
+## 何时触发
+
+- 新服务脚手架、新模块接入登录/鉴权/支付/文件下载/密钥存储。
+- 评审发现高危项（P0/P1）需要"按基线补齐"而不是零散打补丁时。
+- 上线前想确认"默认值不会把生产带沟里"时。
+
+## 核心原则：安全默认值是拒绝，不是放行
+
+| 场景 | 默认（开箱） | 显式开关才放宽 | 反例（已被本轮评审命中） |
+|---|---|---|---|
+| 未配置任何凭据的 API | 全部 401（fail-closed） | `ALLOW_ANON=1` / 仅 dev 档位 | 无 token/users/账号时 `resolve()` 返回匿名 admin |
+| 生产配置缺密钥/口令 | 启动失败并列出全部缺失项 | `dev`/`test` 档位跳过 | `application.yml` 写死 `profiles.active: dev` + `dev-only-secret` 默认值 |
+| 支付/第三方回调 | 网关不支持验签直接 503 | 受信网关 + 商户参数齐全 | stub 网关也能把订单回调成已支付 |
+| 访问令牌 | 只能通过 Header/Cookie 传递 | — | `?token=` 进入 URL/日志/浏览器历史 |
+| 跨域 | 仅同源 / 白名单域名 | 环境变量配置具体域名 | `allowedOriginPatterns("*")` |
+| 文件/命令 | 参数数组，`shell=False` | — | `shell=True` 字符串拼接、未限制的 Range 一次读入内存 |
+| 移动端 | `usesCleartextTraffic=false`、`allowBackup=false` | debug 源集 overlay 单独放开 | 主清单直接 `true` |
+| 桌面端外链 | 仅 `http/https` 才 `openExternal` | — | `shell.openExternal(url)` 原样放行 |
+
+## 必做清单（按项目类型勾选）
+
+### 后端通用
+1. **鉴权默认拒绝**：未登录/无凭据/凭据失效一律拒绝；仅健康探针与登录入口公开。
+2. **生产启动守卫**：非 `dev`/`test` 档启动时强制校验：JWT/会话密钥非空且 ≥32 字节且非开发占位；存储加密密钥非空且非占位；数据库口令非空。不满足直接抛异常拒启（不是只打 warn）。
+3. **默认值隔离**：开发默认值只能出现在 `application-dev.yml` / `application-test.yml`，主配置只写 `${ENV:}` 空默认。
+4. **令牌失效闭环**（用户/管理员/第三方会话都要覆盖）：
+   - 退出登录：服务端撤销（jti 黑名单或版本号），不能是空方法；
+   - 修改密码/重置密码：旧 token 立即失效（token 内放密码指纹 `pv`，改密不匹配）；
+   - 封禁/停用：已签发 token 立即失效（校验账号状态并清缓存）。
+   - 冷却/缓存设计：状态缓存要有短 TTL，并在改密/封禁/登出路径主动 `evict`。
+5. **登录/回调/短信接口限流**：按 IP + 账号维度限流，先限流再查库；限流键不得明文含用户名/手机号（用哈希）。
+6. **CORS 白名单化**：允许来源来自配置项（逗号分隔），生产显式配置域名；无 credentials 场景也避免通配。
+7. **文件下载 Range 防护**：捕获 `NumberFormatException` → 416；越界 → 416；单次响应上限（如 8MB）用钳制而非拒绝，保证视频 `bytes=0-` 可播。
+8. **错误响应**：不向前端回显堆栈/SQL；鉴权失败统一文案避免账号枚举。
+9. **凭据卫生**：仓库不出现明文口令/密钥/令牌/`.jks`/`*.bak-*`/带 token 的 `config.json`；部署脚本只从 `/etc/apps/credentials.txt` 或环境变量读取，缺失即 `: "${KEY:?提示}"` 中止；本地敏感目录收紧 NTFS ACL（`icacls /inheritance:r`）。
+
+### Android
+- 主清单：`android:usesCleartextTraffic="false"`、`android:allowBackup="false"`。
+- 本地联调：`app/src/debug/AndroidManifest.xml` 用 `tools:replace="android:usesCleartextTraffic"` 单独放开明文，release 不生效。
+- 代码里不允许 `http://` 兜底域名。
+
+### 桌面端（Electron）
+- `setWindowOpenHandler` 与 `app:openExternal` 一律先 `new URL()` 或协议正则校验，仅放行 `http:`/`https:`。
+- 主进程依赖（Electron）不得停留在已过开源支持期的旧主版本；升级后跑核心逻辑自测。
+
+### Python / 脚本
+- `subprocess` 一律参数数组 + `shell=False`；模板命令用 `shlex.split` 后把 `{sql}` 作为独立参数传入。
+- 模板/文件路径白名单校验（禁止 `../` 与危险协议）。
+
+## 必配负向验收用例（修复点 ≥ 负向用例数）
+
+1. 无凭据/未登录访问受保护接口 → 401（fail-closed 场景需覆盖"未配置任何凭据"）。
+2. 退出登录后旧 token 调用 → 401 + 统一"登录已失效"文案。
+3. 改密后旧 token → 401；新密码可登录。
+4. 封禁/停用后旧 token → 401。
+5. 畸形输入：`Range: bytes=abc-def` / `bytes=-` / 超大区间 / 空 body / 坏 JSON / 参数缺失。
+6. 限流：第 N+1 次触发限流码；命中限流的请求不触达查库逻辑。
+7. 回调伪造：stub/无验签网关 → 503，订单保持未支付。
+8. 启动守卫：非 dev/test 且缺密钥/使用占位密钥 → 启动失败并列出全部问题；dev 档跳过。
+9. 登录页/管理台限流键不含明文用户名。
+10. 外链/协议：`javascript:`、`file:`、`smb:` 被拒。
+
+## 配套工具（本工作区已落地）
+
+- 提交前凭据门禁：`D:\workspaces\gates\secret-scan.py --staged`（`install-gates.ps1` 为全部仓挂 `core.hooksPath`）。
+- 跨仓基线巡检：`python D:\workspaces\gates\baseline-audit.py --root D:/workspaces --out <报告.md>`。
+- 拦截方式：确实为示例时，在命中行尾加 `secret-scan: ignore` / `baseline-audit: ignore` 并写明原因。
+
+## 已知易错点（踩过的坑）
+
+- **进程内黑名单/缓存**：单实例部署够用；多实例或重启后失效，生产需换 Redis 并保持调用接口不变；改密/封禁/登出必须主动清缓存，否则缓存窗口内仍放行。
+- **pv 指纹上线影响**：存量 token 没有 `pv` 会被判无效，所有用户需重新登录；选择低峰发布并在发布说明标注。
+- **Spring Boot 3.5 升级**：`spring-boot-starter-parent` 3.2/3.3 已过支持期，升级到 3.5.x 后跑全量测试确认 MyBatis-Plus 等兼容。
+- **拦截器/过滤器都要处理失效属性**：filter 里设置 `authError=REVOKED`，拦截器要把它翻译成明确的"登录已失效"而不是笼统 401。
+- **Playwright/自测验收**：不要依赖列表顺序（`list[0]`），按名称/ID 查找并显式断言。
+
+## 模板与参考
+
+- `templates/StartupGuard.java`：生产启动守卫（Java/Spring）。
+- `templates/fail_closed_auth.py`：Python 服务 fail-closed 鉴权 + 显式匿名开关。
+- `templates/negative-cases.md`：负向用例清单模板。
+- 工作区参考实现：`reading-platform-server`（`StartupGuard`、`AccountAuthChecker`、`TokenRevocationStore`、`JwtAuthFilter`）、`tcm-clinic`（`ProductionGuardValidator`、`PlaceholderModeReporter`）、`deploy-hub`（fail-closed auth）、`faq-platform`（管理台登录限流）。
 
 ## 功能测试
 
@@ -599,6 +750,7 @@ python .agents/skills/case-ledger-sync/tests/selftest.py --keep               # 
    - 主流程：正常输入走通。
    - 异常流程：非法输入、缺数据、权限不足、重复提交。
    - 边界：空值、最大值、分页边界、并发/重复操作。
+   - 列表一致性：遍历全部分页，核对总数、去重数与各条唯一键，确认排序稳定、无跨页重复、无遗漏；对排序字段值相同的记录重点抽查。
 3. **留证据**：测试输出、接口请求响应、关键页面截图。
 4. **对照勾选**：每条标注 通过 / 失败 / 不适用，失败项回到 `systematic-debug`。
 

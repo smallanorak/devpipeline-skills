@@ -50,6 +50,18 @@
 - MySQL 业务库名：主名 snake_case，如 `<product>_db`；Redis 键前缀按项目既有方案，形如 `主名:`。
 - 历史遗留旧后缀工程（如 `-backend`、旧 `-app`）不强制改名；**新工程一律按本表**，偏离项在 S3.2 详细设计中注明。
 
+## 列表与分页排序（强制）
+
+- **必须显式排序**：所有列表接口、分页查询、滚动加载、下拉选项与导出查询都必须有明确的排序规则，禁止依赖数据库默认返回顺序。
+- **唯一键兜底**：排序链最后一项必须是唯一键（通常是主键 `id`），例如 `ORDER BY updated_at DESC, id DESC`、`ORDER BY read_count DESC, id DESC`。只按时间、热度、状态、名称、序号等可重复字段排序属于缺陷。
+- **分页一致性**：排序规则必须保证翻页稳定，任意两页之间不得出现同一记录重复或漏记；有用户指定排序时，业务排序键之后仍要追加唯一键兜底。
+- **各栈落点**：
+  - SQL / JDBC / MyBatis XML：`ORDER BY ... , id DESC`（或 `ASC`）；分组取 TopN 时并列项补充分组键排序。
+  - MyBatis-Plus：`orderByDesc(...).orderByDesc("id")`；JPA / Spring Data：`Sort.by(Order.desc("updatedAt"), Order.desc("id"))`。
+  - Room / SQLite：`ORDER BY updatedAt DESC, id DESC`。
+  - 前端本地排序：比较器在主排序字段相等时继续比较 `id`。
+- **验证**：自测与测试必须包含翻页遍历用例，确认总条数、去重后条数一致且相邻页无重复。
+
 ## 数据存储与集成
 
 - **数据库**：MySQL / PostgreSQL；**缓存**：Redis。

@@ -1,10 +1,10 @@
 ---
 name: security-baseline
-description: 安全基线与生产配置守卫。新建服务、重构鉴权/支付/存储密钥、或准备上线前使用：统一 fail-closed 鉴权、生产启动守卫、令牌失效闭环、登录限流、CORS 白名单、移动端/桌面端清单与凭据卫生，并配套负向验收用例与跨仓巡检脚本。不替代 security-check 的逐项发布审查。
+description: 安全基线与生产配置守卫。新建服务、重构鉴权/支付/存储密钥、或准备上线前使用：统一 fail-closed 鉴权、生产启动守卫、令牌失效闭环、登录限流、CORS 白名单、移动端/桌面端清单与凭据卫生，并配套负向验收用例与跨仓巡检脚本。不替代 security-check 的逐项发布审查，不适用于纯业务功能改动或性能优化。
 license: MIT
 compatibility: Claude Code / Claude.ai / 通用 Agent Skills（SKILL.md）规范
 metadata:
-  stage: implementation
+  stage: coding
   version: 1.0.0
 ---
 

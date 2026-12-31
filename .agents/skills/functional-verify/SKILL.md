@@ -5,7 +5,7 @@ license: MIT
 compatibility: Claude Code / Claude.ai / 通用 Agent Skills（SKILL.md）规范
 metadata:
   stage: testing
-  version: 0.4.0
+  version: 0.4.1
 ---
 
 # 功能验收验证（functional-verify）
@@ -22,6 +22,7 @@ metadata:
    - 主流程：正常输入走通。
    - 异常流程：非法输入、缺数据、权限不足、重复提交。
    - 边界：空值、最大值、分页边界、并发/重复操作。
+   - 列表一致性：遍历全部分页，核对总数、去重数与各条唯一键，确认排序稳定、无跨页重复、无遗漏；对排序字段值相同的记录重点抽查。
 3. **留证据**：测试输出、接口请求响应、关键页面截图。
 4. **对照勾选**：每条标注 通过 / 失败 / 不适用，失败项回到 `systematic-debug`。
 
